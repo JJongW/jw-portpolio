@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design Lab — 원자 단위로 먼저</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=Anton&family=Nanum+Myeongjo:wght@400;700;800&family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");}
+  :root{--bg:#eceae4;--card:#f6f5f1;--ink:#141310;--dim:#726f67;--faint:#a8a49b;--line:rgba(20,19,16,.14);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Pretendard",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding:0 0 120px}
+  .top{padding:60px clamp(20px,5vw,64px) 30px;border-bottom:1px solid var(--line)}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .top h1{margin-top:14px;font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  .top p{margin-top:16px;color:var(--dim);max-width:52ch;font-size:15px}
+  .top .hint{margin-top:14px;font-size:13px;color:var(--ink);font-family:var(--mono)}
+  .sec{padding:56px clamp(20px,5vw,64px) 10px;max-width:1300px;margin:0 auto}
+  .sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+  .sec-h .no{font-family:var(--mono);font-size:13px;color:#c0453f}
+  .sec-h h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .sec-h .q{font-size:13px;color:var(--dim);margin-left:auto;font-family:var(--mono)}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  @media(min-width:900px){.g4{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:640px){.g2{grid-template-columns:1fr}}
+  .opt{position:relative;border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s}
+  .opt:hover{transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(0,0,0,.5)}
+  .opt.sel{outline:2px solid #c0453f;outline-offset:2px}
+  .opt .tag{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--dim);z-index:2}
+  .opt .pick{position:absolute;top:8px;right:10px;font-family:var(--mono);font-size:11px;color:#c0453f;opacity:0;z-index:2}
+  .opt.sel .pick{opacity:1}
+  .opt .cap{padding:14px 16px;border-top:1px solid var(--line);background:var(--card)}
+  .opt .cap b{font-size:14px;font-weight:700}
+  .opt .cap span{display:block;margin-top:4px;font-size:12.5px;color:var(--dim);line-height:1.5}
+
+  /* type specimens */
+  .spec{padding:38px 22px 26px;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .spec .nm{line-height:.95}
+  .spec .li{font-size:15px}
+  .t-grotesk .nm{font-family:"Space Grotesk","Pretendard",sans-serif;font-weight:700;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em}
+  .t-grotesk .li{font-family:"Pretendard",sans-serif;color:var(--dim)}
+  .t-serif .nm{font-family:"Fraunces","Nanum Myeongjo",serif;font-weight:900;font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em}
+  .t-serif .nm .ko{font-family:"Nanum Myeongjo",serif;font-weight:800}
+  .t-serif .li{font-family:"Nanum Myeongjo",serif;color:var(--dim)}
+  .t-cond .nm{font-family:"Anton","Black Han Sans",sans-serif;font-size:clamp(40px,5.6vw,68px);letter-spacing:0;text-transform:uppercase;line-height:.86}
+  .t-cond .nm .ko{font-family:"Black Han Sans",sans-serif}
+  .t-cond .li{font-family:"Pretendard",sans-serif;color:var(--dim);font-weight:600}
+  .t-mono .nm{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(24px,3.1vw,36px);letter-spacing:-.02em}
+  .t-mono .li{font-family:"IBM Plex Mono",monospace;color:var(--dim);font-size:13px}
+
+  /* color palettes */
+  .pal{height:120px;display:flex}
+  .pal i{flex:1}
+  .pal .mini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+  .pal .mini .mt{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .pal .mini .md{font-family:var(--mono);font-size:11px}
+  .swatchwrap{position:relative}
+
+  /* texture tiles */
+  .tex{height:130px;position:relative}
+  .tex .lab2{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:11px;color:#fff;mix-blend-mode:difference;z-index:2}
+  .tx-flat{background:#e9e7e1}
+  .tx-paper{background:#e9e7e1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+  .tx-half{background:#e9e7e1;background-image:radial-gradient(circle at center,#141310 1.1px,transparent 1.3px);background-size:7px 7px}
+  .tx-xerox{background:#e9e7e1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='x'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.04 0.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23x)'/%3E%3C/svg%3E")}
+  .tx-grad{background:radial-gradient(120% 80% at 20% 0%,#f3ded9,transparent),radial-gradient(120% 90% at 100% 100%,#dfe6ea,transparent),#e9e7e1}
+
+  /* form samples */
+  .form{padding:26px 22px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+  .form .fbtn{font-size:14px;font-weight:650;padding:11px 20px}
+  .form .fdiv{width:100%;height:0}
+  .fm-sharp .fbtn{border:1.5px solid var(--ink);border-radius:0;background:var(--ink);color:var(--card)}
+  .fm-sharp .chipx{border:1.5px solid var(--ink);border-radius:0;padding:5px 10px;font-family:var(--mono);font-size:12px}
+  .fm-sharp .fdiv{border-top:2px solid var(--ink)}
+  .fm-hair .fbtn{border:1px solid var(--line);border-radius:2px;background:transparent;position:relative}
+  .fm-hair .chipx{border-bottom:1px solid var(--ink);padding:3px 2px;font-size:12px}
+  .fm-hair .fdiv{border-top:1px solid var(--line)}
+  .fm-soft .fbtn{border:none;border-radius:999px;background:var(--ink);color:var(--card);padding:12px 24px}
+  .fm-soft .chipx{border-radius:999px;background:#e2ded5;padding:6px 14px;font-size:12px}
+  .fm-soft .fdiv{border-top:1px solid var(--line);border-radius:2px}
+  .fm-sticker .fbtn{border:2px solid var(--ink);border-radius:8px;background:#f2c14e;box-shadow:4px 4px 0 var(--ink)}
+  .fm-sticker .chipx{border:2px solid var(--ink);border-radius:6px;padding:5px 10px;font-size:12px;box-shadow:2px 2px 0 var(--ink)}
+  .fm-sticker .fdiv{border-top:2px dashed var(--ink)}
+
+  .note{max-width:1300px;margin:48px auto 0;padding:0 clamp(20px,5vw,64px)}
+  .note .box{border:1px dashed var(--line);border-radius:8px;padding:22px 24px;font-size:14.5px;color:var(--ink);line-height:1.7}
+  .note b{color:#c0453f}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="kick">Design Lab · 원자 단위로 먼저</div>
+    <h1>평균을 버리고,<br>재료부터 고른다.</h1>
+    <p>완성된 화면이 아니라 <b>폰트 · 색 · 질감 · 형태</b>를 각각 확고한 관점으로 렌더했어요. 각 원자마다 결이 완전히 다릅니다. 안전한 걸 고르지 말고 <b>"이건 나답다" 싶은 것</b>을 고르세요. 섞어도 됩니다.</p>
+    <div class="hint">▸ 마음에 드는 카드를 클릭하면 표시돼요. 원자별로 고른 걸 알려주면 그 조합으로 시스템을 만들게요.</div>
+  </div>
+
+  <!-- TYPE -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">A</span><h2>Typography — 목소리</h2><span class="q">폰트가 곧 성격</span></div>
+    <div class="grid g4">
+      <div class="opt" data-atom="type"><span class="tag">A1</span><span class="pick">● 선택</span>
+        <div class="spec t-grotesk"><div class="nm">JONGWON</div><div class="nm" style="font-size:.7em">신종원</div><div class="li">기능보다 문제를 먼저.</div></div>
+        <div class="cap"><b>네오-그로테스크 / 시스템</b><span>Space Grotesk + Pretendard. 정밀하고 기술적. 엔지니어의 냉정함.</span></div>
+      </div>
+      <div class="opt" data-atom="type"><span class="tag">A2</span><span class="pick">● 선택</span>
+        <div class="spec t-serif"><div class="nm">Jongwon</div><div class="nm ko" style="font-size:.66em">신종원</div><div class="li">기능보다 문제를 먼저.</div></div>
+        <div class="cap"><b>하이컨트라스트 세리프 / 에디토리얼</b><span>Fraunces + 나눔명조. 활자·잡지·패션. 미감과 무게감.</span></div>
+      </div>
+      <div class="opt" data-atom="type"><span class="tag">A3</span><span class="pick">● 선택</span>
+        <div class="spec t-cond"><div class="nm">JONGWON</div><div class="nm ko" style="font-size:.5em">신종원</div><div class="li">기능보다 문제를 먼저.</div></div>
+        <div class="cap"><b>콘덴스드 / 브루탈·그래픽</b><span>Anton + Black Han Sans. 크고 시끄럽고 대담. 포스터의 힘.</span></div>
+      </div>
+      <div class="opt" data-atom="type"><span class="tag">A4</span><span class="pick">● 선택</span>
+        <div class="spec t-mono"><div class="nm">shin_jongwon</div><div class="nm" style="font-size:.62em">신종원</div><div class="li">// 기능보다 문제를 먼저</div></div>
+        <div class="cap"><b>모노스페이스 / 터미널</b><span>IBM Plex Mono. 코드·시스템·정직함. 개발자의 원형.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">B</span><h2>Color — 태도</h2><span class="q">'중립+포인트 하나'를 버림</span></div>
+    <div class="grid g4">
+      <div class="opt" data-atom="color"><span class="tag">B1</span><span class="pick">● 선택</span>
+        <div class="pal swatchwrap"><i style="background:#e7e3d8"></i><i style="background:#141310"></i><i style="background:#c0392b"></i>
+          <div class="mini"><div class="mt" style="color:#141310">신문·잉크</div><div class="md" style="color:#c0392b">+ blood red</div></div></div>
+        <div class="cap"><b>뉴스프린트 + 블러드레드</b><span>따뜻한 종이 · 진한 잉크 · 인쇄 적색 하나. 클래식하고 단단함.</span></div>
+      </div>
+      <div class="opt" data-atom="color"><span class="tag">B2</span><span class="pick">● 선택</span>
+        <div class="pal swatchwrap"><i style="background:#f4efe2"></i><i style="background:#2b3fd6"></i><i style="background:#ff5a3c"></i>
+          <div class="mini"><div class="mt" style="color:#2b3fd6">리소</div><div class="md" style="color:#ff5a3c">듀오톤</div></div></div>
+        <div class="cap"><b>리소그래프 듀오톤</b><span>전기 블루 + 주홍, 크림 위. 인디·프린트·젊음. 겹칠 때 살아남.</span></div>
+      </div>
+      <div class="opt" data-atom="color"><span class="tag">B3</span><span class="pick">● 선택</span>
+        <div class="pal swatchwrap"><i style="background:#ffffff"></i><i style="background:#0a0a0a"></i><i style="background:#c8ff00"></i>
+          <div class="mini"><div class="mt" style="color:#0a0a0a">모노 +</div><div class="md" style="color:#0a0a0a;background:#c8ff00;padding:2px 6px">acid</div></div></div>
+        <div class="cap"><b>순수 흑백 + 애시드 한 방울</b><span>극단적 대비. 형광 라임(또는 오렌지) 하나로 긴장. 가장 과감.</span></div>
+      </div>
+      <div class="opt" data-atom="color"><span class="tag">B4</span><span class="pick">● 선택</span>
+        <div class="pal swatchwrap"><i style="background:#1a1a17"></i><i style="background:#3a3a34"></i><i style="background:#ff7a1a"></i>
+          <div class="mini"><div class="mt" style="color:#ff7a1a">시그널</div><div class="md" style="color:#e7e3d8">technical dark</div></div></div>
+        <div class="cap"><b>테크니컬 다크 + 시그널 오렌지</b><span>따뜻한 흑·회색 · 신호등 오렌지. 계기판·시스템 UI의 정밀함.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXTURE -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">C</span><h2>Texture — 표면</h2><span class="q">평평함도 하나의 선택</span></div>
+    <div class="grid g4" style="grid-template-columns:repeat(2,1fr)">
+      <div class="opt" data-atom="texture" style="grid-column:span 1"><span class="tag">C1</span><span class="pick">● 선택</span><div class="tex tx-flat"><span class="lab2">순수 플랫 (스위스)</span></div><div class="cap"><b>무텍스처 / 완벽히 평평</b><span>디지털 순수. 표면 대신 여백과 활자가 전부.</span></div></div>
+      <div class="opt" data-atom="texture"><span class="tag">C2</span><span class="pick">● 선택</span><div class="tex tx-paper"><span class="lab2">페이퍼 그레인</span></div><div class="cap"><b>종이 그레인</b><span>미세한 입자. 아날로그·따뜻함·손맛.</span></div></div>
+      <div class="opt" data-atom="texture"><span class="tag">C3</span><span class="pick">● 선택</span><div class="tex tx-half"><span class="lab2">하프톤 도트</span></div><div class="cap"><b>하프톤 / 인쇄 망점</b><span>망점. 리소·만화·프린트의 질감.</span></div></div>
+      <div class="opt" data-atom="texture"><span class="tag">C4</span><span class="pick">● 선택</span><div class="tex tx-xerox"><span class="lab2">제록스 노이즈</span></div><div class="cap"><b>제록스 / 복사기 노이즈</b><span>거친 흑백 노이즈. 진(zine)·날것·저항.</span></div></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr;margin-top:16px;max-width:320px">
+      <div class="opt" data-atom="texture"><span class="tag">C5</span><span class="pick">● 선택</span><div class="tex tx-grad"><span class="lab2">소프트 그라디언트 메시</span></div><div class="cap"><b>은은한 그라디언트 메시</b><span>따뜻한 빛번짐. 애플·부드러움·프리미엄.</span></div></div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">D</span><h2>Form — 골격</h2><span class="q">모서리·선·그림자</span></div>
+    <div class="grid g4">
+      <div class="opt" data-atom="form"><span class="tag">D1</span><span class="pick">● 선택</span>
+        <div class="form fm-sharp"><button class="fbtn">서비스 →</button><span class="chipx">Swift</span><div class="fdiv"></div></div>
+        <div class="cap"><b>샤프 / 직각·브루탈</b><span>0 라운드, 굵은 직선. 단호하고 시스템적.</span></div>
+      </div>
+      <div class="opt" data-atom="form"><span class="tag">D2</span><span class="pick">● 선택</span>
+        <div class="form fm-hair"><button class="fbtn">서비스 →</button><span class="chipx">Swift</span><div class="fdiv"></div></div>
+        <div class="cap"><b>헤어라인 / 에디토리얼</b><span>얇은 선, 최소 장식. 정제·여백 중심.</span></div>
+      </div>
+      <div class="opt" data-atom="form"><span class="tag">D3</span><span class="pick">● 선택</span>
+        <div class="form fm-soft"><button class="fbtn">서비스 →</button><span class="chipx">Swift</span><div class="fdiv"></div></div>
+        <div class="cap"><b>소프트 / 라운드·필</b><span>둥근 모서리, 알약형. 친근·부드러움.</span></div>
+      </div>
+      <div class="opt" data-atom="form"><span class="tag">D4</span><span class="pick">● 선택</span>
+        <div class="form fm-sticker"><button class="fbtn">서비스 →</button><span class="chipx">Swift</span><div class="fdiv"></div></div>
+        <div class="cap"><b>스티커 / 컷아웃·오프셋</b><span>딱딱한 그림자, 스티커 느낌. 놀이·개성·과감.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note"><div class="box">
+    <b>고르는 법.</b> 정답은 없어요. 방금 만든 라이트·미니멀 v5는 대충 <b>A2/A4 · B1 · C1 · D2</b> 근처의 안전한 조합이에요. 거기서 벗어날수록 "종원"이 돼요.<br><br>
+    예를 들어 — <b>A4(모노) + B4(테크니컬 다크+오렌지) + C1(플랫) + D1(샤프)</b> 를 고르면 "계기판 같은 시스템 엔지니어" 결이 되고, <b>A2(세리프) + B1(잉크) + C2(종이) + D2(헤어라인)</b> 이면 "인쇄된 에디토리얼" 결이 돼요. <b>A3(콘덴스드) + B3(흑백+애시드) + C4(제록스)</b> 는 "진(zine)·브루탈"이고요.<br><br>
+    원자별로 (A? / B? / C? / D?) 골라주거나, "이 조합 느낌" 한 줄만 던져줘도 돼요. 그걸로 포폴 전체를 그 DNA로 다시 만들게요.
+  </div></div>
+
+<script>
+  document.querySelectorAll(".opt").forEach(function(o){
+    o.addEventListener("click",function(){
+      // single-select per atom
+      var atom=o.getAttribute("data-atom");
+      document.querySelectorAll('.opt[data-atom="'+atom+'"]').forEach(function(x){ if(x!==o) x.classList.remove("sel"); });
+      o.classList.toggle("sel");
+    });
+  });
+</script>
+</body>
+</html>

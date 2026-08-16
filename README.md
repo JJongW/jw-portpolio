@@ -1,0 +1,82 @@
+# jw_portpolio — 신종원 포트폴리오 작업
+
+이 폴더는 신종원(JJongW)의 **개인 브랜드 포트폴리오 사이트**와 그에 딸린 **에셋 생성 파이프라인 · 글 · 홍보물**을 모아둔 작업 공간이다.
+
+---
+
+## 1. 확정된 방향
+
+**정체성**
+- iOS 개발자로 출발 → 웹·AI·데이터까지 아우르는 **풀스택 프로덕트 개발자**.
+- 한 줄: **"기능보다 문제를 먼저 정의한다."** (모든 활동·프로젝트에 일관된 축)
+- 3원칙: ① 문제부터 의심한다 ② 혼자 끝까지 간다 ③ 실패를 감추지 않는다.
+
+**대표 프로젝트 4종**
+- **Roam** — 전시·박람회 AI 관람 동행자(풀스택 단독, LIVE, roam.ai.kr)
+- **Articket** — 공연·티켓 발견/예매 iOS 앱(Clean Architecture, Startup DNA 최우수상 계열)
+- **오디가(odiga)** — 큐레이션 지도 + AI 추천 CLI + 웹
+- **Nower** — iOS·macOS 캘린더/투두(iCloud 동기화)
+- 수상: DTech 한국사회복지협의회장상(2023) · Startup DNA 최우수상(2026)
+
+**비주얼 DNA (핵심 결정)**
+- 레퍼런스: `ref.jpg` / `ref2.jpg` — **얇고 섬세한 손그림 수채 보태니컬**(흰 코드프레스 종이, 주황 꽃 + 가는 초록 잎).
+- 원칙: **여린 수채 모티프 × 정제된 편집 타이포**의 대비. 흰 여백 최대, 색은 수술칼처럼 절제.
+- 참고 무드: growon.kr × visualidentity.studio × apple.com/iphone (정제·미니멀·미감).
+
+---
+
+## 2. 에셋 생성 파이프라인
+
+`gen-assets.mjs` — Gemini 이미지 모델로 레퍼런스 스타일의 보태니컬 에셋을 배치 생성.
+- 레퍼런스(`ref.jpg`,`ref2.jpg`)를 **스타일 참조**로 물려서 붓결을 맞춤.
+- 변수(종류·실루엣·잎·꽃·구도)를 조합해 **다양하게** 뽑음.
+- 각 에셋마다 **배경본(`이름.png`) + 배경제거본(`이름_nobg.png`)** 저장.
+
+**실행**
+```bash
+cd /Users/sjw/ted.urssu/jw_portpolio
+npm i @google/genai sharp        # 한 번만
+node --env-file="/Users/sjw/ted.urssu/Roam/.env" gen-assets.mjs
+```
+- 키는 Roam `.env`의 `GEMINI_API_KEY_2`를 재사용.
+- 저렴하게: 앞에 `IMAGE_MODEL=gemini-2.5-flash-image`.
+- 결과물은 `assets/`.
+- 참고: `botanical-prompt-kit.md`에 프롬프트·변수 시스템 정리(다른 이미지 AI에도 사용 가능).
+
+---
+
+## 3. 파일 구조
+
+```
+jw_portpolio/
+├─ README.md                  ← 이 문서
+├─ index.html                 ← 포폴 사이트 (v5, 라이트·미니멀 — 수채 리디자인 예정)
+├─ gen-assets.mjs             ← 에셋 배치 생성기
+├─ list-models.mjs            ← 사용 가능한 이미지 모델 확인 유틸
+├─ botanical-prompt-kit.md    ← 프롬프트/변주 시스템 레퍼런스
+├─ ref.jpg, ref2.jpg          ← 스타일 레퍼런스(수채)
+├─ assets/                    ← 생성된 에셋 (배경본 + *_nobg 투명본)
+├─ writing/
+│  ├─ roam-retrospective.md   ← Roam 제작 회고 (velog 발행용)
+│  └─ roam-launch-hooks.md    ← 링크드인·스레드·긱뉴스·디스콰이엇 훅
+└─ design/
+   └─ design-lab.html         ← 폰트·색·질감·형태 원자 탐색판
+```
+
+---
+
+## 4. 진행 상태 & 다음 할 일
+
+- [x] 정체성·프로젝트·여정 정리 (활동 내역 기반)
+- [x] 비주얼 방향 확정 — 손그림 수채 보태니컬
+- [x] 에셋 생성 파이프라인 구축 (레퍼런스 참조 + 배경/투명 2버전)
+- [ ] **에셋 대량 생성 → 마음에 드는 것 선별** (진행 중)
+- [ ] 선별한 에셋으로 **포폴 사이트(index.html) 수채 DNA로 재설계**
+- [ ] velog 회고 발행 + 채널별 훅 배포
+- [ ] 확인 필요: 이름 표기(신종원/Shin Jongwon), Articket–수상 연결 여부, velog·LinkedIn 링크
+
+---
+
+## 5. 열려 있는 메모
+- 배경 제거(`_nobg`)는 흰 종이 키아웃 방식 — 여린 가장자리가 갉이면 임계값 조정 또는 모델 기반 제거로 교체.
+- 포폴 사이트는 아직 수채 에셋이 반영 전(v5는 타이포 중심 뼈대). 에셋 확정되면 여기에 여리게 얹어 재설계.
