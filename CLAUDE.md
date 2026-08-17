@@ -14,6 +14,7 @@ There is no build, lint, or test tooling (`npm test` is a stub). Workflow is:
 
 ```bash
 open index.html                 # preview the site directly in a browser
+python3 -m http.server 8000       # ...then open http://localhost:8000/ — required since index.html now uses an ES module <script>, which file:// origins block
 open design/design-lab.html     # font/color/texture exploration sandbox
 ```
 
