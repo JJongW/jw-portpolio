@@ -144,15 +144,16 @@
   #curtain{position:fixed;left:0;right:0;bottom:0;z-index:0;background:var(--paper);
     border-top:1px dashed var(--line)}
   #path, #hero, #work, .u{position:relative;z-index:1;background:var(--paper)}
-  .contact{text-align:center;padding:clamp(90px,15vh,160px) clamp(24px,6vw,80px) 40px}
-  .contact .big{font-size:clamp(34px,6.5vw,84px);font-weight:840;letter-spacing:-.045em;line-height:1.02}
-  .mail{display:inline-block;margin-top:40px;font-size:clamp(18px,2.4vw,26px);font-weight:600;position:relative;padding-bottom:6px}
-  .mail::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--bloom);transform:scaleX(1);transform-origin:left;transition:transform .5s var(--ease)}
-  .mail:hover::after{transform:scaleX(0);transform-origin:right}
-  .csocials{margin-top:52px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
-  .csocials a{font-size:12.5px;letter-spacing:.08em;color:var(--dim);position:relative;padding-bottom:4px}
-  .csocials a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--dim);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-  .csocials a:hover::after{transform:scaleX(1);transform-origin:left}
+  .contact{padding:clamp(70px,12vh,120px) clamp(24px,6vw,80px) 40px}
+  .contact-msg{font-size:clamp(18px,2.4vw,26px);font-weight:640;letter-spacing:-.03em;max-width:36ch}
+  .contact-info{margin-top:44px;display:flex;flex-direction:column;gap:18px;font-size:14px}
+  .contact-info .mail{font-weight:600;position:relative;padding-bottom:4px}
+  .contact-info .mail::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--bloom);transform:scaleX(1);transform-origin:left;transition:transform .5s var(--ease)}
+  .contact-info .mail:hover::after{transform:scaleX(0);transform-origin:right}
+  .contact-social{display:flex;flex-wrap:wrap;gap:20px;align-items:baseline}
+  .contact-social a{font-size:13px;font-weight:600;color:var(--dim);position:relative;padding-bottom:3px}
+  .contact-social a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--dim);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+  .contact-social a:hover::after{transform:scaleX(1);transform-origin:left}
   footer{padding:32px clamp(24px,6vw,80px);display:flex;justify-content:space-between;border-top:1px dashed var(--line);font-size:11px;letter-spacing:.06em;color:var(--faint);flex-wrap:wrap;gap:8px}
 </style>
 </head>
@@ -286,12 +287,20 @@
   <div id="curtain-spacer"></div>
   <div id="curtain">
     <section class="contact" id="contact">
-      <div class="big rv">같이 만들 이야기가<br />있다면.</div>
-      <a class="mail rv s1" href="mailto:shinjw4675@gmail.com">shinjw4675@gmail.com</a>
-      <div class="csocials rv s2">
-        <a href="https://github.com/JJongW" target="_blank" rel="noopener">GITHUB</a>
-        <a href="[LinkedIn 링크]" target="_blank" rel="noopener">LINKEDIN</a>
-        <a href="[velog 링크]" target="_blank" rel="noopener">VELOG</a>
+      <div class="shead">
+        <span class="shead-water" aria-hidden="true">연락</span>
+        <div class="lbl rv">Get in touch</div>
+        <h1 class="shead-title">CONTACT</h1>
+      </div>
+      <p class="contact-msg rv">같이 만들 이야기가 있다면 편하게 연락해 주세요.</p>
+      <div class="contact-info rv s1">
+        <div><span class="mlbl">[Mail]</span><a class="mail" href="mailto:shinjw4675@gmail.com">shinjw4675@gmail.com</a></div>
+        <div class="contact-social">
+          <span class="mlbl">[Social]</span>
+          <a href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub</a>
+          <a href="[LinkedIn 링크]" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="[velog 링크]" target="_blank" rel="noopener">Velog</a>
+        </div>
       </div>
     </section>
     <footer><span>© 2026 SHIN JONGWON</span><span>문제를 정의하고, 끝까지 판다.</span></footer>
