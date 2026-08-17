@@ -100,27 +100,42 @@
   .p p{margin-top:14px;font-size:15px;line-height:1.7;color:var(--dim)}
 
   /* work */
-  .proj{display:block;padding:52px 0;border-top:1px solid var(--line);position:relative;transition:padding-left .5s var(--ease)}
-  .proj:last-child{border-bottom:1px solid var(--line)}
-  .proj:hover{padding-left:14px}
+  #work{position:relative;padding-top:70px}
+  .watermark{position:absolute;top:0;right:clamp(24px,6vw,80px);z-index:0;
+    font-family:var(--display);font-weight:900;font-size:clamp(70px,14vw,200px);
+    color:var(--leaf);opacity:.15;letter-spacing:-.02em;line-height:1;pointer-events:none}
+  #work-pin{height:400vh;position:relative}
+  #work-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+  #work-track{display:flex;gap:100px;will-change:transform;padding:0 clamp(24px,6vw,80px)}
+
+  .proj{flex:0 0 min(680px,82vw);position:relative;padding:20px 0}
+  .proj-leaf{width:64px;height:auto;display:block;margin-bottom:20px}
   .proj-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .proj-name{font-size:clamp(34px,5.6vw,72px);font-weight:830;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:16px}
+  .proj-name{font-size:clamp(30px,4.6vw,52px);font-weight:830;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:16px}
   .proj-name .sm{font-size:.32em;font-weight:500;color:var(--faint);letter-spacing:0}
   .proj-name .dot{width:9px;height:9px;border-radius:50%;background:var(--bloom);display:inline-block;transform:translateY(-.4em)}
-  .proj-meta{font-size:13px;color:var(--faint);text-align:right;font-family:var(--mono);letter-spacing:.02em;line-height:1.6}
+  .proj-meta{font-size:12px;color:var(--faint);text-align:right;font-family:var(--mono);letter-spacing:.02em;line-height:1.6}
   .proj-meta .aw{color:var(--bloom)}
-  .proj-body{margin-top:26px;display:grid;gap:28px;grid-template-columns:1fr;max-width:1180px}
-  @media(min-width:820px){.proj-body{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:60px;align-items:start}}
-  .proj-hook{font-size:clamp(19px,2.3vw,26px);font-weight:640;letter-spacing:-.03em;line-height:1.32}
+  .proj-body{margin-top:22px;display:grid;gap:22px;grid-template-columns:1fr;max-width:640px}
+  .proj-hook{font-size:clamp(17px,2vw,22px);font-weight:640;letter-spacing:-.03em;line-height:1.32}
   .proj-hook .ac{color:var(--bloom)}
-  .proj-desc{font-size:15px;line-height:1.75;color:var(--dim)}
-  .proj-side{display:flex;flex-direction:column;gap:20px}
-  .stack{font-family:var(--mono);font-size:12px;color:var(--faint);line-height:2;letter-spacing:.01em}
-  .plinks{display:flex;flex-wrap:wrap;gap:22px}
-  .al{font-size:14px;font-weight:600;position:relative;padding-bottom:3px}
+  .proj-desc{font-size:13.5px;line-height:1.7;color:var(--dim)}
+  .proj-side{display:flex;flex-direction:column;gap:16px}
+  .stack{font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:2;letter-spacing:.01em}
+  .plinks{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+  .al{font-size:13px;font-weight:600;position:relative;padding-bottom:3px}
   .al::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
   .al:hover::after{transform:scaleX(1);transform-origin:left}
-  .al.pri{color:var(--bloom)}.al.pri::after{background:var(--bloom)}
+  .launch{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--bloom)}
+  .launch .c{width:30px;height:30px;border:1px solid var(--bloom);border-radius:50%;position:relative;flex:none}
+  .launch .c::after{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;background:var(--bloom);border-radius:50%;transform:translate(-50%,-50%)}
+
+  @media(prefers-reduced-motion:reduce){
+    #work-pin{height:auto}
+    #work-sticky{position:static;height:auto;overflow:visible;display:block}
+    #work-track{display:block;transform:none!important;padding:40px clamp(24px,6vw,80px)}
+    .proj{padding:36px 0;border-top:1px dashed var(--line)}
+  }
 
   /* journey */
   .jr{display:grid;gap:0;margin-top:20px}
@@ -189,10 +204,15 @@
   </div></section>
 
   <!-- 02 WORK -->
-  <section class="u" id="work"><div class="wrap white-space-normal">
-    <div class="lbl rv">02 — 만든 것들</div>
+  <section id="work">
+    <div class="watermark">WORK</div>
+    <div class="lbl rv" style="padding:0 clamp(24px,6vw,80px);max-width:1180px;margin:0 auto 0">02 — 만든 것들</div>
+    <div id="work-pin">
+      <div id="work-sticky">
+        <div id="work-track" class="wrap">
 
     <div class="proj rv">
+      <img class="proj-leaf" src="assets/sprig_nobg.png" alt="" width="200" height="260" />
       <div class="proj-h">
         <div class="proj-name">Roam <span class="dot"></span></div>
         <div class="proj-meta">전시·박람회 AI 관람 동행자<br />2026 · LIVE · 풀스택 단독</div>
@@ -204,12 +224,13 @@
         </div>
         <div class="proj-side">
           <div class="stack">Next.js 16 · React 19<br />TypeScript · Supabase<br />Gemini</div>
-          <div class="plinks"><a class="al pri" href="https://roam.ai.kr" target="_blank" rel="noopener">서비스 →</a><a class="al" href="[velog 링크]" target="_blank" rel="noopener">제작 회고 ↗</a><a class="al" href="https://github.com/JJongW/Roam" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="plinks"><a class="launch" href="https://roam.ai.kr" target="_blank" rel="noopener"><span class="c"></span>roam.ai.kr</a><a class="al" href="[velog 링크]" target="_blank" rel="noopener">제작 회고 ↗</a><a class="al" href="https://github.com/JJongW/Roam" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </div>
     </div>
 
     <div class="proj rv">
+      <img class="proj-leaf" src="assets/x-lemon-tree-sparse-and-airy-densely-layered-leaves-no-flowe_nobg.png" alt="" width="200" height="260" />
       <div class="proj-h">
         <div class="proj-name">Articket</div>
         <div class="proj-meta">공연·아티스트 발견 &amp; 예매 iOS 앱<br />2026 · <span class="aw">Startup DNA 최우수상</span></div>
@@ -221,12 +242,13 @@
         </div>
         <div class="proj-side">
           <div class="stack">Swift · UIKit<br />Clean Architecture<br />Supabase · Next.js Admin</div>
-          <div class="plinks"><a class="al" href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
         </div>
       </div>
     </div>
 
     <div class="proj rv">
+      <img class="proj-leaf" src="assets/x-wildflower-sprig-gently-weeping-cascading-sparse-leaves-a-_nobg.png" alt="" width="200" height="260" />
       <div class="proj-h">
         <div class="proj-name">오디가 <span class="sm">odiga</span></div>
         <div class="proj-meta">큐레이션 지도 + AI 추천 CLI · 웹<br />2026 · 풀스택</div>
@@ -238,12 +260,13 @@
         </div>
         <div class="proj-side">
           <div class="stack">React · Vite · Node CLI<br />Supabase · Kakao Maps<br />LangChain · Gemini</div>
-          <div class="plinks"><a class="al" href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
         </div>
       </div>
     </div>
 
     <div class="proj rv">
+      <img class="proj-leaf" src="assets/x-lavender-sprig-windswept-and-leaning-densely-layered-leave_nobg.png" alt="" width="200" height="260" />
       <div class="proj-h">
         <div class="proj-name">Nower</div>
         <div class="proj-meta">iOS · macOS 캘린더 &amp; 할 일 앱<br />2026 · v0.1.0</div>
@@ -255,11 +278,15 @@
         </div>
         <div class="proj-side">
           <div class="stack">Swift · SwiftUI · UIKit<br />Clean Architecture<br />iCloud</div>
-          <div class="plinks"><a class="al" href="https://github.com/JJongW/Nower" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="plinks"><a class="launch" href="https://github.com/JJongW/Nower" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
         </div>
       </div>
     </div>
-  </div></section>
+
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 03 여정 -->
   <section class="u" id="path"><div class="wrap white-space-normal">
@@ -332,7 +359,7 @@
   })();
 </script>
 <script type="module">
-  import { progress, activeWordCount } from "./assets/scroll-math.mjs";
+  import { progress, activeWordCount, carouselX } from "./assets/scroll-math.mjs";
 
   var nav = document.getElementById("nav");
   var workSection = document.getElementById("work");
@@ -369,6 +396,39 @@
   }
   addEventListener("scroll", updateWordHighlight, { passive: true });
   updateWordHighlight();
+
+  var workPin = document.getElementById("work-pin");
+  var workTrack = document.getElementById("work-track");
+  var navdots = document.getElementById("navdots");
+  var projCount = workTrack.querySelectorAll(".proj").length;
+
+  if (navdots) {
+    for (var i = 0; i < projCount; i++) {
+      var d = document.createElement("span");
+      d.className = "d";
+      navdots.appendChild(d);
+    }
+    navdots.hidden = false;
+  }
+
+  function updateWorkScrub(){
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var r = workPin.getBoundingClientRect();
+    var total = workPin.offsetHeight - innerHeight;
+    var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+    var x = carouselX(p, workTrack.scrollWidth, innerWidth, 24);
+    workTrack.style.transform = "translateX(" + x + "px)";
+
+    if (navdots) {
+      var activeIdx = Math.min(projCount - 1, Math.floor(p * projCount));
+      Array.from(navdots.children).forEach(function(dot, i){
+        dot.classList.toggle("active", i === activeIdx);
+      });
+    }
+  }
+  addEventListener("scroll", updateWorkScrub, { passive: true });
+  addEventListener("resize", updateWorkScrub);
+  updateWorkScrub();
 </script>
 </body>
 </html>
