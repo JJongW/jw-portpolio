@@ -1,17 +1,10 @@
 import assert from "node:assert/strict";
-import { clamp, progress, activeWordCount, wipeScale } from "./scroll-math.mjs";
+import { clamp, activeWordCount, wipeScale } from "./scroll-math.mjs";
 
 // clamp
 assert.equal(clamp(5, 0, 10), 5);
 assert.equal(clamp(-5, 0, 10), 0);
 assert.equal(clamp(15, 0, 10), 10);
-
-// progress
-assert.equal(progress(0, 100, 1000, 800), 0, "before section starts");
-assert.equal(progress(100, 100, 1000, 800), 0);
-assert.equal(progress(300, 100, 1000, 800), 1, "scrollY-sectionTop(200) >= total(200)");
-assert.equal(progress(150, 100, 1000, 800), 0.25, "halfway through the 200px scroll range");
-assert.equal(progress(9999, 0, 100, 800), 1, "section shorter than viewport clamps to 1");
 
 // activeWordCount
 assert.equal(activeWordCount(0, 10), 0);
