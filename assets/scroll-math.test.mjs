@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { clamp, progress, carouselX, activeWordCount, wipeScale } from "./scroll-math.mjs";
+import { clamp, progress, activeWordCount, wipeScale } from "./scroll-math.mjs";
 
 // clamp
 assert.equal(clamp(5, 0, 10), 5);
@@ -12,12 +12,6 @@ assert.equal(progress(100, 100, 1000, 800), 0);
 assert.equal(progress(300, 100, 1000, 800), 1, "scrollY-sectionTop(200) >= total(200)");
 assert.equal(progress(150, 100, 1000, 800), 0.25, "halfway through the 200px scroll range");
 assert.equal(progress(9999, 0, 100, 800), 1, "section shorter than viewport clamps to 1");
-
-// carouselX
-assert.equal(carouselX(0, 3000, 1200), 0);
-assert.equal(carouselX(1, 3000, 1200), -1800);
-assert.equal(carouselX(0.5, 3000, 1200), -900);
-assert.equal(carouselX(1, 1000, 1200), 0, "track narrower than viewport never goes negative");
 
 // activeWordCount
 assert.equal(activeWordCount(0, 10), 0);
