@@ -46,11 +46,6 @@
   .navlinks a{font-size:11.5px;letter-spacing:.06em;position:relative;opacity:.85}
   .navlinks a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
   .navlinks a:hover::after{transform:scaleX(1);transform-origin:left}
-  nav[data-state="carousel"] .navlinks{display:none}
-  nav:not([data-state="carousel"]) .navdots{display:none}
-  .navdots{display:flex;gap:8px;align-items:center}
-  .navdots .d{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .3s var(--ease),background .3s var(--ease)}
-  .navdots .d.active{width:18px;background:var(--bloom)}
   @media(max-width:640px){.navlinks{display:none}}
 
   .u{padding:clamp(80px,14vh,160px) clamp(24px,6vw,80px)}
@@ -110,42 +105,22 @@
   .p p{margin-top:14px;font-size:15px;line-height:1.7;color:var(--dim)}
 
   /* work */
-  #work{position:relative;padding-top:70px}
-  .watermark{position:absolute;top:0;right:clamp(24px,6vw,80px);z-index:0;
-    font-family:var(--display);font-weight:900;font-size:clamp(70px,14vw,200px);
-    color:var(--leaf);opacity:.15;letter-spacing:-.02em;line-height:1;pointer-events:none}
-  #work-pin{height:400vh;position:relative}
-  #work-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
-  #work-track{display:flex;gap:100px;will-change:transform;padding:0 clamp(24px,6vw,80px)}
-
-  .proj{flex:0 0 min(680px,82vw);position:relative;padding:20px 0}
-  .proj-leaf{width:64px;height:auto;display:block;margin-bottom:20px}
-  .proj-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .proj{padding:48px 0;border-top:1px dashed var(--line)}
   .proj-name{font-size:clamp(30px,4.6vw,52px);font-weight:830;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:16px}
   .proj-name .sm{font-size:.32em;font-weight:500;color:var(--faint);letter-spacing:0}
   .proj-name .dot{width:9px;height:9px;border-radius:50%;background:var(--bloom);display:inline-block;transform:translateY(-.4em)}
-  .proj-meta{font-size:12px;color:var(--faint);text-align:right;font-family:var(--mono);letter-spacing:.02em;line-height:1.6}
-  .proj-meta .aw{color:var(--bloom)}
-  .proj-body{margin-top:22px;display:grid;gap:22px;grid-template-columns:1fr;max-width:640px}
-  .proj-hook{font-size:clamp(17px,2vw,22px);font-weight:640;letter-spacing:-.03em;line-height:1.32}
+  .proj-hook{margin-top:20px;font-size:clamp(17px,2vw,22px);font-weight:640;letter-spacing:-.03em;line-height:1.32}
   .proj-hook .ac{color:var(--bloom)}
-  .proj-desc{font-size:13.5px;line-height:1.7;color:var(--dim)}
-  .proj-side{display:flex;flex-direction:column;gap:16px}
-  .stack{font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:2;letter-spacing:.01em}
-  .plinks{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+  .proj-desc{margin-top:14px;font-size:13.5px;line-height:1.7;color:var(--dim);max-width:64ch}
+  .proj-meta3{margin-top:22px;display:flex;flex-wrap:wrap;gap:24px 40px;font-size:12.5px;color:var(--ink)}
+  .proj-meta3 .aw{color:var(--bloom)}
+  .plinks{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
   .al{font-size:13px;font-weight:600;position:relative;padding-bottom:3px}
   .al::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
   .al:hover::after{transform:scaleX(1);transform-origin:left}
   .launch{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--bloom)}
   .launch .c{width:30px;height:30px;border:1px solid var(--bloom);border-radius:50%;position:relative;flex:none}
   .launch .c::after{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;background:var(--bloom);border-radius:50%;transform:translate(-50%,-50%)}
-
-  @media(prefers-reduced-motion:reduce){
-    #work-pin{height:auto}
-    #work-sticky{position:static;height:auto;overflow:visible;display:block}
-    #work-track{display:block;transform:none!important;padding:40px clamp(24px,6vw,80px)}
-    .proj{padding:36px 0;border-top:1px dashed var(--line)}
-  }
 
   /* wipe transition */
   #wipe{position:sticky;top:0;height:0;overflow:visible;z-index:40;pointer-events:none;
@@ -186,7 +161,6 @@
   <nav id="nav" data-state="hero">
     <div class="wm">SHIN JONGWON</div>
     <div class="navlinks" id="navlinks"><a href="#work">WORK</a><a href="#path">PATH</a><a href="#contact">CONTACT</a></div>
-    <div class="navdots" id="navdots" hidden></div>
   </nav>
 
   <!-- HERO -->
@@ -227,89 +201,64 @@
   </div></section>
 
   <!-- 02 WORK -->
-  <section id="work">
-    <div class="watermark">WORK</div>
-    <div class="lbl rv" style="padding:0 clamp(24px,6vw,80px);max-width:1180px;margin:0 auto 0">02 — 만든 것들</div>
-    <div id="work-pin">
-      <div id="work-sticky">
-        <div id="work-track">
-
-    <div class="proj rv">
-      <img class="proj-leaf" src="assets/sprig_nobg.png" alt="" width="200" height="260" loading="lazy" decoding="async" />
-      <div class="proj-h">
-        <div class="proj-name">Roam <span class="dot"></span></div>
-        <div class="proj-meta">전시·박람회 AI 관람 동행자<br />2026 · LIVE · 풀스택 단독</div>
-      </div>
-      <div class="proj-body">
-        <div>
-          <div class="proj-hook">"동선을 짜주는 앱을 만들다가, <span class="ac">동선을 버렸다.</span>"</div>
-          <p class="proj-desc" style="margin-top:18px">앱이 대신 판단하는 대신, 먼저 전시를 돌아본 친구(로미)가 판단할 재료를 놓아주는 AI 컴패니언으로 방향을 통째로 틀었습니다. 기획·개발·데이터·디자인 전 영역과 운영 콘솔·분석까지 혼자 맡았어요.</p>
-        </div>
-        <div class="proj-side">
-          <div class="stack">Next.js 16 · React 19<br />TypeScript · Supabase<br />Gemini</div>
-          <div class="plinks"><a class="launch" href="https://roam.ai.kr" target="_blank" rel="noopener"><span class="c"></span>roam.ai.kr</a><a class="al" href="[velog 링크]" target="_blank" rel="noopener">제작 회고 ↗</a><a class="al" href="https://github.com/JJongW/Roam" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
+  <section class="u" id="work"><div class="wrap">
+    <div class="shead">
+      <span class="shead-water" aria-hidden="true">작업</span>
+      <div class="lbl rv">02 — 만든 것들</div>
+      <div class="shead-row">
+        <h1 class="shead-title">WORK</h1>
+        <div class="shead-num"><span class="num">04</span><span class="numlbl">[Projects]</span></div>
       </div>
     </div>
 
     <div class="proj rv">
-      <img class="proj-leaf" src="assets/x-lemon-tree-sparse-and-airy-densely-layered-leaves-no-flowe_nobg.png" alt="" width="200" height="260" loading="lazy" decoding="async" />
-      <div class="proj-h">
-        <div class="proj-name">Articket</div>
-        <div class="proj-meta">공연·아티스트 발견 &amp; 예매 iOS 앱<br />2026 · <span class="aw">Startup DNA 최우수상</span></div>
+      <div class="proj-name">Roam <span class="dot"></span></div>
+      <div class="proj-hook">"동선을 짜주는 앱을 만들다가, <span class="ac">동선을 버렸다.</span>"</div>
+      <p class="proj-desc">앱이 대신 판단하는 대신, 먼저 전시를 돌아본 친구(로미)가 판단할 재료를 놓아주는 AI 컴패니언으로 방향을 통째로 틀었습니다. 기획·개발·데이터·디자인 전 영역과 운영 콘솔·분석까지 혼자 맡았어요.</p>
+      <div class="proj-meta3">
+        <div><span class="mlbl">[Year]</span>2026</div>
+        <div><span class="mlbl">[Stack]</span>Next.js 16 · React 19 · TypeScript · Supabase · Gemini</div>
+        <div><span class="mlbl">[Role]</span>풀스택 단독 · LIVE</div>
       </div>
-      <div class="proj-body">
-        <div>
-          <div class="proj-hook">흩어진 공연·티켓 정보를 한곳에서.</div>
-          <p class="proj-desc" style="margin-top:18px">분산된 공연·티켓 정보를 통합하는 iOS 앱. Clean Architecture 3계층 + Coordinator로 설계하고, 다중 예매처·Apple 로그인·오프라인 복원력까지 제품 수준으로 다뤘습니다. Next.js 관리자 콘솔과 함께 운영해요.</p>
-        </div>
-        <div class="proj-side">
-          <div class="stack">Swift · UIKit<br />Clean Architecture<br />Supabase · Next.js Admin</div>
-          <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
-        </div>
-      </div>
+      <div class="plinks"><a class="launch" href="https://roam.ai.kr" target="_blank" rel="noopener"><span class="c"></span>roam.ai.kr</a><a class="al" href="[velog 링크]" target="_blank" rel="noopener">제작 회고 ↗</a><a class="al" href="https://github.com/JJongW/Roam" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
 
     <div class="proj rv">
-      <img class="proj-leaf" src="assets/x-wildflower-sprig-gently-weeping-cascading-sparse-leaves-a-_nobg.png" alt="" width="200" height="260" loading="lazy" decoding="async" />
-      <div class="proj-h">
-        <div class="proj-name">오디가 <span class="sm">odiga</span></div>
-        <div class="proj-meta">큐레이션 지도 + AI 추천 CLI · 웹<br />2026 · 풀스택</div>
+      <div class="proj-name">Articket</div>
+      <div class="proj-hook">흩어진 공연·티켓 정보를 한곳에서.</div>
+      <p class="proj-desc">분산된 공연·티켓 정보를 통합하는 iOS 앱. Clean Architecture 3계층 + Coordinator로 설계하고, 다중 예매처·Apple 로그인·오프라인 복원력까지 제품 수준으로 다뤘습니다. Next.js 관리자 콘솔과 함께 운영해요.</p>
+      <div class="proj-meta3">
+        <div><span class="mlbl">[Year]</span>2026</div>
+        <div><span class="mlbl">[Stack]</span>Swift · UIKit · Clean Architecture · Supabase · Next.js Admin</div>
+        <div><span class="mlbl">[Award]</span><span class="aw">Startup DNA 최우수상</span></div>
       </div>
-      <div class="proj-body">
-        <div>
-          <div class="proj-hook">터미널에서 "홍대 점심 뭐 먹지?"</div>
-          <p class="proj-desc" style="margin-top:18px">직접 가본 곳만 담은 큐레이션 지도. 웹뿐 아니라 터미널에서 자연어로 코스를 추천받는 CLI(<span style="font-family:var(--mono);font-size:.85em">npm i -g odiga</span>)까지. React·Vite, Next.js 어드민, Node CLI, LangChain·Gemini를 엮었어요.</p>
-        </div>
-        <div class="proj-side">
-          <div class="stack">React · Vite · Node CLI<br />Supabase · Kakao Maps<br />LangChain · Gemini</div>
-          <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
-        </div>
-      </div>
+      <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
     </div>
 
     <div class="proj rv">
-      <img class="proj-leaf" src="assets/x-lavender-sprig-windswept-and-leaning-densely-layered-leave_nobg.png" alt="" width="200" height="260" loading="lazy" decoding="async" />
-      <div class="proj-h">
-        <div class="proj-name">Nower</div>
-        <div class="proj-meta">iOS · macOS 캘린더 &amp; 할 일 앱<br />2026 · v0.1.0</div>
+      <div class="proj-name">오디가 <span class="sm">odiga</span></div>
+      <div class="proj-hook">터미널에서 "홍대 점심 뭐 먹지?"</div>
+      <p class="proj-desc">직접 가본 곳만 담은 큐레이션 지도. 웹뿐 아니라 터미널에서 자연어로 코스를 추천받는 CLI(<span style="font-family:var(--mono);font-size:.85em">npm i -g odiga</span>)까지. React·Vite, Next.js 어드민, Node CLI, LangChain·Gemini를 엮었어요.</p>
+      <div class="proj-meta3">
+        <div><span class="mlbl">[Year]</span>2026</div>
+        <div><span class="mlbl">[Stack]</span>React · Vite · Node CLI · Supabase · Kakao Maps · LangChain · Gemini</div>
+        <div><span class="mlbl">[Role]</span>풀스택</div>
       </div>
-      <div class="proj-body">
-        <div>
-          <div class="proj-hook">iCloud로 기기 사이를 오가는 일정.</div>
-          <p class="proj-desc" style="margin-top:18px">SwiftUI(macOS)와 UIKit(iOS)을 함께 쓴 캘린더·투두 앱. iCloud 동기화로 기기 간 상태를 잇고, 공휴일 API·반복 일정을 처리합니다. Semantic Versioning·Conventional Commits로 릴리즈 체계까지.</p>
-        </div>
-        <div class="proj-side">
-          <div class="stack">Swift · SwiftUI · UIKit<br />Clean Architecture<br />iCloud</div>
-          <div class="plinks"><a class="launch" href="https://github.com/JJongW/Nower" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
-        </div>
-      </div>
+      <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
     </div>
 
-        </div>
+    <div class="proj rv">
+      <div class="proj-name">Nower</div>
+      <div class="proj-hook">iCloud로 기기 사이를 오가는 일정.</div>
+      <p class="proj-desc">SwiftUI(macOS)와 UIKit(iOS)을 함께 쓴 캘린더·투두 앱. iCloud 동기화로 기기 간 상태를 잇고, 공휴일 API·반복 일정을 처리합니다. Semantic Versioning·Conventional Commits로 릴리즈 체계까지.</p>
+      <div class="proj-meta3">
+        <div><span class="mlbl">[Year]</span>2026</div>
+        <div><span class="mlbl">[Stack]</span>Swift · SwiftUI · UIKit · Clean Architecture · iCloud</div>
+        <div><span class="mlbl">[Role]</span>v0.1.0</div>
       </div>
+      <div class="plinks"><a class="launch" href="https://github.com/JJongW/Nower" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
     </div>
-  </section>
+  </div></section>
 
   <div id="wipe" aria-hidden="true"><img src="assets/bloom_nobg.png" alt="" width="400" height="400" loading="lazy" decoding="async" /></div>
 
@@ -395,21 +344,12 @@
     requestAnimationFrame(raf);
   }
 
-  import { progress, activeWordCount, carouselX, wipeScale } from "./assets/scroll-math.mjs";
+  import { activeWordCount, wipeScale } from "./assets/scroll-math.mjs";
 
   var nav = document.getElementById("nav");
-  var workSection = document.getElementById("work");
-  var pathSection = document.getElementById("path");
 
   function updateNavState(){
-    var y = window.scrollY;
-    var vh = innerHeight;
-    var workTop = workSection.offsetTop;
-    var workP = progress(y, workTop, workSection.offsetHeight, vh);
-    var reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (y < vh * 0.6) nav.dataset.state = "hero";
-    else if (!reducedMotion && workP > 0 && workP < 1 && y < pathSection.offsetTop) nav.dataset.state = "carousel";
-    else nav.dataset.state = "content";
+    nav.dataset.state = (window.scrollY < innerHeight * 0.6) ? "hero" : "content";
   }
   addEventListener("scroll", updateNavState, { passive: true });
   updateNavState();
@@ -431,39 +371,6 @@
   }
   addEventListener("scroll", updateWordHighlight, { passive: true });
   updateWordHighlight();
-
-  var workPin = document.getElementById("work-pin");
-  var workTrack = document.getElementById("work-track");
-  var navdots = document.getElementById("navdots");
-  var projCount = workTrack.querySelectorAll(".proj").length;
-
-  if (navdots) {
-    for (var i = 0; i < projCount; i++) {
-      var d = document.createElement("span");
-      d.className = "d";
-      navdots.appendChild(d);
-    }
-    navdots.hidden = false;
-  }
-
-  function updateWorkScrub(){
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var r = workPin.getBoundingClientRect();
-    var total = workPin.offsetHeight - innerHeight;
-    var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-    var x = carouselX(p, workTrack.scrollWidth, innerWidth, 24);
-    workTrack.style.transform = "translateX(" + x + "px)";
-
-    if (navdots) {
-      var activeIdx = Math.min(projCount - 1, Math.floor(p * projCount));
-      Array.from(navdots.children).forEach(function(dot, i){
-        dot.classList.toggle("active", i === activeIdx);
-      });
-    }
-  }
-  addEventListener("scroll", updateWorkScrub, { passive: true });
-  addEventListener("resize", updateWorkScrub);
-  updateWorkScrub();
 
   var wipe = document.getElementById("wipe");
   var wipeImg = wipe ? wipe.querySelector("img") : null;
