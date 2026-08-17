@@ -88,7 +88,10 @@
   .lbl::before{content:"";width:26px;height:1px;background:var(--faint)}
 
   /* philosophy */
-  .stmt{font-size:clamp(28px,4.6vw,58px);line-height:1.12;font-weight:800;letter-spacing:-.04em;max-width:16ch}
+  .stmt{font-size:clamp(28px,4.6vw,58px);line-height:1.12;font-weight:800;letter-spacing:-.04em;max-width:20ch}
+  .stmt .w{color:var(--line);transition:color .25s linear}
+  .stmt .w.active{color:var(--ink)}
+  @media(prefers-reduced-motion:reduce){.stmt .w{color:var(--ink)!important}}
   .stmt .dim{color:var(--faint)}
   .prow{margin-top:90px;display:grid;gap:44px}
   @media(min-width:820px){.prow{grid-template-columns:repeat(3,1fr);gap:56px}}
@@ -173,7 +176,11 @@
   <!-- 01 관점 -->
   <section class="u"><div class="wrap white-space-normal">
     <div class="lbl rv">01 — 관점</div>
-    <h2 class="stmt rv s1">좋은 문제 정의가 있어야<br /><span class="dim">좋은 구조와 구현이 나온다.</span></h2>
+    <h2 class="stmt" id="stmt">
+      <span class="w">좋은</span> <span class="w">문제</span> <span class="w">정의가</span>
+      <span class="w">있어야</span> <span class="w">좋은</span> <span class="w">구조와</span>
+      <span class="w">구현이</span> <span class="w">나온다.</span>
+    </h2>
     <div class="prow">
       <div class="p rv s1"><div class="pn">01</div><h3>문제부터 의심한다</h3><p>기능이 아니라 사용자의 맥락을 먼저 정의한다. 우선순위는 그다음에 나온다.</p></div>
       <div class="p rv s2"><div class="pn">02</div><h3>혼자 끝까지 간다</h3><p>기획·UX·디자인·개발·데이터·운영까지. 0에서 1을 직접 세운다.</p></div>
@@ -325,7 +332,7 @@
   })();
 </script>
 <script type="module">
-  import { progress } from "./assets/scroll-math.mjs";
+  import { progress, activeWordCount } from "./assets/scroll-math.mjs";
 
   var nav = document.getElementById("nav");
   var workSection = document.getElementById("work");
@@ -350,6 +357,18 @@
     if (el) el.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
   tick(); setInterval(tick, 1000);
+
+  var stmt = document.getElementById("stmt");
+  var words = stmt ? Array.from(stmt.querySelectorAll(".w")) : [];
+  function updateWordHighlight(){
+    if (!stmt || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var r = stmt.getBoundingClientRect();
+    var p = 1 - Math.min(1, Math.max(0, r.top / innerHeight));
+    var active = activeWordCount(p, words.length);
+    words.forEach(function(w, i){ w.classList.toggle("active", i < active); });
+  }
+  addEventListener("scroll", updateWordHighlight, { passive: true });
+  updateWordHighlight();
 </script>
 </body>
 </html>
