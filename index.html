@@ -125,7 +125,8 @@
   /* wipe transition */
   #wipe{position:sticky;top:0;height:0;overflow:visible;z-index:40;pointer-events:none;
     display:flex;align-items:center;justify-content:center}
-  #wipe img{width:120px;height:120px;transform:scale(1);transform-origin:center;will-change:transform}
+  #wipe span{font-family:var(--disp);font-weight:900;font-size:clamp(48px,10vw,140px);
+    color:var(--leaf);line-height:1;transform:scale(1);transform-origin:center;will-change:transform}
   @media(prefers-reduced-motion:reduce){#wipe{display:none}}
 
   /* journey */
@@ -260,7 +261,7 @@
     </div>
   </div></section>
 
-  <div id="wipe" aria-hidden="true"><img src="assets/bloom_nobg.png" alt="" width="400" height="400" loading="lazy" decoding="async" /></div>
+  <div id="wipe" aria-hidden="true"><span>작업</span></div>
 
   <!-- 03 여정 -->
   <section class="u" id="path"><div class="wrap white-space-normal">
@@ -373,18 +374,19 @@
   updateWordHighlight();
 
   var wipe = document.getElementById("wipe");
-  var wipeImg = wipe ? wipe.querySelector("img") : null;
+  var wipeEl = wipe ? wipe.querySelector("span") : null;
+  var wipeBoundaryEl = document.getElementById("work");
 
   function updateWipe(){
     if (!wipe || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var pinRect = workPin.getBoundingClientRect();
-    var pinBottom = pinRect.bottom + window.scrollY;
-    var zoneStart = pinBottom - innerHeight * 0.4;
-    var zoneEnd = pinBottom + innerHeight * 0.1;
+    var boundaryRect = wipeBoundaryEl.getBoundingClientRect();
+    var boundaryBottom = boundaryRect.bottom + window.scrollY;
+    var zoneStart = boundaryBottom - innerHeight * 0.4;
+    var zoneEnd = boundaryBottom + innerHeight * 0.1;
     var raw = (window.scrollY - zoneStart) / (zoneEnd - zoneStart);
     var p = Math.min(1, Math.max(0, raw));
-    var scale = wipeScale(p, 0, 1, 9);
-    wipeImg.style.transform = "scale(" + scale + ")";
+    var scale = wipeScale(p, 0, 1, 6);
+    wipeEl.style.transform = "scale(" + scale + ")";
     wipe.style.opacity = String(p <= 0 ? 0 : p < 0.8 ? 1 : Math.max(0, 1 - (p - 0.8) / 0.2));
     wipe.style.visibility = (p <= 0 || p >= 1) ? "hidden" : "visible";
   }
