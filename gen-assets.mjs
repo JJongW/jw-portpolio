@@ -44,6 +44,7 @@ const CURATED = [
   { name: "leaf",       aspect: "1:1",  subject: "a single slender leafy twig with fine delicate watercolor leaves, small and centered with lots of white space" },
   { name: "bloom",      aspect: "1:1",  subject: "one small orange flower with a soft center and a few fine leaves, small and centered with lots of white space" },
   { name: "vine",       aspect: "9:16", subject: "a long thin trailing vine with a few tiny orange flowers and fine leaves, delicate, curving gently down the tall page with lots of white space" },
+  { name: "olive",      aspect: "3:4",  subject: "a small sprig of a delicate olive tree — slender silvery-green leaves and a few tiny olives, small and centered with lots of white space" },
 ];
 
 // (B) 변수 조합 탐색 — 자동 확장 (원하는 만큼 켜기). MAX_COMBO로 폭주 방지.
