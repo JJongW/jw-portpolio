@@ -330,6 +330,7 @@
     <footer><span>© 2026 SHIN JONGWON</span><span>문제를 정의하고, 끝까지 판다.</span></footer>
   </div>
 
+<script src="https://cdn.jsdelivr.net/gh/darkroomengineering/lenis@1.1.13/bundled/lenis.min.js"></script>
 <script>
   // hero line reveal
   window.addEventListener("load", function(){ var h=document.getElementById("h1"); if(h) h.classList.add("go"); });
@@ -374,6 +375,13 @@
   })();
 </script>
 <script type="module">
+  var lenis = null;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && window.Lenis) {
+    lenis = new window.Lenis();
+    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+
   import { progress, activeWordCount, carouselX, wipeScale } from "./assets/scroll-math.mjs";
 
   var nav = document.getElementById("nav");
