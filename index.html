@@ -137,6 +137,12 @@
     .proj{padding:36px 0;border-top:1px dashed var(--line)}
   }
 
+  /* wipe transition */
+  #wipe{position:sticky;top:0;height:0;overflow:visible;z-index:40;pointer-events:none;
+    display:flex;align-items:center;justify-content:center}
+  #wipe img{width:120px;height:120px;transform:scale(1);transform-origin:center;will-change:transform}
+  @media(prefers-reduced-motion:reduce){#wipe{display:none}}
+
   /* journey */
   .jr{display:grid;gap:0;margin-top:20px}
   .je{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line-soft);align-items:baseline}
@@ -288,6 +294,8 @@
     </div>
   </section>
 
+  <div id="wipe" aria-hidden="true"><img src="assets/bloom_nobg.png" alt="" width="400" height="400" /></div>
+
   <!-- 03 여정 -->
   <section class="u" id="path"><div class="wrap white-space-normal">
     <div class="lbl rv">03 — 여정</div>
@@ -359,7 +367,7 @@
   })();
 </script>
 <script type="module">
-  import { progress, activeWordCount, carouselX } from "./assets/scroll-math.mjs";
+  import { progress, activeWordCount, carouselX, wipeScale } from "./assets/scroll-math.mjs";
 
   var nav = document.getElementById("nav");
   var workSection = document.getElementById("work");
@@ -429,6 +437,23 @@
   addEventListener("scroll", updateWorkScrub, { passive: true });
   addEventListener("resize", updateWorkScrub);
   updateWorkScrub();
+
+  var wipe = document.getElementById("wipe");
+  var wipeImg = wipe ? wipe.querySelector("img") : null;
+
+  function updateWipe(){
+    if (!wipe || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var pinBottom = workPin.offsetTop + workPin.offsetHeight;
+    var zoneStart = pinBottom - innerHeight * 0.4;
+    var zoneEnd = pinBottom + innerHeight * 0.1;
+    var raw = (window.scrollY - zoneStart) / (zoneEnd - zoneStart);
+    var p = Math.min(1, Math.max(0, raw));
+    var scale = wipeScale(p, 0, 1, 9);
+    wipeImg.style.transform = "scale(" + scale + ")";
+    wipe.style.opacity = p > 0 ? "1" : "0";
+  }
+  addEventListener("scroll", updateWipe, { passive: true });
+  updateWipe();
 </script>
 </body>
 </html>
