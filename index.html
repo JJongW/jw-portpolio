@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>신종원 — 문제를 먼저 정의하는 개발자</title>
+<title>신종원, 문제를 먼저 정의하는 개발자</title>
 <meta name="description" content="iOS에서 시작해 제품 전체를 만드는 풀스택 개발자 신종원. 기능보다 문제를 먼저 정의합니다." />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   @font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;
     src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");}
@@ -17,9 +17,14 @@
     --bloom:#D9531F; --leaf:#5B7A4A;
     --disp:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-    --display:"Playfair Display",serif;
+    --display:"Geist",-apple-system,sans-serif;
     --ease:cubic-bezier(.16,1,.3,1);
-    --ease-big:cubic-bezier(.76,0,.24,1);
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --paper:#171613; --ink:#F3F1EA; --dim:#B9B4A8; --faint:#746F62;
+      --line:rgba(243,241,234,.14); --line-soft:rgba(243,241,234,.07);
+    }
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -27,14 +32,8 @@
   a{color:inherit;text-decoration:none}
   ::selection{background:var(--ink);color:var(--paper)}
 
-  #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.5;mix-blend-mode:multiply}
-
-  .pointer{position:fixed;top:0;left:0;width:44px;height:44px;border:1px solid var(--bloom);
-    border-radius:50%;pointer-events:none;z-index:9999;display:none;transform:translate(-50%,-50%)}
-  .pointer-dot{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;
-    background:var(--bloom);transform:translate(-50%,-50%)}
-  @media(hover:hover) and (pointer:fine){.pointer{display:block}}
-  @media(prefers-reduced-motion:reduce){#grain{display:none}.pointer{display:none!important}}
+  #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.5;mix-blend-mode:overlay}
+  @media(prefers-reduced-motion:reduce){#grain{display:none}}
 
   /* nav */
   nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
@@ -55,7 +54,7 @@
 
   /* hero */
   #hero{min-height:100svh;padding:100px clamp(24px,6vw,80px) 40px;position:relative;
-    display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+    display:flex;flex-direction:column;justify-content:center;overflow:hidden}
   .social-v{position:absolute;right:20px;top:50%;transform:translateY(-50%) rotate(180deg);
     writing-mode:vertical-rl;display:flex;gap:22px;font-family:var(--mono);font-size:11px;color:var(--dim)}
   .hero-mid{margin:auto 0}
@@ -63,13 +62,6 @@
     color:var(--bloom);letter-spacing:-.01em;line-height:.92}
   .role{margin-top:20px;font-size:14px;font-weight:700;letter-spacing:.03em}
   .role .l2{display:block;margin-top:6px;font-weight:500;color:var(--dim);letter-spacing:-.02em}
-  .hero-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
-    border-top:1px dashed var(--line);padding-top:16px;font-family:var(--mono);font-size:11px;color:var(--dim)}
-  .hero-meta b{color:var(--ink);font-weight:500}
-  .nextbtn{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:12px;color:var(--ink)}
-  .nextbtn .c{width:34px;height:34px;border:1px solid var(--bloom);border-radius:50%;position:relative;flex:none}
-  .nextbtn .c::after{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;
-    background:var(--bloom);border-radius:50%;transform:translate(-50%,-50%)}
 
   /* reveal */
   .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
@@ -77,15 +69,8 @@
   .s1{transition-delay:.08s}.s2{transition-delay:.18s}.s3{transition-delay:.28s}
   @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
 
-  .lbl{font-size:12px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:52px}
-  .lbl::before{content:"";width:26px;height:1px;background:var(--faint)}
-
-  /* section head — crisp english title + large faint korean watermark */
+  /* section head - crisp english title */
   .shead{position:relative;padding-bottom:22px;margin-bottom:56px;border-bottom:1px dashed var(--line)}
-  .shead .lbl{margin-bottom:10px}
-  .shead-water{position:absolute;top:-14px;right:0;font-family:var(--disp);font-weight:900;
-    font-size:clamp(64px,12vw,160px);color:var(--faint);opacity:.4;line-height:1;
-    letter-spacing:-.02em;z-index:-1;pointer-events:none;user-select:none}
   .shead-title{font-family:var(--display);font-weight:900;font-size:clamp(34px,5vw,64px);
     color:var(--bloom);letter-spacing:-.01em;line-height:1;margin-top:6px}
   .shead-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:20px}
@@ -143,7 +128,7 @@
   .je .jd{margin-top:7px;font-size:14px;color:var(--dim);line-height:1.65;max-width:44rem}
   @media(max-width:640px){.je{grid-template-columns:1fr;gap:6px}}
 
-  /* contact — curtain reveal */
+  /* contact - curtain reveal */
   #curtain-spacer{height:max(70vh, 520px)}
   #curtain{position:fixed;left:0;right:0;bottom:0;z-index:0;background:var(--paper);
     border-top:1px dashed var(--line)}
@@ -163,7 +148,6 @@
 </head>
 <body>
   <canvas id="grain" aria-hidden="true"></canvas>
-  <div class="pointer" id="pointer" aria-hidden="true"><div class="pointer-dot"></div></div>
   <nav id="nav" data-state="hero">
     <div class="wm">SHIN JONGWON</div>
     <div class="navlinks" id="navlinks"><a href="#work">WORK</a><a href="#path">PATH</a><a href="#contact">CONTACT</a></div>
@@ -180,18 +164,11 @@
       <h1 class="wordmark">SHIN<br />JONGWON</h1>
       <div class="role">FULL-STACK PRODUCT DEVELOPER<span class="l2">iOS로 시작해 제품 전체를 만든다</span></div>
     </div>
-    <div class="hero-meta">
-      <div>Based in <b>Seoul</b></div>
-      <div>Local Time <b id="clock">--:--</b></div>
-      <a class="nextbtn" href="#path"><span class="c"></span>Scroll</a>
-    </div>
   </header>
 
   <!-- 01 관점 -->
   <section class="u"><div class="wrap">
     <div class="shead">
-      <span class="shead-water" aria-hidden="true">관점</span>
-      <div class="lbl rv">01 — 관점</div>
       <h2 class="shead-title">ABOUT</h2>
     </div>
     <h3 class="stmt" id="stmt">
@@ -209,8 +186,6 @@
   <!-- 02 WORK -->
   <section class="u" id="work"><div class="wrap">
     <div class="shead">
-      <span class="shead-water" aria-hidden="true">작업</span>
-      <div class="lbl rv">02 — 만든 것들</div>
       <div class="shead-row">
         <h2 class="shead-title">WORK</h2>
         <div class="shead-num"><span class="num">04</span><span class="numlbl">[Projects]</span></div>
@@ -224,7 +199,7 @@
       <div class="proj-meta3">
         <div><span class="mlbl">[Type]</span>전시·박람회 AI 관람 동행자</div>
         <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>Next.js 16 · React 19 · TypeScript · Supabase · Gemini</div>
+        <div><span class="mlbl">[Stack]</span>Next.js 16, React 19, TypeScript, Supabase, Gemini</div>
         <div><span class="mlbl">[Role]</span>풀스택 단독 · LIVE</div>
       </div>
       <div class="plinks"><a class="launch" href="https://roam.ai.kr" target="_blank" rel="noopener"><span class="c"></span>roam.ai.kr</a><a class="al" href="[velog 링크]" target="_blank" rel="noopener">제작 회고 ↗</a><a class="al" href="https://github.com/JJongW/Roam" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -237,7 +212,7 @@
       <div class="proj-meta3">
         <div><span class="mlbl">[Type]</span>공연·아티스트 발견 &amp; 예매 iOS 앱</div>
         <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>Swift · UIKit · Clean Architecture · Supabase · Next.js Admin</div>
+        <div><span class="mlbl">[Stack]</span>Swift, UIKit, Clean Architecture, Supabase, Next.js Admin</div>
         <div><span class="mlbl">[Award]</span><span class="aw">Startup DNA 최우수상</span></div>
       </div>
       <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
@@ -250,7 +225,7 @@
       <div class="proj-meta3">
         <div><span class="mlbl">[Type]</span>큐레이션 지도 + AI 추천 CLI · 웹</div>
         <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>React · Vite · Node CLI · Supabase · Kakao Maps · LangChain · Gemini</div>
+        <div><span class="mlbl">[Stack]</span>React, Vite, Node CLI, Supabase, Kakao Maps, LangChain, Gemini</div>
         <div><span class="mlbl">[Role]</span>풀스택</div>
       </div>
       <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
@@ -263,7 +238,7 @@
       <div class="proj-meta3">
         <div><span class="mlbl">[Type]</span>iOS · macOS 캘린더 &amp; 할 일 앱</div>
         <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>Swift · SwiftUI · UIKit · Clean Architecture · iCloud</div>
+        <div><span class="mlbl">[Stack]</span>Swift, SwiftUI, UIKit, Clean Architecture, iCloud</div>
         <div><span class="mlbl">[Role]</span>v0.1.0</div>
       </div>
       <div class="plinks"><a class="launch" href="https://github.com/JJongW/Nower" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
@@ -275,18 +250,16 @@
   <!-- 03 여정 -->
   <section class="u" id="path"><div class="wrap">
     <div class="shead">
-      <span class="shead-water" aria-hidden="true">여정</span>
-      <div class="lbl rv">03 — 여정</div>
       <h2 class="shead-title">JOURNEY</h2>
     </div>
     <h3 class="stmt rv s1">하드웨어에서 AI까지,<br /><span class="dim">범위를 넓혀 왔다.</span></h3>
     <div class="jr" style="margin-top:64px">
-      <div class="je rv"><div class="jy">2020–2024</div><div><div class="jt">전자전시회 · 하드웨어 + SW</div><div class="jd">아두이노·라즈베리파이로 무인 QR 사물함, 자동 서빙 로봇 제작. 제약 속에서 대안을 찾아 끝까지 동작시키는 실행력.</div></div></div>
-      <div class="je rv"><div class="jy">2021–2022</div><div><div class="jt">GDSC 숭실 · SSUML · AI/ML</div><div class="jd">CS231n, CNN·R-CNN 등 컴퓨터 비전을 학습하고 서비스에 적용. 기술을 제품 흐름 안에서 보는 시각을 얻었다.</div></div></div>
-      <div class="je rv"><div class="jy">2021–2022</div><div><div class="jt">IT단과대 부학생회장 · 리더십</div><div class="jd">해커톤·멘토링 프로그램을 기획하고, 여러 이해관계자 사이에서 우선순위를 조율하며 조직을 움직였다.</div></div></div>
-      <div class="je rv"><div class="jy">2022–2026</div><div><div class="jt">유어슈(Yourssu) · iOS 개발팀</div><div class="jd">학교 서비스 앱 유지보수, 디자인 시스템 컴포넌트 제작, MVC → MVVM-Clean 전환. RxSwift·SwiftUI·Tuist.</div></div></div>
+      <div class="je rv"><div class="jy">2020-2024</div><div><div class="jt">전자전시회 · 하드웨어 + SW</div><div class="jd">아두이노·라즈베리파이로 무인 QR 사물함, 자동 서빙 로봇 제작. 제약 속에서 대안을 찾아 끝까지 동작시키는 실행력.</div></div></div>
+      <div class="je rv"><div class="jy">2021-2022</div><div><div class="jt">GDSC 숭실 · SSUML · AI/ML</div><div class="jd">CS231n, CNN·R-CNN 등 컴퓨터 비전을 학습하고 서비스에 적용. 기술을 제품 흐름 안에서 보는 시각을 얻었다.</div></div></div>
+      <div class="je rv"><div class="jy">2021-2022</div><div><div class="jt">IT단과대 부학생회장 · 리더십</div><div class="jd">해커톤·멘토링 프로그램을 기획하고, 여러 이해관계자 사이에서 우선순위를 조율하며 조직을 움직였다.</div></div></div>
+      <div class="je rv"><div class="jy">2022-2026</div><div><div class="jt">유어슈(Yourssu) · iOS 개발팀</div><div class="jd">학교 서비스 앱 유지보수, 디자인 시스템 컴포넌트 제작, MVC → MVVM-Clean 전환. RxSwift·SwiftUI·Tuist.</div></div></div>
       <div class="je rv"><div class="jy">2023</div><div><div class="jt">DTech 기술디자인 공모전 <span class="aw">한국사회복지협의회장상</span></div><div class="jd">임산부를 위한 서비스를 iOS 개발 + UX 기획으로. 사용자 상황을 먼저 정의하는 사고를 굳혔다.</div></div></div>
-      <div class="je rv"><div class="jy">2026.05</div><div><div class="jt">Startup DNA Hackathon <span class="aw">최우수상</span></div><div class="jd">분산된 공연·티켓 정보를 통합하는 서비스. 짧은 시간에 설득력 있는 제품으로 완성 — 이후 Articket으로 이어졌다.</div></div></div>
+      <div class="je rv"><div class="jy">2026.05</div><div><div class="jt">Startup DNA Hackathon <span class="aw">최우수상</span></div><div class="jd">분산된 공연·티켓 정보를 통합하는 서비스. 짧은 시간에 설득력 있는 제품으로 완성했다. 이후 Articket으로 이어졌다.</div></div></div>
       <div class="je rv"><div class="jy">2026</div><div><div class="jt">HCI 칼리지 10기 → Roam 출시</div><div class="jd">UX 기획 공동 참여 + 풀스택 개발. 문제 정의부터 구현·운영까지 전 과정을 아우른 제품을 출시했다.</div></div></div>
     </div>
   </div></section>
@@ -296,8 +269,6 @@
   <div id="curtain">
     <section class="contact" id="contact">
       <div class="shead">
-        <span class="shead-water" aria-hidden="true">연락</span>
-        <div class="lbl rv">Get in touch</div>
         <h2 class="shead-title">CONTACT</h2>
       </div>
       <p class="contact-msg rv">같이 만들 이야기가 있다면 편하게 연락해 주세요.</p>
@@ -336,26 +307,12 @@
       if (frameCount % 3 === 0) {
         var img = ctx.createImageData(cv.width, cv.height);
         var d = img.data;
-        for (var i = 0; i < d.length; i += 4) { d[i]=d[i+1]=d[i+2]=0; d[i+3] = Math.random()*14; }
+        for (var i = 0; i < d.length; i += 4) { d[i]=d[i+1]=d[i+2]=128; d[i+3] = Math.random()*14; }
         ctx.putImageData(img, 0, 0);
       }
       requestAnimationFrame(draw);
     }
     draw();
-  })();
-
-  // custom cursor ring
-  (function(){
-    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var ring = document.getElementById("pointer");
-    var x=0, y=0, rx=0, ry=0;
-    addEventListener("mousemove", function(e){ x=e.clientX; y=e.clientY; });
-    (function loop(){
-      rx += (x-rx)*0.18; ry += (y-ry)*0.18;
-      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
-      requestAnimationFrame(loop);
-    })();
   })();
 </script>
 <script type="module">
@@ -369,37 +326,27 @@
   import { activeWordCount, wipeScale } from "./assets/scroll-math.mjs";
 
   var nav = document.getElementById("nav");
+  var stmt = document.getElementById("stmt");
+  var words = stmt ? Array.from(stmt.querySelectorAll(".w")) : [];
+  var wipe = document.getElementById("wipe");
+  var wipeEl = wipe ? wipe.querySelector("span") : null;
+  var wipeBoundaryEl = document.getElementById("work");
+  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   function updateNavState(){
     nav.dataset.state = (window.scrollY < innerHeight * 0.6) ? "hero" : "content";
   }
-  addEventListener("scroll", updateNavState, { passive: true });
-  updateNavState();
 
-  function tick(){
-    var el = document.getElementById("clock");
-    if (el) el.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  }
-  tick(); setInterval(tick, 1000);
-
-  var stmt = document.getElementById("stmt");
-  var words = stmt ? Array.from(stmt.querySelectorAll(".w")) : [];
   function updateWordHighlight(){
-    if (!stmt || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!stmt || reduceMotion.matches) return;
     var r = stmt.getBoundingClientRect();
     var p = 1 - Math.min(1, Math.max(0, r.top / innerHeight));
     var active = activeWordCount(p, words.length);
     words.forEach(function(w, i){ w.classList.toggle("active", i < active); });
   }
-  addEventListener("scroll", updateWordHighlight, { passive: true });
-  updateWordHighlight();
-
-  var wipe = document.getElementById("wipe");
-  var wipeEl = wipe ? wipe.querySelector("span") : null;
-  var wipeBoundaryEl = document.getElementById("work");
 
   function updateWipe(){
-    if (!wipe || !wipeEl || !wipeBoundaryEl || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!wipe || !wipeEl || !wipeBoundaryEl || reduceMotion.matches) return;
     var boundaryRect = wipeBoundaryEl.getBoundingClientRect();
     var boundaryBottom = boundaryRect.bottom + window.scrollY;
     var zoneStart = boundaryBottom - innerHeight * 0.4;
@@ -411,8 +358,18 @@
     wipe.style.opacity = String(p <= 0 ? 0 : p < 0.8 ? 1 : Math.max(0, 1 - (p - 0.8) / 0.2));
     wipe.style.visibility = (p <= 0 || p >= 1) ? "hidden" : "visible";
   }
-  addEventListener("scroll", updateWipe, { passive: true });
-  updateWipe();
+
+  var scrollTicking = false;
+  function onScroll(){
+    updateNavState();
+    updateWordHighlight();
+    updateWipe();
+    scrollTicking = false;
+  }
+  addEventListener("scroll", function(){
+    if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
 </script>
 </body>
 </html>
