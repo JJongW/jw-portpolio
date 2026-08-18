@@ -55,10 +55,10 @@
   /* hero */
   #hero{min-height:100svh;padding:100px clamp(24px,6vw,80px) 40px;position:relative;
     display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-  .hero-mid{padding-right:clamp(10vw,20vw,30vw)}
+  .hero-mid{padding-right:clamp(48px,20vw,320px);margin:auto 0}
+  @media(max-width:640px){.hero-mid{padding-right:0}}
   .social-v{position:absolute;right:20px;top:50%;transform:translateY(-50%) rotate(180deg);
     writing-mode:vertical-rl;display:flex;gap:22px;font-family:var(--mono);font-size:11px;color:var(--dim)}
-  .hero-mid{margin:auto 0}
   .wordmark{font-family:var(--display);font-weight:900;font-size:clamp(52px,10vw,140px);
     color:var(--bloom);letter-spacing:-.01em;line-height:.92}
   .role{margin-top:20px;font-size:14px;font-weight:700;letter-spacing:.03em}
@@ -96,8 +96,8 @@
 
   /* work */
   .proj{padding:48px 0;border-top:1px dashed var(--line)}
-  .proj:nth-child(even){margin-left:clamp(24px,6vw,64px)}
-  @media(max-width:768px){.proj:nth-child(even){margin-left:0}}
+  .proj:nth-child(even of .proj){margin-left:clamp(24px,6vw,64px)}
+  @media(max-width:768px){.proj:nth-child(even of .proj){margin-left:0}}
   .proj-name{font-size:clamp(30px,4.6vw,52px);font-weight:830;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:16px}
   .proj-name .sm{font-size:.32em;font-weight:500;color:var(--faint);letter-spacing:0}
   .proj-name .dot{width:9px;height:9px;border-radius:50%;background:var(--bloom);display:inline-block;transform:translateY(-.4em)}
@@ -174,7 +174,7 @@
     <div class="shead">
       <div class="shead-row">
         <h2 class="shead-title">ABOUT</h2>
-        <div class="shead-num"><span class="num">3</span><span class="numlbl">[Principles]</span></div>
+        <div class="shead-num"><span class="num">03</span><span class="numlbl">[Principles]</span></div>
       </div>
     </div>
     <h3 class="stmt" id="stmt">
