@@ -96,6 +96,8 @@
 
   /* work */
   .proj{padding:48px 0;border-top:1px dashed var(--line)}
+  .proj:nth-child(even){margin-left:clamp(24px,6vw,64px)}
+  @media(max-width:768px){.proj:nth-child(even){margin-left:0}}
   .proj-name{font-size:clamp(30px,4.6vw,52px);font-weight:830;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:16px}
   .proj-name .sm{font-size:.32em;font-weight:500;color:var(--faint);letter-spacing:0}
   .proj-name .dot{width:9px;height:9px;border-radius:50%;background:var(--bloom);display:inline-block;transform:translateY(-.4em)}
