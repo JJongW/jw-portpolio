@@ -25,6 +25,9 @@
 | Margin (화면 끝 여백) | base/sm: 12px · md/lg/xl: 24px | 별도 margin 토큰 없음, edge와 동일 값 재사용 | 불일치 |
 | Dashboard 그리드 컬럼 수 | Low 8 / Middle 12 / High Full-width | 컬럼 그리드 시스템 자체가 없음(카드 grid만 존재) | 해당 없음 (내 사이트는 Contents Layout 성격, Dashboard 아님) |
 
+**⚠️ 정정 (2026-08-22 후속 확인)**: 위 "콘텐츠 최대 너비"/"Gutter"/"Margin" 행은 Foundations 문서표 숫자를 그대로 인용한 것인데, **실제 seed-design.io 페이지를 열어 좌우 여백을 직접 측정하니 문서표와 다르다.** 1920px 화면에서 "SEED의 디자인 원칙" 제목의 실제 좌측 시작 위치는 384px — 이는 `max-width:1200px` 컨테이너를 `margin:auto`로 중앙 정렬하고 `padding:24px`를 더한 결과((1920-1200)/2+24=384)다. 즉 SEED 페이지의 큰 좌우 여백은 "Margin/Gutter 토큰이 크다"가 아니라 **콘텐츠 폭을 1200px로 고정하고 가운데 정렬하는 메커니즘**에서 나온다. 문서표의 Gutter(16-32px)·Margin(12-24px)은 컨테이너 내부 패딩일 뿐, 페이지 레벨 좌우 여백을 좌우하는 값이 아니다.
+
+내 사이트의 원래 `--gutter:clamp(24px,19.375vw,372px)`는 1920px에서 372px → 콘텐츠 폭 1176px로, SEED 실측 1200px과 사실상 일치한다. **이 값은 원래부터 SEED와 맞았고, 손댈 필요가 없었다.**
 ## 2. 간격/리듬 토큰
 
 **SEED 공식 spacing scale (Foundations → Spacing):**
