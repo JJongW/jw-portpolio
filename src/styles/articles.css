@@ -1,0 +1,2 @@
+.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-20)}
+@media(max-width:900px){.cards-grid{grid-template-columns:1fr;gap:var(--sp-40)}}
