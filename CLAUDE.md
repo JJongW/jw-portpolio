@@ -13,8 +13,8 @@ Read `README.md` (Korean) first — it has the confirmed identity/positioning co
 There is no build, lint, or test tooling (`npm test` is a stub). Workflow is:
 
 ```bash
-open index.html                 # preview the site directly in a browser
-python3 -m http.server 8000       # ...then open http://localhost:8000/ — required since index.html now uses an ES module <script>, which file:// origins block
+open index.html                 # preview the site directly in a browser (file:// 로 동작 — ES module 의존 없음)
+python3 -m http.server 8000     # 필요하면 http://localhost:8000/ 로도 확인
 open design/design-lab.html     # font/color/texture exploration sandbox
 ```
 
@@ -29,7 +29,15 @@ node list-models.mjs                                             # check which i
 
 ## Architecture
 
-**`index.html`** — the live site. Everything (styles, fonts via CDN `@font-face`, scroll/reveal animations) lives inline in one file; there's no component system or templating. CSS custom properties in `:root` (`--bg`, `--ink`, `--accent`, etc.) define the palette — change theme colors there. Sections are plain `<section>`/`div` blocks in document order; find a section by its content, not by a build manifest.
+**`index.html`** — the live site. Everything (styles, fonts via CDN, scroll/reveal animations) lives inline in one file; there's no component system or templating. Sections are plain `<section>`/`div` blocks in document order; find a section by its content, not by a build manifest.
+
+- 현재 구현은 Figma `MlNLItTzJ2ewyZ7A4ls6yU` node `11:1104` 디자인을 따른다. 토큰은 `:root`에 그대로 옮겨져 있다: `--paper #F4EFE4` / `--surface #fff` / `--sand #E9DFC9` / `--ink #171410` / `--ink-deep #1C0F06` / `--muted #7D766A` / `--brand #EF6A2C` / `--shell #171410`, 반경 `--r-card 26` `--r-frame 24` `--r-panel 20` `--r-pill 999`. 색을 바꾸려면 여기만 건드린다.
+- 1920 기준 고정값은 뷰포트 스케일로 옮겼다: `--gutter: clamp(24px,19.375vw,372px)`(디자인의 좌우 372px 인셋), `--edge: clamp(16px,1.25vw,24px)`, `--band: clamp(88px,10.4vw,200px)`.
+- 폰트 3축: 히어로 대제목 **GmarketSansBold**(noonfonts CDN), 라틴 UI **Inter**, 한글 본문 **Pretendard**(가변, `pretendardvariable.min.css`), 메타/모노 라벨 **IBM Plex Mono**. `--sans`는 `Inter, Pretendard` 순서라 라틴은 Inter, 한글은 Pretendard로 자동 분기된다.
+- 다크 모드는 nav의 `#theme-toggle` 버튼 → `html[data-theme="dark"]`에서 토큰만 재정의하고 `localStorage.theme`에 저장한다. 최초 진입은 항상 라이트(OS 설정 무시) — `localStorage`에 저장된 선택이 있을 때만 그걸 따른다.
+- 인터랙션은 3개뿐: 스크롤 리빌(`.rv` + IntersectionObserver, `.d1~.d4` 지연), 섹션별 네이티브 스크롤 스냅(`scroll-snap-type` + `scroll-padding-top:180px`), 캔버스 필름 그레인. 전부 `prefers-reduced-motion`에서 꺼진다. Lenis(JS 스무스 스크롤)는 네이티브 scroll-snap과 충돌해 모션이 부자연스러워져서 제거했다 — 다시 넣지 말 것.
+- CDN 주의: 예전에 쓰던 `gh/orioncactus/pretendard@.../woff2/PretendardVariable.woff2` 는 **404**다. `gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css` 를 쓴다.
+- `assets/scroll-math.mjs`는 이전 디자인의 단어 하이라이트·와이프 연출용이라 현재 페이지에서는 참조하지 않는다(테스트는 그대로 유효).
 
 **`gen-assets.mjs`** — asset factory, not app code. Key structure:
 - `STYLE` (top of file): the fixed watercolor-botanical style prompt suffix — do not casually edit, it's the locked "brush" for every generated asset.

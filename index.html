@@ -1,384 +1,672 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>신종원, 문제를 먼저 정의하는 개발자</title>
 <meta name="description" content="iOS에서 시작해 제품 전체를 만드는 풀스택 개발자 신종원. 기능보다 문제를 먼저 정의합니다." />
+<meta name="theme-color" content="#F4EFE4" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet" />
 <style>
-  @font-face{font-family:"Pretendard";font-weight:45 920;font-display:swap;
-    src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");}
-  :root{
-    --paper:#F6F4EF; --ink:#171613; --dim:#6c6a63; --faint:#a6a39b;
-    --line:rgba(23,22,19,.11); --line-soft:rgba(23,22,19,.06);
-    --bloom:#D9531F;
-    --disp:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-    --display:"Geist",-apple-system,sans-serif;
-    --ease:cubic-bezier(.16,1,.3,1);
-  }
-  @media(prefers-color-scheme:dark){
-    :root{
-      --paper:#171613; --ink:#F3F1EA; --dim:#B9B4A8; --faint:#746F62;
-      --line:rgba(243,241,234,.14); --line-soft:rgba(243,241,234,.07);
-    }
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{font-family:var(--disp);background:var(--paper);color:var(--ink);line-height:1.55;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--ink);color:var(--paper)}
+  /* ── fonts ─────────────────────────────────────────────── */
+  /* Pretendard(가변)는 위 <link>로 로드 — 한글 본문 담당 */
+  @font-face{font-family:"GmarketSansBold";font-weight:700;font-style:normal;font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");}
 
-  #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.5;mix-blend-mode:overlay}
+  /* ── design tokens (Figma: Untitled / 11:1104) ─────────── */
+  :root{
+    /* color */
+    --paper:#F4EFE4;        /* Ecru White  · page ground        */
+    --surface:#FFFFFF;      /* White       · card               */
+    --sand:#E9DFC9;         /* Stark White · card alt           */
+    --ink:#171410;          /* Zeus        · primary text       */
+    --ink-deep:#1C0F06;     /* Graphite    · text on brand      */
+    --muted:#7D766A;        /* Pablo       · secondary text     */
+    --brand:#EF6A2C;        /* Flamingo    · accent             */
+    --shell:#171410;        /* dark band wrapping work/journey  */
+    --shell-ink:#F4EFE4;
+    --line:rgba(23,20,16,.12);
+    --line-soft:rgba(23,20,16,.08);
+    --line-brand:rgba(28,15,6,.18);
+    --nav-bg:rgba(255,255,255,.55);
+    --grain-op:.5;
+
+    /* radius */
+    --r-card:16px; --r-frame:24px; --r-panel:20px; --r-pill:999px; --r-seam:48px; /* r-card: SEED 실측(rounded-r4)값으로 교체, 기존 26px은 스케일에 없는 임의값이었음. r-seam: hero→dark 프레임 전환부 전용, r-frame보다 크게 잡아야 육안으로 "의도된 커브"로 읽힘 */
+
+    /* rhythm — SEED spacing scale (seed-design.io Foundations → Spacing,
+       2px 정수 단위 실측값). docs/decisions/2026-08-22-seed-design-audit.md
+       §1,§2 참고. --edge/--gutter는 SEED 값 그대로 넣어봤다가 되돌림: 이 둘은
+       "글이 시작·끝나는 위치"를 눈에 편하게 잡으려고 넓은 화면에서 최대
+       372px까지 벌어지도록 의도적으로 잡아둔 리딩 컴포트 값이라, SEED의
+       좁은 앱/문서 사이트용 margin(12~24px)·gutter(16~32px)를 그대로 넣으면
+       와이드 스크린에서 텍스트가 화면 끝에 바짝 붙어버려 의도가 깨진다.
+       band(섹션 간 수직 여백)는 이 문제와 무관해서 SEED 스케일 유지. */
+    --sp-2:2px;--sp-4:4px;--sp-6:6px;--sp-8:8px;--sp-10:10px;--sp-12:12px;
+    --sp-14:14px;--sp-16:16px;--sp-18:18px;--sp-20:20px;--sp-24:24px;
+    --sp-28:28px;--sp-32:32px;--sp-36:36px;--sp-40:40px;--sp-48:48px;
+    --sp-52:52px;--sp-56:56px;--sp-64:64px;
+
+    --gutter:clamp(24px,19.375vw,372px);   /* 1920 → 372, 리딩 컴포트값 원복 */
+    --edge:clamp(16px,1.25vw,24px);        /* 1920 →  24, 리딩 컴포트값 원복 */
+    --band:var(--sp-48);     /* SEED 스케일 내 큰 단위(섹션 간 여백) */
+
+    /* sticky-label + scrolling-cards rhythm — measured directly off
+       seed-design.io's "SEED의 디자인 원칙" DOM (devtools, not eyeballed):
+       sticky title = md:sticky md:top-[110px]; card column =
+       lg:gap-[24vh] lg:motion-safe:pt-[95dvh] lg:motion-safe:pb-[40vh] */
+    --seed-sticky-top:110px;
+    --seed-card-gap:24vh;
+    --seed-lead-in:95vh;
+    --seed-hold-out:65vh;
+
+    /* type */
+    --sans:"Inter","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    --display:"GmarketSansBold","Pretendard","Inter",sans-serif;
+    --ease:cubic-bezier(.16,1,.3,1); /* legacy — being replaced by SEED curves below */
+
+    /* SEED Motion tokens — Foundations → Motion, seed-design.io 실측 그대로 */
+    --ease-linear:cubic-bezier(0,0,1,1);
+    --ease-func:cubic-bezier(.35,0,.35,1);     /* easing: 일반 기능적 micro motion */
+    --ease-enter:cubic-bezier(0,0,.15,1);
+    --ease-exit:cubic-bezier(.35,0,1,1);
+    --ease-enter-x:cubic-bezier(.03,.4,.1,1);  /* enter-expressive */
+    --ease-exit-x:cubic-bezier(.35,0,.95,.55); /* exit-expressive */
+    --d1:50ms;--d2:100ms;--d3:150ms;--d4:200ms;--d5:250ms;--d6:300ms;
+  }
+  @media(min-width:901px){
+    :root{ --band:var(--sp-64); } /* SEED 스케일 최대 단위 */
+  }
+  [data-theme="dark"]{
+    --paper:#12100D; --surface:#1E1B16; --sand:#2A241B;
+    --ink:#F4EFE4; --ink-deep:#1C0F06; --muted:#9A9285;
+    --shell:#0B0A08; --shell-ink:#F4EFE4;
+    --line:rgba(244,239,228,.14); --line-soft:rgba(244,239,228,.09);
+    --nav-bg:rgba(30,27,22,.55); --grain-op:.35;
+  }
+
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);
+    line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;
+    transition:background var(--d3) var(--ease-func),color var(--d3) var(--ease-func)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ol,ul{list-style:none}
+  ::selection{background:var(--brand);color:#fff}
+
+  #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:var(--grain-op);mix-blend-mode:overlay}
   @media(prefers-reduced-motion:reduce){#grain{display:none}}
 
-  /* nav */
-  nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
-    background:var(--paper);border:1px solid var(--line);border-radius:55px;
-    padding:12px 22px;display:flex;align-items:center;
-    transition:gap .4s var(--ease)}
-  nav[data-state="hero"]{gap:26px}
-  nav[data-state="content"]{gap:14px}
-  .wm{font-size:13px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
-  .navlinks{display:flex;gap:26px}
-  .navlinks a{font-size:11.5px;letter-spacing:.06em;position:relative;opacity:.85}
-  .navlinks a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
-  .navlinks a:hover::after{transform:scaleX(1);transform-origin:left}
-  @media(max-width:640px){.navlinks{display:none}}
+  /* ── nav (11:537) ──────────────────────────────────────── */
+  .nav{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:100;
+    display:flex;align-items:center;gap:22px;padding:12px 14px 12px 22px;
+    background:var(--nav-bg);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);
+    border:1px solid var(--line-soft);border-radius:var(--r-pill);
+    box-shadow:0 8px 24px -8px rgba(0,0,0,.28);max-width:calc(100vw - 32px);
+    transition:transform var(--d4) var(--ease-func),opacity var(--d4) var(--ease-func)}
+  .nav.nav--hidden{transform:translate(-50%,-140%);opacity:0}
+  @media(prefers-reduced-motion:reduce){.nav{transition:none}}
+  .nav-wm{font-size:13.5px;font-weight:800;letter-spacing:.27px;white-space:nowrap;color:var(--ink)}
+  .nav-links{display:flex;gap:22px}
+  .nav-links a{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;
+    transition:color var(--d3) var(--ease-func)}
+  .nav-links a:hover,.nav-links a.is-active{color:var(--ink)}
+  .nav-toggle{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.63px;
+    text-transform:uppercase;color:var(--muted);background:none;cursor:pointer;
+    border:1px solid var(--line-soft);border-radius:var(--r-pill);padding:7px 13px;
+    white-space:nowrap;flex:none;
+    transition:color var(--d3) var(--ease-func),border-color var(--d3) var(--ease-func)}
+  .nav-toggle:hover{color:var(--ink);border-color:var(--line)}
+  @media(max-width:640px){.nav{gap:14px;padding:10px 12px 10px 16px}.nav-links{display:none}}
 
-  .u{padding:clamp(110px,20vh,220px) clamp(24px,6vw,80px)}
-  .wrap{max-width:1180px;margin:0 auto}
+  /* ── frames ────────────────────────────────────────────── */
+  .page-scroll{position:relative;z-index:1}
+  .frame{padding:20px var(--edge)}
+  .frame--light{background:var(--paper)}
+  /* corrected 2026-08-23: user's own real-device screenshots (two separate
+     captures, ~90min apart) confirmed SEED's white→dark hero-entry seam DOES
+     show a visible rounded-corner peel at both edges — my earlier "SEED
+     never does this, flatten it" conclusion was wrong (drawn from automated
+     scroll captures that apparently kept missing the resting state). restored
+     the reveal, sized larger (--r-seam, not --r-frame) so it reads as a
+     deliberate curve rather than the earlier too-small "nick". Also found
+     the real reason it rendered invisible even before removal: .frame--light
+     had position:relative (added for an unrelated nav fix), which traps
+     #about's z-index inside light's own stacking context so it can never
+     out-rank the sibling .frame--dark — light must stay position:static. */
+  .frame--dark{background:var(--shell);color:var(--shell-ink);border-radius:0;
+    padding:var(--r-frame) var(--edge) 0;position:relative;z-index:1;
+    margin-top:calc(-1 * var(--r-seam))}
+  .gutter{padding-inline:var(--gutter)}
 
-  /* hero */
-  #hero{min-height:100svh;padding:100px clamp(24px,6vw,80px) 40px;position:relative;
-    display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-  .hero-mid{padding-right:clamp(48px,20vw,320px);margin:auto 0}
-  @media(max-width:640px){.hero-mid{padding-right:0}}
-  .social-v{position:absolute;right:20px;top:50%;transform:translateY(-50%) rotate(180deg);
-    writing-mode:vertical-rl;display:flex;gap:22px;font-family:var(--mono);font-size:11px;color:var(--dim)}
-  .wordmark{font-family:var(--display);font-weight:900;font-size:clamp(52px,10vw,140px);
-    color:var(--bloom);letter-spacing:-.01em;line-height:.92}
-  .role{margin-top:20px;font-size:14px;font-weight:700;letter-spacing:.03em}
-  .role .l2{display:block;margin-top:6px;font-weight:500;color:var(--dim);letter-spacing:-.02em}
+  /* ── hero (11:523) ─────────────────────────────────────── */
+  .hero{background:var(--paper);border-radius:var(--r-frame);overflow:hidden;
+    min-height:min(1200px,92vh);padding:clamp(110px,7.8vw,150px) 0 20px;
+    display:flex;flex-direction:column;justify-content:center}
+  .hero-inner{display:flex;flex-direction:column;gap:clamp(32px,2.9vw,56px)}
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+  .badge{display:inline-block;background:var(--brand);color:var(--ink-deep);
+    border-radius:var(--r-pill);padding:7px 16px;
+    font-size:12px;font-weight:700;letter-spacing:.84px;text-transform:uppercase;white-space:nowrap}
+  .hero-note{max-width:267px;text-align:right;color:var(--muted);
+    font-size:13.5px;font-weight:600;line-height:20.25px;padding-right:20px}
+  .hero-main{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(32px,8.3vw,160px);align-items:center}
+  .hero-title{font-family:var(--display);font-weight:700;
+    font-size:clamp(52px,6.25vw,120px);line-height:1.04;letter-spacing:-.028em;color:var(--ink)}
+  .hero-art{width:clamp(220px,24.2vw,464px);aspect-ratio:1;border-radius:var(--r-panel);overflow:hidden}
+  .hero-art img{width:100%;height:100%;object-fit:cover}
 
-  /* reveal */
-  .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+  /* ── section shell ─────────────────────────────────────── */
+  .band{padding-block:var(--band);min-height:min(1200px,92vh);
+    display:flex;flex-direction:column;justify-content:center}
+  /* #about/#work/#articles break from the one-screen .band pattern: each is
+     a normal-height block whose left-column title stays pinned
+     (position:sticky) while its cards scroll past on the right, one at a
+     time — this is the actual SEED pattern (seed-design.io "SEED의 디자인
+     원칙"), confirmed by reading its DOM: sticky title + tall gap-separated
+     card column, not a full-screen background wipe. */
+  #about{display:block;min-height:0}
+
+  /* work: full-screen pinned panel + horizontally-scrubbed card track.
+     #work is a tall spacer (JS sets its height = 100vh + scroll runway);
+     .work-pin is what actually sticks; .work-track's transform:translateX
+     is driven by scroll progress (see script at bottom). */
+  .work-wrap{position:relative;height:100vh}
+  .work-pin{position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;gap:var(--sp-40)}
+  .work-track{display:flex;gap:var(--sp-24);will-change:transform}
+  .work-track .card{flex:0 0 clamp(280px,32vw,420px)}
+  @media(prefers-reduced-motion:reduce){
+    .work-wrap{height:auto}
+    .work-pin{position:static;height:auto}
+    .work-track{flex-wrap:wrap;transform:none!important}
+  }
+  @media(max-width:900px){
+    .work-wrap{height:auto}
+    .work-pin{position:static;height:auto}
+    .work-track{overflow-x:auto;transform:none!important;scroll-snap-type:x proximity;
+      padding-bottom:var(--sp-16)}
+    .work-track .card{scroll-snap-align:start;flex-basis:80vw}
+  }
+  /* corrected again 2026-08-23: this radius is velocity-driven on SEED, not
+     static — flat at rest, curves during active momentum scroll (confirmed:
+     real-device screenshots always show it curved, every automated capture
+     including mid-fast-scroll ones shows flat, because CDP-dispatched wheel
+     ticks carry no inertia/velocity the way a real trackpad gesture does).
+     border-radius set to 0 here; the scroll-velocity JS below drives it. */
+  /* #about's own box must be full-bleed (cancel .frame's padding-inline)
+     even though its content is separately inset via .split.gutter — if
+     #about stops 24px short of the true edge, .frame--dark (which IS
+     full-bleed) shows a small square nick outside the curve at both edges
+     instead of the curve reaching the real corner. Found via a real-device
+     screenshot showing exactly that nick. */
+  #about{background:var(--paper);position:relative;z-index:2;border-radius:0;
+    margin-inline:calc(-1 * var(--edge))}
+  .band--tight{padding-block:clamp(56px,5vw,96px);min-height:min(1200px,92vh);
+    display:flex;flex-direction:column;justify-content:center}
+  .h2{font-size:clamp(26px,2.19vw,42px);font-weight:800;letter-spacing:-.015em;line-height:1.22}
+  .split{display:flex;gap:64px;align-items:flex-start}
+  .split .h2{position:sticky;top:var(--seed-sticky-top)}
+
+  /* ── principles / cards column (11:473, 16:1180) ─────────
+     shared sticky-label rhythm — both are just "a list of accent cards
+     scrolling past a pinned heading", so they take the same seed tokens. */
+  .principles,.cards{display:flex;flex-direction:column;gap:20px;flex:1;min-width:0;
+    padding:var(--seed-lead-in) 0 var(--seed-hold-out)}
+  @media(min-width:901px){.principles,.cards{gap:var(--seed-card-gap)}}
+  /* SEED 실측: 디자인 원칙 카드 640×506px(이미지 16:9 + 텍스트), hover는
+     transform 없이 색/투명도 변화만(버튼 hover와 동일 원칙). */
+  .principle{border-radius:var(--r-card);padding:30px;min-height:420px;max-width:640px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+  .principle:hover{filter:brightness(1.06)}
+  .principle .n{font-size:13px;font-weight:800;opacity:.6}
+  .principle h3{font-size:19px;font-weight:800;letter-spacing:-.01em;padding-top:18px}
+  .principle p{font-size:13px;line-height:20.15px;opacity:.78;margin-top:8px}
+  .p--brand{background:var(--brand);color:var(--ink-deep)}
+  .p--white{background:var(--surface);color:var(--ink)}
+  .p--sand{background:var(--sand);color:var(--ink)}
+  [data-theme="dark"] .p--sand{color:var(--ink)}
+
+  /* ── article cards (16:1180) — matches SEED "SEED가 자라나는 과정":
+     plain static grid, heading above (not sticky), no scroll mechanism.
+     gap 실측값 그대로: lg:gap-5(20px) / base:gap-[40px]. */
+  .cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-20)}
+  @media(max-width:900px){.cards-grid{grid-template-columns:1fr;gap:var(--sp-40)}}
+  .card{border-radius:var(--r-card);padding:28px;min-height:230px;max-width:640px;
+    display:flex;flex-direction:column}
+  .card:hover{filter:brightness(1.06)}
+  .card .kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.44px;opacity:.65}
+  .card h3{font-size:23px;font-weight:800;letter-spacing:-.01em;margin-top:20px}
+  .card .desc{font-size:12.5px;line-height:19.38px;opacity:.75;margin-top:8px}
+  .card .meta{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;opacity:.72;
+    font-family:var(--mono);font-size:11px;font-weight:500}
+  .card .meta a{transition:opacity var(--d3) var(--ease-func)}
+  .card .meta a:hover{opacity:.6}
+  .c--sand{background:var(--sand);color:var(--ink)}
+  .c--brand{background:var(--brand);color:var(--ink-deep)}
+  .c--brand .meta{border-top-color:var(--line-brand)}
+  .c--white{background:var(--surface);color:var(--ink)}
+  .c--outline{background:var(--sand);color:var(--ink-deep);border:1px solid var(--line)}
+  [data-theme="dark"] .c--outline{color:var(--ink)}
+  .card--soon{opacity:.55}
+
+  /* ── journey / bento (SEED 홈 상단 미디어 벤토 실측: grid-cols-[4fr_3fr_4fr_6fr]
+     gap-3(12px) rounded-r3(12px), 3열로 압축한 4fr/3fr/5fr 리듬).
+     타일 개수가 늘어나도 깨지지 않게 4n+1/2/3/0 패턴을 반복시킨다 — 새 타일을
+     추가할 때 nth-child 인덱스를 다시 배정할 필요 없이 그냥 뒤에 붙이면 됨. */
+  .bento{display:grid;grid-template-columns:4fr 3fr 5fr;
+    grid-auto-rows:minmax(140px,1fr);grid-auto-flow:row dense;gap:var(--sp-12)}
+  .bento-tile{border-radius:12px;padding:24px;display:flex;flex-direction:column;
+    justify-content:flex-end}
+  .bento-tile:hover{filter:brightness(1.06)}
+  .bento-tile:nth-child(4n+1){grid-column:1;grid-row:span 2}
+  .bento-tile:nth-child(4n+2){grid-column:2;grid-row:span 1}
+  .bento-tile:nth-child(4n+3){grid-column:2;grid-row:span 1}
+  .bento-tile:nth-child(4n){grid-column:3;grid-row:span 2}
+  .tl-year{font-family:var(--mono);font-size:12px;font-weight:600;opacity:.7;white-space:nowrap}
+  .tl-title{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-top:10px}
+  .tl-desc{font-size:12.5px;opacity:.75;margin-top:6px;line-height:1.5}
+  @media(max-width:900px){
+    .bento{grid-template-columns:1fr;grid-template-rows:none}
+    .bento-tile{grid-column:1!important;grid-row:auto!important;min-height:140px}
+  }
+
+  /* ── footer (11:1132) — SEED 실측: 브랜드 오렌지 배경, 3열 링크
+     (Menu/More/Contact), 워드마크는 배경 위 진한색 (반전 아님).
+     스크롤 방식도 SEED 실측 그대로: footer는 position:fixed로 화면 맨
+     아래에 항상 깔려 있고(z-index 0, radius 0, flat), 위의 .frame들이
+     정상 문서 흐름으로 스크롤되며 그 위를 덮고 있다가 끝에 도달하면
+     footer가 드러나는 "고정 배경 위로 커튼이 걷히는" 방식 — 일반적인
+     "footer가 아래에서 슬라이드/스택되어 들어오는" 방식이 아니다.
+     #foot-spacer가 footer 높이만큼 문서 흐름 공간을 대신 차지해서
+     실제로 그만큼 더 스크롤할 여지를 만들어준다(JS에서 높이 계산). */
+  .foot{background:var(--brand);color:var(--ink-deep);
+    padding:calc(clamp(56px,5vw,96px) + var(--r-frame)) 0 clamp(60px,7.3vw,140px);
+    border-radius:0;position:fixed;inset:auto 0 0 0;z-index:0}
+  #foot-spacer{display:block}
+  @media(prefers-reduced-motion:reduce){
+    .foot{position:relative;inset:auto}
+    #foot-spacer{display:none}
+  }
+  .foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap;
+    padding:0 clamp(24px,3.3vw,64px) 40px var(--edge);border-bottom:1px solid var(--line-brand)}
+  .foot-copy{font-size:12.5px;font-weight:600;color:var(--ink-deep);opacity:.7}
+  .foot-cols{display:flex;gap:32px}
+  .foot-col{display:flex;flex-direction:column;gap:7px;min-width:74px}
+  .foot-col h4{font-size:11px;font-weight:900;letter-spacing:.66px;text-transform:uppercase;
+    color:var(--ink-deep);opacity:.55;margin-bottom:3px}
+  .foot-col a{font-size:12.5px;font-weight:600;color:var(--ink-deep);opacity:.85;
+    transition:opacity var(--d3) var(--ease-func)}
+  .foot-col a:hover{opacity:1}
+  .foot-wm{padding:12px 0 12px 20px;overflow:hidden}
+  .foot-wm span{display:block;font-size:clamp(44px,9.9vw,190px);font-weight:900;
+    letter-spacing:-.03em;line-height:.82;color:var(--ink-deep);white-space:nowrap}
+
+  /* ── reveal ────────────────────────────────────────────── */
+  /* filter is included here (not just on .principle/.card/.bento-tile) because
+     the transition shorthand fully replaces, not merges, across same-specificity
+     rules — .rv comes later in the cascade and was silently eating their hover
+     filter transition, so hover snapped instead of animating. */
+  .rv{opacity:0;transform:translateY(14px);
+    transition:opacity var(--d6) var(--ease-enter-x),transform var(--d6) var(--ease-enter-x),
+      filter var(--d3) var(--ease-func)}
   .rv.in{opacity:1;transform:none}
-  .s1{transition-delay:.08s}.s2{transition-delay:.18s}.s3{transition-delay:.28s}
-  @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
+  .d1{transition-delay:var(--d1)}.d2{transition-delay:var(--d2)}
+  .d3{transition-delay:var(--d3)}.d4{transition-delay:var(--d4)}
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1!important;transform:none!important}
+  }
 
-  /* section head - crisp english title */
-  .shead{position:relative;padding-bottom:22px;margin-bottom:72px;border-bottom:1px dashed var(--line)}
-  .shead-title{font-family:var(--display);font-weight:900;font-size:clamp(34px,5vw,64px);
-    color:var(--bloom);letter-spacing:-.01em;line-height:1;margin-top:6px}
-  .shead-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:20px}
-  .shead-num{display:flex;align-items:baseline;gap:10px}
-  .shead-num .num{font-family:var(--disp);font-weight:900;font-size:clamp(40px,6vw,72px);
-    color:var(--ink);line-height:1}
-  .shead-num .numlbl{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.05em}
-  .mlbl{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.03em;margin-right:8px}
-
-  /* philosophy */
-  .stmt{font-size:clamp(28px,4.6vw,58px);line-height:1.12;font-weight:800;letter-spacing:-.04em;max-width:20ch}
-  .stmt .w{color:var(--faint);transition:color .25s linear}
-  .stmt .w.active{color:var(--ink)}
-  @media(prefers-reduced-motion:reduce){.stmt .w{color:var(--ink)!important}}
-  .stmt .dim{color:var(--faint)}
-  #path .stmt{margin-top:40px}
-  .prow{margin-top:90px;display:grid;gap:44px}
-  @media(min-width:820px){.prow{grid-template-columns:repeat(3,1fr);gap:56px}}
-  .p .pn{font-size:12px;letter-spacing:.1em;color:var(--bloom);font-family:var(--mono)}
-  .p h3{margin-top:18px;font-size:clamp(20px,2.4vw,25px);font-weight:720;letter-spacing:-.03em;padding-top:20px;border-top:1px solid var(--line)}
-  .p p{margin-top:14px;font-size:15px;line-height:1.7;color:var(--dim)}
-
-  /* work */
-  .proj{padding:48px 0;border-top:1px dashed var(--line)}
-  .proj:nth-child(even of .proj){margin-left:clamp(24px,6vw,64px)}
-  @media(max-width:768px){.proj:nth-child(even of .proj){margin-left:0}}
-  .proj-name{font-size:clamp(30px,4.6vw,52px);font-weight:830;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:16px}
-  .proj-name .sm{font-size:.32em;font-weight:500;color:var(--faint);letter-spacing:0}
-  .proj-name .dot{width:9px;height:9px;border-radius:50%;background:var(--bloom);display:inline-block;transform:translateY(-.4em)}
-  .proj-hook{margin-top:20px;font-size:clamp(17px,2vw,22px);font-weight:640;letter-spacing:-.03em;line-height:1.32}
-  .proj-hook .ac{color:var(--bloom)}
-  .proj-desc{margin-top:14px;font-size:13.5px;line-height:1.7;color:var(--dim);max-width:64ch}
-  .proj-meta3{margin-top:22px;display:flex;flex-wrap:wrap;gap:24px 40px;font-size:12.5px;color:var(--ink)}
-  .proj-meta3 .aw{color:var(--bloom)}
-  .plinks{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
-  .al{font-size:13px;font-weight:600;position:relative;padding-bottom:3px}
-  .al::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-  .al:hover::after{transform:scaleX(1);transform-origin:left}
-  .launch{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--bloom)}
-  .launch .c{width:30px;height:30px;border:1px solid var(--bloom);border-radius:50%;position:relative;flex:none}
-  .launch .c::after{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;background:var(--bloom);border-radius:50%;transform:translate(-50%,-50%)}
-
-  /* wipe transition */
-  #wipe{position:sticky;top:0;height:0;overflow:visible;z-index:40;pointer-events:none;
-    display:flex;align-items:center;justify-content:center}
-  #wipe span{font-family:var(--disp);font-weight:900;font-size:clamp(48px,10vw,140px);
-    color:var(--bloom);line-height:1;transform:scale(1);transform-origin:center;will-change:transform}
-  @media(prefers-reduced-motion:reduce){#wipe{display:none}}
-
-  /* journey */
-  .jr{display:grid;gap:0;margin-top:20px}
-  .je{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line-soft);align-items:baseline}
-  .je:first-child{border-top:1px solid var(--line)}
-  .je .jy{font-family:var(--mono);font-size:12.5px;color:var(--faint);letter-spacing:.02em}
-  .je .jt{font-size:clamp(17px,2vw,21px);font-weight:700;letter-spacing:-.03em}
-  .je .jt .aw{color:var(--bloom);font-size:12.5px;font-weight:600;font-family:var(--mono);margin-left:10px}
-  .je .jd{margin-top:7px;font-size:14px;color:var(--dim);line-height:1.65;max-width:44rem}
-  @media(max-width:640px){.je{grid-template-columns:1fr;gap:6px}}
-
-  /* contact - curtain reveal */
-  #curtain-spacer{height:max(70vh, 520px)}
-  #curtain{position:fixed;left:0;right:0;bottom:0;z-index:0;background:var(--paper);
-    border-top:1px dashed var(--line)}
-  #path, #hero, #work, .u{position:relative;z-index:1;background:var(--paper)}
-  .contact{padding:clamp(70px,12vh,120px) clamp(24px,6vw,80px) 40px}
-  .contact-msg{font-size:clamp(18px,2.4vw,26px);font-weight:640;letter-spacing:-.03em;max-width:36ch}
-  .contact-info{margin-top:44px;display:flex;flex-direction:column;gap:18px;font-size:14px}
-  .contact-info .mail{font-weight:600;position:relative;padding-bottom:4px}
-  .contact-info .mail::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--bloom);transform:scaleX(1);transform-origin:left;transition:transform .5s var(--ease)}
-  .contact-info .mail:hover::after{transform:scaleX(0);transform-origin:right}
-  .contact-social{display:flex;flex-wrap:wrap;gap:20px;align-items:baseline}
-  .contact-social a{font-size:13px;font-weight:600;color:var(--dim);position:relative;padding-bottom:3px}
-  .contact-social a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--dim);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-  .contact-social a:hover::after{transform:scaleX(1);transform-origin:left}
-  footer{padding:32px clamp(24px,6vw,80px);display:flex;justify-content:space-between;border-top:1px dashed var(--line);font-size:11px;letter-spacing:.06em;color:var(--faint);flex-wrap:wrap;gap:8px}
+  /* ── responsive ────────────────────────────────────────── */
+  @media(max-width:900px){
+    .split{display:block;gap:32px}
+    .split .h2{position:static}
+    .principles,.cards{padding:0;gap:20px}
+    .hero-main{grid-template-columns:1fr;gap:40px}
+    .hero-art{width:min(360px,70vw)}
+    .hero-top{flex-direction:column;gap:16px}
+    .hero-note{text-align:left;padding-right:0}
+  }
+  @media(max-width:560px){
+    .card,.principle{padding:22px;min-height:0}
+  }
 </style>
 </head>
 <body>
   <canvas id="grain" aria-hidden="true"></canvas>
-  <nav id="nav" data-state="hero">
-    <div class="wm">SHIN JONGWON</div>
-    <div class="navlinks" id="navlinks"><a href="#work">WORK</a><a href="#path">PATH</a><a href="#contact">CONTACT</a></div>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="주요">
+    <a class="nav-wm" href="#top">SHIN JONGWON</a>
+    <div class="nav-links">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#articles" data-nav="articles">Articles</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark</button>
   </nav>
 
-  <!-- HERO -->
-  <header id="hero">
-    <div class="social-v">
-      <a href="https://github.com/JJongW" target="_blank" rel="noopener">GITHUB</a>
-      <a href="[velog 링크]" target="_blank" rel="noopener">VELOG</a>
-      <a href="[LinkedIn 링크]" target="_blank" rel="noopener">LINKEDIN</a>
-    </div>
-    <div class="hero-mid rv">
-      <h1 class="wordmark">SHIN<br />JONGWON</h1>
-      <div class="role">FULL-STACK PRODUCT DEVELOPER<span class="l2">iOS로 시작해 제품 전체를 만든다</span></div>
-    </div>
-  </header>
-
-  <!-- 01 관점 -->
-  <section class="u"><div class="wrap">
-    <div class="shead">
-      <div class="shead-row">
-        <h2 class="shead-title">ABOUT</h2>
-        <div class="shead-num"><span class="num">03</span><span class="numlbl">[Principles]</span></div>
+  <!-- page-scroll: own stacking context (position:relative + explicit
+       z-index) so this whole block always paints above the fixed footer,
+       while #about (inside frame--light, itself left position:static)
+       still escapes up to THIS context to compete directly against the
+       sibling frame--dark on its own z-index — see .frame--dark comment
+       for why frame--light must not carry its own z-index. -->
+  <div class="page-scroll">
+  <!-- FIRST FRAME : hero + principles -->
+  <div class="frame frame--light" id="top">
+    <header class="hero">
+      <div class="hero-inner gutter">
+        <div class="hero-top rv">
+          <span class="badge">Full-Stack Product Developer</span>
+          <p class="hero-note">iOS로 시작해 제품 전체를 만든다.<br />기획·UX·디자인·개발까지 혼자 끝까지 간다.</p>
+        </div>
+        <div class="hero-main">
+          <h1 class="hero-title rv d1">문제를<br />먼저<br />정의한다</h1>
+          <figure class="hero-art rv d2">
+            <img src="assets/portpolio_asset/human_take_photo.png" width="464" height="464"
+                 alt="카메라를 든 사람 일러스트" />
+          </figure>
+        </div>
       </div>
-    </div>
-    <h3 class="stmt" id="stmt">
-      <span class="w">좋은</span> <span class="w">문제</span> <span class="w">정의가</span>
-      <span class="w">있어야</span> <span class="w">좋은</span> <span class="w">구조와</span>
-      <span class="w">구현이</span> <span class="w">나온다.</span>
-    </h3>
-    <div class="prow">
-      <div class="p rv s1"><div class="pn">01</div><h3>문제부터 의심한다</h3><p>기능이 아니라 사용자의 맥락을 먼저 정의한다. 우선순위는 그다음에 나온다.</p></div>
-      <div class="p rv s2"><div class="pn">02</div><h3>혼자 끝까지 간다</h3><p>기획·UX·디자인·개발·데이터·운영까지. 0에서 1을 직접 세운다.</p></div>
-      <div class="p rv s3"><div class="pn">03</div><h3>실패를 감추지 않는다</h3><p>초록불을 믿지 않는다. 조용한 실패를 시끄럽게 만들어 표면으로 끌어올린다.</p></div>
-    </div>
-  </div></section>
+    </header>
 
-  <!-- 02 WORK -->
-  <section class="u" id="work"><div class="wrap">
-    <div class="shead">
-      <div class="shead-row">
-        <h2 class="shead-title">WORK</h2>
-        <div class="shead-num"><span class="num">04</span><span class="numlbl">[Projects]</span></div>
-      </div>
-    </div>
-
-    <div class="proj rv">
-      <div class="proj-name">Roam <span class="dot"></span></div>
-      <div class="proj-hook">"동선을 짜주는 앱을 만들다가, <span class="ac">동선을 버렸다.</span>"</div>
-      <p class="proj-desc">앱이 대신 판단하는 대신, 먼저 전시를 돌아본 친구(로미)가 판단할 재료를 놓아주는 AI 컴패니언으로 방향을 통째로 틀었습니다. 기획·개발·데이터·디자인 전 영역과 운영 콘솔·분석까지 혼자 맡았어요.</p>
-      <div class="proj-meta3">
-        <div><span class="mlbl">[Type]</span>전시·박람회 AI 관람 동행자</div>
-        <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>Next.js 16, React 19, TypeScript, Supabase, Gemini</div>
-        <div><span class="mlbl">[Role]</span>풀스택 단독 · LIVE</div>
-      </div>
-      <div class="plinks"><a class="launch" href="https://roam.ai.kr" target="_blank" rel="noopener"><span class="c"></span>roam.ai.kr</a><a class="al" href="[velog 링크]" target="_blank" rel="noopener">제작 회고 ↗</a><a class="al" href="https://github.com/JJongW/Roam" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </div>
-
-    <div class="proj rv">
-      <div class="proj-name">Articket</div>
-      <div class="proj-hook">흩어진 공연·티켓 정보를 한곳에서.</div>
-      <p class="proj-desc">분산된 공연·티켓 정보를 통합하는 iOS 앱. Clean Architecture 3계층 + Coordinator로 설계하고, 다중 예매처·Apple 로그인·오프라인 복원력까지 제품 수준으로 다뤘습니다. Next.js 관리자 콘솔과 함께 운영해요.</p>
-      <div class="proj-meta3">
-        <div><span class="mlbl">[Type]</span>공연·아티스트 발견 &amp; 예매 iOS 앱</div>
-        <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>Swift, UIKit, Clean Architecture, Supabase, Next.js Admin</div>
-        <div><span class="mlbl">[Award]</span><span class="aw">Startup DNA 최우수상</span></div>
-      </div>
-      <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
-    </div>
-
-    <div class="proj rv">
-      <div class="proj-name">오디가 <span class="sm">odiga</span></div>
-      <div class="proj-hook">터미널에서 "홍대 점심 뭐 먹지?"</div>
-      <p class="proj-desc">직접 가본 곳만 담은 큐레이션 지도. 웹뿐 아니라 터미널에서 자연어로 코스를 추천받는 CLI(<span style="font-family:var(--mono);font-size:.85em">npm i -g odiga</span>)까지. React·Vite, Next.js 어드민, Node CLI, LangChain·Gemini를 엮었어요.</p>
-      <div class="proj-meta3">
-        <div><span class="mlbl">[Type]</span>큐레이션 지도 + AI 추천 CLI · 웹</div>
-        <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>React, Vite, Node CLI, Supabase, Kakao Maps, LangChain, Gemini</div>
-        <div><span class="mlbl">[Role]</span>풀스택</div>
-      </div>
-      <div class="plinks"><a class="launch" href="https://github.com/JJongW" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
-    </div>
-
-    <div class="proj rv">
-      <div class="proj-name">Nower</div>
-      <div class="proj-hook">iCloud로 기기 사이를 오가는 일정.</div>
-      <p class="proj-desc">SwiftUI(macOS)와 UIKit(iOS)을 함께 쓴 캘린더·투두 앱. iCloud 동기화로 기기 간 상태를 잇고, 공휴일 API·반복 일정을 처리합니다. Semantic Versioning·Conventional Commits로 릴리즈 체계까지.</p>
-      <div class="proj-meta3">
-        <div><span class="mlbl">[Type]</span>iOS · macOS 캘린더 &amp; 할 일 앱</div>
-        <div><span class="mlbl">[Year]</span>2026</div>
-        <div><span class="mlbl">[Stack]</span>Swift, SwiftUI, UIKit, Clean Architecture, iCloud</div>
-        <div><span class="mlbl">[Role]</span>v0.1.0</div>
-      </div>
-      <div class="plinks"><a class="launch" href="https://github.com/JJongW/Nower" target="_blank" rel="noopener"><span class="c"></span>GitHub ↗</a></div>
-    </div>
-  </div></section>
-
-  <div id="wipe" aria-hidden="true"><span>04</span></div>
-
-  <!-- 03 여정 -->
-  <section class="u" id="path"><div class="wrap">
-    <div class="shead">
-      <div class="shead-row">
-        <h2 class="shead-title">JOURNEY</h2>
-        <div class="shead-num"><span class="num">07</span><span class="numlbl">[Milestones]</span></div>
-      </div>
-    </div>
-    <h3 class="stmt rv s1">하드웨어에서 AI까지,<br /><span class="dim">범위를 넓혀 왔다.</span></h3>
-    <div class="jr" style="margin-top:64px">
-      <div class="je rv"><div class="jy">2020-2024</div><div><div class="jt">전자전시회 · 하드웨어 + SW</div><div class="jd">아두이노·라즈베리파이로 무인 QR 사물함, 자동 서빙 로봇 제작. 제약 속에서 대안을 찾아 끝까지 동작시키는 실행력.</div></div></div>
-      <div class="je rv"><div class="jy">2021-2022</div><div><div class="jt">GDSC 숭실 · SSUML · AI/ML</div><div class="jd">CS231n, CNN·R-CNN 등 컴퓨터 비전을 학습하고 서비스에 적용. 기술을 제품 흐름 안에서 보는 시각을 얻었다.</div></div></div>
-      <div class="je rv"><div class="jy">2021-2022</div><div><div class="jt">IT단과대 부학생회장 · 리더십</div><div class="jd">해커톤·멘토링 프로그램을 기획하고, 여러 이해관계자 사이에서 우선순위를 조율하며 조직을 움직였다.</div></div></div>
-      <div class="je rv"><div class="jy">2022-2026</div><div><div class="jt">유어슈(Yourssu) · iOS 개발팀</div><div class="jd">학교 서비스 앱 유지보수, 디자인 시스템 컴포넌트 제작, MVC → MVVM-Clean 전환. RxSwift·SwiftUI·Tuist.</div></div></div>
-      <div class="je rv"><div class="jy">2023</div><div><div class="jt">DTech 기술디자인 공모전 <span class="aw">한국사회복지협의회장상</span></div><div class="jd">임산부를 위한 서비스를 iOS 개발 + UX 기획으로. 사용자 상황을 먼저 정의하는 사고를 굳혔다.</div></div></div>
-      <div class="je rv"><div class="jy">2026.05</div><div><div class="jt">Startup DNA Hackathon <span class="aw">최우수상</span></div><div class="jd">분산된 공연·티켓 정보를 통합하는 서비스. 짧은 시간에 설득력 있는 제품으로 완성했다. 이후 Articket으로 이어졌다.</div></div></div>
-      <div class="je rv"><div class="jy">2026</div><div><div class="jt">HCI 칼리지 10기 → Roam 출시</div><div class="jd">UX 기획 공동 참여 + 풀스택 개발. 문제 정의부터 구현·운영까지 전 과정을 아우른 제품을 출시했다.</div></div></div>
-    </div>
-  </div></section>
-
-  <!-- CONTACT -->
-  <div id="curtain-spacer"></div>
-  <div id="curtain">
-    <section class="contact" id="contact">
-      <div class="shead">
-        <h2 class="shead-title">CONTACT</h2>
-      </div>
-      <p class="contact-msg rv">같이 만들 이야기가 있다면 편하게 연락해 주세요.</p>
-      <div class="contact-info rv s1">
-        <div><span class="mlbl">[Mail]</span><a class="mail" href="mailto:shinjw4675@gmail.com">shinjw4675@gmail.com</a></div>
-        <div class="contact-social">
-          <span class="mlbl">[Social]</span>
-          <a href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub</a>
-          <a href="[LinkedIn 링크]" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="[velog 링크]" target="_blank" rel="noopener">Velog</a>
+    <section class="band" id="about">
+      <div class="split gutter">
+        <h2 class="h2 rv">사고하는 방식에 대한 태도</h2>
+        <div class="principles">
+          <article class="principle p--brand rv d1">
+            <div class="n">01</div>
+            <div><h3>문제부터 의심한다</h3><p>기능이 아니라 사용자의 맥락을 먼저 정의한다.</p></div>
+          </article>
+          <article class="principle p--white rv d2">
+            <div class="n">02</div>
+            <div><h3>혼자 끝까지 간다</h3><p>기획·UX·디자인·개발·데이터·운영까지 직접 세운다.</p></div>
+          </article>
+          <article class="principle p--sand rv d3">
+            <div class="n">03</div>
+            <div><h3>실패를 감추지 않는다</h3><p>조용한 실패를 시끄럽게 만들어 표면으로 끌어올린다.</p></div>
+          </article>
         </div>
       </div>
     </section>
-    <footer><span>© 2026 SHIN JONGWON</span><span>문제를 정의하고, 끝까지 판다.</span></footer>
   </div>
 
-<script src="https://cdn.jsdelivr.net/gh/darkroomengineering/lenis@1.1.13/bundled/lenis.min.js"></script>
-<script>
-  // scroll reveal
-  var rv=document.querySelectorAll(".rv");
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.16,rootMargin:"0px 0px -8% 0px"});
-    rv.forEach(function(el){io.observe(el);});
-  } else rv.forEach(function(el){el.classList.add("in");});
+  <!-- SECOND FRAME : work + journey + articles -->
+  <div class="frame frame--dark">
+    <!-- work: matches SEED "SEED의 기반" 실측 구조 — 전체 패널이 풀스크린으로
+         고정(sticky top:0 h-dvh)되고 그 안에서 카드 행이 세로 스크롤에 맞춰
+         가로로 스크럽되는 방식. #workPin이 고정, #workTrack이 이동. -->
+    <section class="work-wrap" id="work">
+      <div class="work-pin">
+        <h2 class="h2 gutter rv">고민해보면서 프로덕트로<br />만들어본 경험</h2>
+        <div class="work-track gutter" id="workTrack">
+          <article class="card c--sand rv">
+            <div class="kicker">01 — LIVE</div>
+            <h3>Roam</h3>
+            <p class="desc">전시·박람회 AI 관람 동행자. 풀스택 단독 개발.</p>
+            <div class="meta"><span>Next.js · Supabase</span>
+              <a href="https://roam.ai.kr" target="_blank" rel="noopener">roam.ai.kr ↗</a></div>
+          </article>
+          <article class="card c--brand rv d1">
+            <div class="kicker">02 — iOS</div>
+            <h3>Articket</h3>
+            <p class="desc">공연·티켓 발견 &amp; 예매 앱. Clean Architecture.</p>
+            <div class="meta"><span>Swift · UIKit</span>
+              <a href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+          <article class="card c--white rv d2">
+            <div class="kicker">03 — WEB</div>
+            <h3>오디가</h3>
+            <p class="desc">큐레이션 지도 + AI 추천.</p>
+            <div class="meta"><span>React</span>
+              <a href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+          <article class="card c--outline rv d3">
+            <div class="kicker">04 — iOS/macOS</div>
+            <h3>Nower</h3>
+            <p class="desc">캘린더·투두. iCloud 동기화.</p>
+            <div class="meta"><span>SwiftUI</span>
+              <a href="https://github.com/JJongW/Nower" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  // film grain
-  (function(){
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var cv = document.getElementById("grain");
-    var ctx = cv.getContext("2d");
+    <section class="band--tight" id="journey">
+      <h2 class="h2 gutter rv" style="padding-bottom:var(--sp-40)">여정</h2>
+      <!-- 벤토 그리드: seed-design.io 홈 상단(SEED 로고 나오기 전) 미디어 벤토 섹션의
+           비대칭 grid-cols(4fr 3fr 4fr 6fr)/gap-3(12px)/rounded-r3(12px) 구조를
+           4개 마일스톤에 맞춰 재현. -->
+      <div class="bento gutter">
+        <article class="bento-tile c--brand rv">
+          <div class="tl-year">2020–2024</div>
+          <div class="tl-title">전자전시회 · 하드웨어 + SW</div>
+          <div class="tl-desc">무인 QR 사물함, 자동 서빙 로봇 제작.</div>
+        </article>
+        <article class="bento-tile c--sand rv d1">
+          <div class="tl-year">2022–2026</div>
+          <div class="tl-title">유어슈 · iOS 개발팀</div>
+          <div class="tl-desc">MVC → MVVM-Clean 전환. RxSwift·SwiftUI·Tuist.</div>
+        </article>
+        <article class="bento-tile c--white rv d2">
+          <div class="tl-year">2026.05</div>
+          <div class="tl-title">Startup DNA Hackathon 최우수상</div>
+          <div class="tl-desc">이후 Articket으로 이어졌다.</div>
+        </article>
+        <article class="bento-tile c--outline rv d3">
+          <div class="tl-year">2026</div>
+          <div class="tl-title">HCI 칼리지 10기 → Roam 출시</div>
+          <div class="tl-desc">문제 정의부터 구현·운영까지.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" id="articles">
+      <h2 class="h2 gutter rv" style="padding-bottom:var(--sp-40)">종원의 아티클</h2>
+      <div class="cards-grid gutter">
+        <a class="card c--sand rv" href="article.html?id=roam-retrospective">
+          <div class="kicker">01 — RETROSPECTIVE</div>
+          <h3>Roam 제작 회고</h3>
+          <p class="desc">동선을 짜주는 앱을 만들다가, 동선을 버린 이야기.</p>
+          <div class="meta"><span>약 12분</span><span>읽기 ↗</span></div>
+        </a>
+        <a class="card c--brand rv d1" href="article.html?id=roam-launch-note">
+          <div class="kicker">02 — LAUNCH</div>
+          <h3>Roam 런칭 노트</h3>
+          <p class="desc">출시 직전에 정리한 메시지와 훅.</p>
+          <div class="meta"><span>약 5분</span><span>읽기 ↗</span></div>
+        </a>
+        <article class="card c--white rv d2 card--soon">
+          <div class="kicker">03 — 준비 중</div>
+          <h3>—</h3>
+          <p class="desc">다음 글을 쓰는 중입니다.</p>
+          <div class="meta"><span>—</span><span>—</span></div>
+        </article>
+        <article class="card c--outline rv d3 card--soon">
+          <div class="kicker">04 — 준비 중</div>
+          <h3>—</h3>
+          <p class="desc">다음 글을 쓰는 중입니다.</p>
+          <div class="meta"><span>—</span><span>—</span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+  </div>
+
+  <!-- footer sits position:fixed behind the frames above and is revealed as
+       they scroll past (SEED's real footer mechanism) — this spacer holds
+       open exactly footer's own height worth of scroll room for that. -->
+  <div id="foot-spacer" aria-hidden="true"></div>
+
+  <!-- FOOTER -->
+  <footer class="foot" id="contact">
+    <div class="foot-top">
+      <small class="foot-copy">© 2026 Shin Jongwon</small>
+      <div class="foot-cols">
+        <nav class="foot-col" aria-label="메뉴">
+          <h4>Menu</h4>
+          <a href="#work">Work</a><a href="#about">About</a><a href="#articles">Articles</a>
+        </nav>
+        <nav class="foot-col" aria-label="더 보기">
+          <h4>More</h4>
+          <a href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://velog.io/" target="_blank" rel="noopener">Velog</a>
+        </nav>
+        <nav class="foot-col" aria-label="연락처">
+          <h4>Contact</h4>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:shinjw4675@gmail.com">Email</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-wm" aria-hidden="true"><span>SHIN JONGWON</span></div>
+  </footer>
+
+<script>
+(function(){
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* theme toggle ------------------------------------------------ */
+  var root = document.documentElement;
+  var btn  = document.getElementById("theme-toggle");
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch(e){}
+  var initial = saved || "light";
+  applyTheme(initial);
+  btn.addEventListener("click", function(){
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  });
+  function applyTheme(t){
+    root.dataset.theme = t;
+    btn.textContent = t === "dark" ? "Light" : "Dark";
+    btn.setAttribute("aria-pressed", String(t === "dark"));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#12100D" : "#F4EFE4");
+    try { localStorage.setItem("theme", t); } catch(e){}
+  }
+
+  /* scroll reveal ----------------------------------------------- */
+  var rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window && !reduce.matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold:.15, rootMargin:"0px 0px -8% 0px" });
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* nav active section ------------------------------------------ */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function syncNav(){
+    var y = window.scrollY + innerHeight * 0.35, active = 0, best = -1;
+    targets.forEach(function(t, i){
+      if (!t) return;
+      var top = t.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && top > best){ best = top; active = i; }
+    });
+    links.forEach(function(a, i){ a.classList.toggle("is-active", i === active); });
+  }
+  var ticking = false;
+  addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(function(){ syncNav(); ticking = false; }); }
+  }, { passive:true });
+  syncNav();
+
+  /* nav hidden while hero is fully in view, revealed once scrolled --- */
+  var navEl = document.querySelector(".nav");
+  var navTicking = false;
+  function syncNavVisibility(){ navEl.classList.toggle("nav--hidden", window.scrollY < 80); }
+  addEventListener("scroll", function(){
+    if (!navTicking){ navTicking = true; requestAnimationFrame(function(){ syncNavVisibility(); navTicking = false; }); }
+  }, { passive:true });
+  syncNavVisibility();
+
+  /* film grain --------------------------------------------------- */
+  if (!reduce.matches){
+    var cv = document.getElementById("grain"), ctx = cv.getContext("2d"), frame = 0;
     function resize(){ cv.width = innerWidth; cv.height = innerHeight; }
     resize(); addEventListener("resize", resize);
-    var frameCount = 0;
-    function draw(){
-      frameCount++;
-      if (frameCount % 3 === 0) {
-        var img = ctx.createImageData(cv.width, cv.height);
-        var d = img.data;
-        for (var i = 0; i < d.length; i += 4) { d[i]=d[i+1]=d[i+2]=128; d[i+3] = Math.random()*14; }
+    (function draw(){
+      if (++frame % 3 === 0){
+        var img = ctx.createImageData(cv.width, cv.height), d = img.data;
+        for (var i = 0; i < d.length; i += 4){ d[i] = d[i+1] = d[i+2] = 128; d[i+3] = Math.random() * 12; }
         ctx.putImageData(img, 0, 0);
       }
       requestAnimationFrame(draw);
+    })();
+  }
+
+  /* hero→dark seam radius, driven by scroll velocity (matches SEED: flat at
+     rest, rounds during active momentum scroll, eases back to flat once
+     scrolling stops) — see #about's CSS comment for why this can't be a
+     static value. -------------------------------------------------- */
+  (function(){
+    var about = document.getElementById("about");
+    if (!about || reduce.matches) return;
+    var maxR = parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue("--r-seam")) || 48;
+    var lastY = scrollY, r = 0;
+    function tick(){
+      var dy = scrollY - lastY;
+      lastY = scrollY;
+      var target = Math.min(maxR, Math.abs(dy) * 2.2);
+      r += (target - r) * 0.18;
+      if (r < 0.5) r = 0;
+      about.style.borderRadius = "0 0 " + r.toFixed(1) + "px " + r.toFixed(1) + "px";
+      requestAnimationFrame(tick);
     }
-    draw();
+    requestAnimationFrame(tick);
   })();
-</script>
-<script type="module">
-  var lenis = null;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && window.Lenis) {
-    lenis = new window.Lenis();
-    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
-  }
 
-  import { activeWordCount, wipeScale } from "./assets/scroll-math.mjs";
+  /* footer reveal spacer: keep #foot-spacer exactly as tall as the fixed
+     footer so scrolling to the end reveals it flush, no gap/overlap ------ */
+  (function(){
+    var foot = document.querySelector(".foot");
+    var spacer = document.getElementById("foot-spacer");
+    if (!foot || !spacer || reduce.matches) return;
+    function sync(){ spacer.style.height = foot.offsetHeight + "px"; }
+    sync();
+    addEventListener("resize", sync, { passive:true });
+  })();
 
-  var nav = document.getElementById("nav");
-  var stmt = document.getElementById("stmt");
-  var words = stmt ? Array.from(stmt.querySelectorAll(".w")) : [];
-  var wipe = document.getElementById("wipe");
-  var wipeEl = wipe ? wipe.querySelector("span") : null;
-  var wipeBoundaryEl = document.getElementById("work");
-  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-  function updateNavState(){
-    nav.dataset.state = (window.scrollY < innerHeight * 0.6) ? "hero" : "content";
-  }
-
-  function updateWordHighlight(){
-    if (!stmt || reduceMotion.matches) return;
-    var r = stmt.getBoundingClientRect();
-    var p = 1 - Math.min(1, Math.max(0, r.top / innerHeight));
-    var active = activeWordCount(p, words.length);
-    words.forEach(function(w, i){ w.classList.toggle("active", i < active); });
-  }
-
-  function updateWipe(){
-    if (!wipe || !wipeEl || !wipeBoundaryEl || reduceMotion.matches) return;
-    var boundaryRect = wipeBoundaryEl.getBoundingClientRect();
-    var boundaryBottom = boundaryRect.bottom + window.scrollY;
-    var zoneStart = boundaryBottom - innerHeight * 0.4;
-    var zoneEnd = boundaryBottom + innerHeight * 0.1;
-    var raw = (window.scrollY - zoneStart) / (zoneEnd - zoneStart);
-    var p = Math.min(1, Math.max(0, raw));
-    var scale = wipeScale(p, 0, 1, 6);
-    wipeEl.style.transform = "scale(" + scale + ")";
-    wipe.style.opacity = String(p <= 0 ? 0 : p < 0.8 ? 1 : Math.max(0, 1 - (p - 0.8) / 0.2));
-    wipe.style.visibility = (p <= 0 || p >= 1) ? "hidden" : "visible";
-  }
-
-  var scrollTicking = false;
-  function onScroll(){
-    updateNavState();
-    updateWordHighlight();
-    updateWipe();
-    scrollTicking = false;
-  }
-  addEventListener("scroll", function(){
-    if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
+  /* work: horizontal scroll-scrub (matches SEED "SEED의 기반" full-screen
+     pinned card row) --------------------------------------------- */
+  (function(){
+    var section = document.getElementById("work");
+    var track = document.getElementById("workTrack");
+    if (!section || !track || reduce.matches || matchMedia("(max-width:900px)").matches) return;
+    var runway = 0, scrollable = 0;
+    function layout(){
+      scrollable = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+      runway = scrollable; // 1px of vertical scroll runway per 1px of horizontal travel
+      section.style.height = runway > 0 ? (innerHeight + runway) + "px" : "100vh";
+    }
+    function onScroll(){
+      if (runway <= 0){ return; }
+      var progress = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / runway));
+      track.style.transform = "translateX(" + (-progress * scrollable) + "px)";
+    }
+    layout();
+    onScroll();
+    addEventListener("resize", function(){ layout(); onScroll(); }, { passive:true });
+    addEventListener("scroll", onScroll, { passive:true });
+  })();
+})();
 </script>
 </body>
 </html>
