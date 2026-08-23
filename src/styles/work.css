@@ -1,0 +1,17 @@
+.work-wrap{position:relative;height:100vh}
+.work-pin{position:sticky;top:0;height:100vh;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;gap:var(--sp-40)}
+.work-track{display:flex;gap:var(--sp-24);will-change:transform}
+.work-track .card{flex:0 0 clamp(280px,32vw,420px)}
+@media(prefers-reduced-motion:reduce){
+  .work-wrap{height:auto}
+  .work-pin{position:static;height:auto}
+  .work-track{flex-wrap:wrap;transform:none!important}
+}
+@media(max-width:900px){
+  .work-wrap{height:auto}
+  .work-pin{position:static;height:auto}
+  .work-track{overflow-x:auto;transform:none!important;scroll-snap-type:x proximity;
+    padding-bottom:var(--sp-16)}
+  .work-track .card{scroll-snap-align:start;flex-basis:80vw}
+}

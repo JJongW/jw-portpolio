@@ -1,0 +1,18 @@
+.card{border-radius:var(--r-card);padding:28px;min-height:230px;max-width:640px;
+  display:flex;flex-direction:column}
+.card:hover{filter:brightness(1.06)}
+.card .kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.44px;opacity:.65}
+.card h3{font-size:23px;font-weight:800;letter-spacing:-.01em;margin-top:20px}
+.card .desc{font-size:12.5px;line-height:19.38px;opacity:.75;margin-top:8px}
+.card .meta{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;opacity:.72;
+  font-family:var(--mono);font-size:11px;font-weight:500}
+.card .meta a{transition:opacity var(--d3) var(--ease-func)}
+.card .meta a:hover{opacity:.6}
+.c--sand{background:var(--sand);color:var(--ink)}
+.c--brand{background:var(--brand);color:var(--ink-deep)}
+.c--brand .meta{border-top-color:var(--line-brand)}
+.c--white{background:var(--surface);color:var(--ink)}
+.c--outline{background:var(--sand);color:var(--ink-deep);border:1px solid var(--line)}
+[data-theme="dark"] .c--outline{color:var(--ink)}
+.card--soon{opacity:.55}
