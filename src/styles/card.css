@@ -11,3 +11,11 @@
 .card .meta a:hover{opacity:.6}
 .c--brand .meta{border-top-color:var(--line-brand)}
 .card--soon{opacity:.55}
+
+/* ported from the legacy stylesheet's combined ".card,.principle" responsive
+   rule (docs/archive/index-legacy.html:339-341) — the .principle half landed
+   in about.css (Task 8), the .card half was missed the same way as
+   hero.css's gap; see that file's comment for the full explanation. */
+@media(max-width:560px){
+  .card{padding:22px;min-height:0}
+}
