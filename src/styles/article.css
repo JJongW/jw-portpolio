@@ -1,0 +1,385 @@
+/* Article-page-only rules ported from docs/archive/article-legacy.html
+   (lines 1–260). Shared tokens/frame/nav/card rules already live in
+   tokens.css / frames.css / nav.css / card.css — only what's unique to the
+   reading page lives here.
+
+   --mark and --col are article-only design tokens that never made it into
+   the shared tokens.css because nothing outside .prose/.a-layout uses them;
+   --gutter/--edge/--band are re-narrowed here (legacy comment: "읽는 화면이라
+   index보다 여백을 좁혀 본문+목차가 나란히 들어가게 한다") so the two-column
+   prose+toc layout actually has room.
+
+   Scoped to `#top:has(.a-hero)` rather than `:root`, for two reasons:
+   1) this stylesheet, once imported, stays in the document even after
+      routing back to Home (Vite doesn't unload plain CSS imports on
+      unmount), so a `:root` override would silently narrow Home's gutters
+      too once a visitor has opened any article.
+   2) `#top` alone isn't unique to this page either — Hero.tsx also puts
+      `id="top"` on its own `<header>` — so the `:has(.a-hero)` guard is
+      what actually keeps this from leaking onto Home's hero in that same
+      "visited an article, then navigated back" scenario. */
+#top:has(.a-hero) {
+  --gutter: clamp(24px, 10.5vw, 200px);
+  --edge: clamp(16px, 1.25vw, 24px);
+  --band: clamp(88px, 10.4vw, 200px);
+  --col: clamp(320px, 44vw, 700px);
+}
+
+:root {
+  --mark: rgba(239, 106, 44, 0.18);
+}
+[data-theme="dark"] {
+  --mark: rgba(239, 106, 44, 0.26);
+}
+
+/* ── reading progress ──────────────────────────────────── */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 120;
+  background: transparent;
+  pointer-events: none;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--brand);
+  transform-origin: 0 50%;
+  transition: width 0.12s linear;
+}
+
+/* ── article hero ──────────────────────────────────────── */
+.a-hero {
+  padding: clamp(120px, 8.5vw, 168px) 0 clamp(40px, 4vw, 72px);
+}
+.a-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.44px;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+.a-back:hover {
+  color: var(--brand);
+}
+.a-head {
+  max-width: 980px;
+  margin-top: clamp(28px, 2.6vw, 44px);
+}
+.a-kicker {
+  display: inline-block;
+  background: var(--brand);
+  color: var(--ink-deep);
+  border-radius: var(--r-pill);
+  padding: 7px 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.a-title {
+  font-family: var(--display);
+  font-weight: 700;
+  margin-top: 26px;
+  font-size: clamp(34px, 4.3vw, 72px);
+  line-height: 1.14;
+  letter-spacing: -0.026em;
+}
+.a-dek {
+  margin-top: 24px;
+  max-width: 640px;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.78;
+  color: var(--muted);
+  font-weight: 500;
+}
+.a-meta {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.a-meta .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+.a-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-left: auto;
+}
+.a-tags span {
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.4px;
+}
+
+/* 보태니컬 에셋은 위아래 여백이 큰 원본이라, 확대 후 위치를 잡아 실제 그림만 보이게 한다 */
+.a-figure {
+  margin-top: clamp(40px, 4vw, 72px);
+  background: var(--sand);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16 / 6;
+}
+.a-figure img {
+  position: absolute;
+  left: 50%;
+  top: -70%;
+  width: auto;
+  height: 240%;
+  transform: translateX(-50%);
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .a-figure img {
+  mix-blend-mode: normal;
+  opacity: 0.9;
+}
+
+/* ── layout: body + toc ────────────────────────────────── */
+.a-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--col)) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: start;
+  padding-bottom: clamp(64px, 6vw, 120px);
+}
+
+.toc {
+  position: sticky;
+  top: 132px;
+  padding-top: 8px;
+}
+.toc h4 {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.75;
+  margin-bottom: 14px;
+}
+.toc ol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid var(--line);
+  padding-left: 0;
+}
+.toc a {
+  display: block;
+  padding: 7px 0 7px 16px;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.toc a:hover {
+  color: var(--ink);
+}
+.toc a.is-active {
+  color: var(--brand);
+  border-left-color: var(--brand);
+}
+@media (max-width: 1120px) {
+  .a-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toc {
+    display: none;
+  }
+}
+
+/* ── prose ─────────────────────────────────────────────── */
+.prose {
+  counter-reset: sec;
+}
+.prose > p {
+  font-size: clamp(15.5px, 1.08vw, 17.5px);
+  line-height: 1.92;
+  color: var(--ink);
+  opacity: 0.9;
+  margin-top: 1.5em;
+}
+.prose > p:first-child {
+  margin-top: 0;
+}
+.prose .lead {
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.8;
+  opacity: 1;
+  font-weight: 500;
+}
+
+.prose h2 {
+  counter-increment: sec;
+  position: relative;
+  margin-top: clamp(56px, 4.6vw, 92px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line-soft);
+  font-size: clamp(21px, 1.55vw, 29px);
+  font-weight: 800;
+  letter-spacing: -0.018em;
+  line-height: 1.36;
+}
+.prose h2::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--brand);
+}
+.prose h3 {
+  margin-top: 2.4em;
+  font-size: clamp(16px, 1.1vw, 18.5px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.prose strong {
+  font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--mark) 62%);
+  padding: 0 1px;
+}
+.prose em {
+  font-style: normal;
+  color: var(--brand);
+  font-weight: 600;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--sand);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.prose ul {
+  margin-top: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+}
+.prose ul li {
+  position: relative;
+  padding-left: 20px;
+  font-size: clamp(14.5px, 1vw, 16.5px);
+  line-height: 1.8;
+  opacity: 0.88;
+}
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0.8;
+}
+
+.pull {
+  margin: clamp(40px, 3.4vw, 64px) 0;
+  padding: clamp(24px, 2.2vw, 36px) clamp(24px, 2.4vw, 40px);
+  background: var(--surface);
+  border-radius: var(--r-card);
+  border-left: 3px solid var(--brand);
+}
+.pull p {
+  font-size: clamp(17px, 1.35vw, 22px);
+  line-height: 1.62;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+.pull cite {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+.note {
+  margin-top: 1.9em;
+  padding: 20px 22px;
+  background: var(--sand);
+  border-radius: var(--r-panel);
+  font-size: clamp(13.5px, 0.95vw, 15px);
+  line-height: 1.78;
+  opacity: 0.92;
+}
+.note b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+
+.a-end {
+  margin-top: clamp(56px, 4.6vw, 88px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.a-end a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .a-figure {
+    aspect-ratio: 16 / 10;
+  }
+  .a-tags {
+    margin-left: 0;
+    width: 100%;
+  }
+}
