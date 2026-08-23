@@ -17,11 +17,20 @@ export default function Article() {
   const [activeHeading, setActiveHeading] = useState(0);
 
   useEffect(() => {
-    if (article?.title) {
-      document.title = `${article.title} — 종원의 아티클`;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta && article.desc) meta.setAttribute("content", article.desc);
-    }
+    if (!article?.title) return;
+
+    const originalTitle = document.title;
+    const meta = document.querySelector('meta[name="description"]');
+    const originalDescription = meta?.getAttribute("content") ?? null;
+
+    document.title = `${article.title} — 종원의 아티클`;
+    if (meta && article.desc) meta.setAttribute("content", article.desc);
+
+    return () => {
+      document.title = originalTitle;
+      if (meta && originalDescription !== null)
+        meta.setAttribute("content", originalDescription);
+    };
   }, [article]);
 
   useEffect(() => {
@@ -82,14 +91,20 @@ export default function Article() {
       <div className="frame frame--light" id="top">
         <div className="gutter">
           <header className="a-hero">
-            <a className="a-back" href="/#articles">← 종원의 아티클</a>
+            <a className="a-back" href="/#articles">
+              ← 종원의 아티클
+            </a>
             <div className="a-head">
-              <Reveal as="span" className="a-kicker" delay={1}>{article.kicker}</Reveal>
+              <Reveal as="span" className="a-kicker" delay={1}>
+                {article.kicker}
+              </Reveal>
               <Reveal as="h1" className="a-title" delay={1}>
                 <span dangerouslySetInnerHTML={{ __html: article.title }} />
               </Reveal>
               {article.dek && (
-                <Reveal as="p" className="a-dek" delay={2}>{article.dek}</Reveal>
+                <Reveal as="p" className="a-dek" delay={2}>
+                  {article.dek}
+                </Reveal>
               )}
               <Reveal className="a-meta" delay={2}>
                 <span>2026.08</span>
@@ -99,7 +114,9 @@ export default function Article() {
                   <>
                     <i className="dot" />
                     <span className="a-tags">
-                      {article.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                      {article.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
                     </span>
                   </>
                 )}
@@ -125,7 +142,12 @@ export default function Article() {
                   <ol>
                     {headings.map((h, i) => (
                       <li key={h.id}>
-                        <a href={`#${h.id}`} className={i === activeHeading ? "is-active" : undefined}>
+                        <a
+                          href={`#${h.id}`}
+                          className={
+                            i === activeHeading ? "is-active" : undefined
+                          }
+                        >
                           {h.text}
                         </a>
                       </li>

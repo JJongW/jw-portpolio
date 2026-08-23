@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useThemeToggle } from "../hooks/useThemeToggle";
 import "../styles/nav.css";
 
@@ -11,11 +12,18 @@ const LINKS = [
 
 export default function Nav() {
   const { theme, toggle } = useThemeToggle();
+  const location = useLocation();
+  const isHome = location.pathname === "/";
   const [activeIndex, setActiveIndex] = useState(0);
   const [hidden, setHidden] = useState(true);
   const ticking = useRef(false);
 
   useEffect(() => {
+    if (!isHome) {
+      setHidden(false);
+      return;
+    }
+
     function sync() {
       const y = window.scrollY + innerHeight * 0.35;
       let active = 0;
@@ -46,14 +54,20 @@ export default function Nav() {
     sync();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
 
   return (
     <nav className={`nav${hidden ? " nav--hidden" : ""}`} aria-label="주요">
-      <a className="nav-wm" href="#top">SHIN JONGWON</a>
+      <a className="nav-wm" href={isHome ? "#top" : "/#top"}>
+        SHIN JONGWON
+      </a>
       <div className="nav-links">
         {LINKS.map((link, i) => (
-          <a key={link.href} href={link.href} className={i === activeIndex ? "is-active" : undefined}>
+          <a
+            key={link.href}
+            href={isHome ? link.href : `/${link.href}`}
+            className={isHome && i === activeIndex ? "is-active" : undefined}
+          >
             {link.label}
           </a>
         ))}

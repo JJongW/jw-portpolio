@@ -27,40 +27,59 @@
 
 ## 2. 에셋 생성 파이프라인
 
-`gen-assets.mjs` — Gemini 이미지 모델로 레퍼런스 스타일의 보태니컬 에셋을 배치 생성.
-- 레퍼런스(`ref.jpg`,`ref2.jpg`)를 **스타일 참조**로 물려서 붓결을 맞춤.
+`scripts/gen-assets.mjs` — Gemini 이미지 모델로 레퍼런스 스타일의 보태니컬 에셋을 배치 생성. 앱 빌드와 무관한 독립 도구로 `scripts/`에 격리되어 있고 자체 `scripts/package.json`을 갖는다.
+- 레퍼런스(`scripts/ref.jpg`,`scripts/ref2.jpg`)를 **스타일 참조**로 물려서 붓결을 맞춤.
 - 변수(종류·실루엣·잎·꽃·구도)를 조합해 **다양하게** 뽑음.
 - 각 에셋마다 **배경본(`이름.png`) + 배경제거본(`이름_nobg.png`)** 저장.
 
 **실행**
 ```bash
 cd /Users/sjw/ted.urssu/jw_portpolio
-npm i @google/genai sharp        # 한 번만
-node --env-file="/Users/sjw/ted.urssu/Roam/.env" gen-assets.mjs
+cd scripts && npm i @google/genai sharp                                  # 한 번만
+node --env-file="/Users/sjw/ted.urssu/Roam/.env" scripts/gen-assets.mjs
 ```
 - 키는 Roam `.env`의 `GEMINI_API_KEY_2`를 재사용.
 - 저렴하게: 앞에 `IMAGE_MODEL=gemini-2.5-flash-image`.
-- 결과물은 `assets/`.
-- 참고: `botanical-prompt-kit.md`에 프롬프트·변수 시스템 정리(다른 이미지 AI에도 사용 가능).
+- 결과물은 `public/assets/`(앱이 실제로 참조하는 위치).
+- 참고: `scripts/botanical-prompt-kit.md`에 프롬프트·변수 시스템 정리(다른 이미지 AI에도 사용 가능).
 
 ---
 
 ## 3. 파일 구조
 
+포폴 사이트는 **Vite + React + TypeScript + Framer Motion** SPA다(`src/`). 원래 자기완결형 정적 `index.html` 한 파일이었던 것을 이 스택으로 마이그레이션했다.
+
 ```
 jw_portpolio/
 ├─ README.md                  ← 이 문서
-├─ index.html                 ← 포폴 사이트 (v5, 라이트·미니멀 — 수채 리디자인 예정)
-├─ gen-assets.mjs             ← 에셋 배치 생성기
-├─ list-models.mjs            ← 사용 가능한 이미지 모델 확인 유틸
-├─ botanical-prompt-kit.md    ← 프롬프트/변주 시스템 레퍼런스
-├─ ref.jpg, ref2.jpg          ← 스타일 레퍼런스(수채)
-├─ assets/                    ← 생성된 에셋 (배경본 + *_nobg 투명본)
+├─ index.html                 ← Vite 진입 HTML (빈 셸, 실제 마크업은 src/에서 렌더)
+├─ src/
+│  ├─ main.tsx, App.tsx       ← 진입점, react-router-dom 라우팅 (/, /article/:id)
+│  ├─ components/             ← Nav, Hero, About, Work, Journey, Articles, Footer, Grain, Reveal
+│  ├─ pages/                  ← Home, Article
+│  ├─ data/                   ← work.ts, journey.ts, articles.ts (+ articles.test.ts)
+│  ├─ hooks/                  ← useThemeToggle.ts
+│  └─ styles/                 ← tokens.css, global.css, frames.css 등 컴포넌트별 CSS
+├─ public/assets/              ← 생성된 에셋 (배경본 + *_nobg 투명본), Vite가 그대로 서빙
+├─ scripts/                   ← 에셋 생성 도구 (앱 빌드와 무관, 자체 package.json)
+│  ├─ gen-assets.mjs          ← 에셋 배치 생성기
+│  ├─ list-models.mjs         ← 사용 가능한 이미지 모델 확인 유틸
+│  ├─ botanical-prompt-kit.md ← 프롬프트/변주 시스템 레퍼런스
+│  └─ ref.jpg, ref2.jpg       ← 스타일 레퍼런스(수채)
+├─ docs/archive/              ← 마이그레이션 이전 자료 (index-legacy.html 등, 읽기 전용)
 ├─ writing/
 │  ├─ roam-retrospective.md   ← Roam 제작 회고 (velog 발행용)
 │  └─ roam-launch-hooks.md    ← 링크드인·스레드·긱뉴스·디스콰이엇 훅
 └─ design/
    └─ design-lab.html         ← 폰트·색·질감·형태 원자 탐색판
+```
+
+**실행**
+```bash
+npm run dev       # Vite 개발 서버 (HMR)
+npm run build     # tsc -b 타입체크 후 vite build → dist/
+npm run preview   # 프로덕션 빌드 로컬 서빙
+npm test          # vitest run
 ```
 
 ---
@@ -70,8 +89,8 @@ jw_portpolio/
 - [x] 정체성·프로젝트·여정 정리 (활동 내역 기반)
 - [x] 비주얼 방향 확정 — 손그림 수채 보태니컬
 - [x] 에셋 생성 파이프라인 구축 (레퍼런스 참조 + 배경/투명 2버전)
-- [ ] **에셋 대량 생성 → 마음에 드는 것 선별** (진행 중)
-- [ ] 선별한 에셋으로 **포폴 사이트(index.html) 수채 DNA로 재설계**
+- [x] 선별한 에셋으로 포폴 사이트 수채 DNA로 재설계
+- [x] Vite + React + TypeScript + Framer Motion으로 마이그레이션
 - [ ] velog 회고 발행 + 채널별 훅 배포
 - [ ] 확인 필요: 이름 표기(신종원/Shin Jongwon), Articket–수상 연결 여부, velog·LinkedIn 링크
 
@@ -79,4 +98,3 @@ jw_portpolio/
 
 ## 5. 열려 있는 메모
 - 배경 제거(`_nobg`)는 흰 종이 키아웃 방식 — 여린 가장자리가 갉이면 임계값 조정 또는 모델 기반 제거로 교체.
-- 포폴 사이트는 아직 수채 에셋이 반영 전(v5는 타이포 중심 뼈대). 에셋 확정되면 여기에 여리게 얹어 재설계.

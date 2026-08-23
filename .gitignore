@@ -3,5 +3,6 @@ node_modules/
 .superpowers/
 dist/
 *.tsbuildinfo
+.tsbuild/
 vite.config.js
 vite.config.d.ts

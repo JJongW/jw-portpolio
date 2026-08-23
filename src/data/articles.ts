@@ -22,7 +22,8 @@ export const articles: Article[] = [
     tone: "sand",
     meta: "Roam · Next.js · Supabase",
     readMinutes: 12,
-    heroImage: "/assets/x-orange-tree-sparse-and-airy-sparse-leaves-a-single-bloom_nobg.png",
+    heroImage:
+      "/assets/x-orange-tree-sparse-and-airy-sparse-leaves-a-single-bloom_nobg.png",
     dek: "전시·박람회 가이드 Roam을 두 달간 만든 회고. “AI가 최적 동선을 짜주는 앱”으로 시작했다가, 동선을 버리고 “먼저 다녀온 친구”로 방향을 통째로 틀었다. 잘한 것보다 어디서 틀었고 뭘 배웠는지를 담담하게 적었다.",
     tags: ["회고", "기획", "UX"],
     bodyHtml: `
@@ -109,7 +110,8 @@ export const articles: Article[] = [
     tone: "brand",
     meta: "Roam",
     readMinutes: 5,
-    heroImage: "/assets/x-lavender-sprig-windswept-and-leaning-densely-layered-leave_nobg.png",
+    heroImage:
+      "/assets/x-lavender-sprig-windswept-and-leaning-densely-layered-leave_nobg.png",
     dek: "Roam 회고를 발행하면서 채널별로 훅을 따로 잡았다. 복붙 대신 각 채널의 결에 맞는 앵글을 골랐고, 그 기준을 함께 남긴다.",
     tags: [],
     bodyHtml: `
@@ -148,7 +150,7 @@ export const articles: Article[] = [
 
             <div class="a-end">
               <span>신종원 · 2026.08</span>
-              <span>회고 원문 <a href="?id=roam-retrospective">Roam 제작 회고 ↗</a></span>
+              <span>회고 원문 <a href="/article/roam-retrospective">Roam 제작 회고 ↗</a></span>
             </div>
 `,
   },

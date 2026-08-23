@@ -11,3 +11,23 @@ ol,ul{list-style:none}
 
 #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:var(--grain-op);mix-blend-mode:overlay}
 @media(prefers-reduced-motion:reduce){#grain{display:none}}
+
+/* Shared layout/tone tokens — consumed across About/Work/Journey/Articles,
+   so they live here rather than in any single component's stylesheet. */
+.band{padding-block:var(--band);min-height:min(1200px,92vh);
+  display:flex;flex-direction:column;justify-content:center}
+.band--tight{padding-block:clamp(56px,5vw,96px);min-height:min(1200px,92vh);
+  display:flex;flex-direction:column;justify-content:center}
+.h2{font-size:clamp(26px,2.19vw,42px);font-weight:800;letter-spacing:-.015em;line-height:1.22}
+.split{display:flex;gap:64px;align-items:flex-start}
+.split .h2{position:sticky;top:var(--seed-sticky-top)}
+@media(max-width:900px){
+  .split{display:block;gap:32px}
+  .split .h2{position:static}
+}
+
+.c--sand{background:var(--sand);color:var(--ink)}
+.c--brand{background:var(--brand);color:var(--ink-deep)}
+.c--white{background:var(--surface);color:var(--ink)}
+.c--outline{background:var(--sand);color:var(--ink-deep);border:1px solid var(--line)}
+[data-theme="dark"] .c--outline{color:var(--ink)}

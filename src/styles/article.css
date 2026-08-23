@@ -66,7 +66,7 @@
   letter-spacing: 0.44px;
   text-transform: uppercase;
   color: var(--muted);
-  transition: color 0.25s var(--ease);
+  transition: color 0.25s var(--ease-func);
 }
 .a-back:hover {
   color: var(--brand);
@@ -200,7 +200,7 @@
   line-height: 1.45;
   font-weight: 600;
   color: var(--muted);
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+  transition: color 0.25s var(--ease-func), border-color 0.25s var(--ease-func);
 }
 .toc a:hover {
   color: var(--ink);
