@@ -1,0 +1,21 @@
+.page-scroll{position:relative;z-index:1}
+.frame{padding:20px var(--edge)}
+.frame--light{background:var(--paper)}
+/* .frame--light must stay position:static — giving it its own z-index traps
+   #about's z-index inside light's stacking context so it can never out-rank
+   the sibling .frame--dark. See docs/decisions/2026-08-23-seed-sidebyside-diff.md
+   §10/§11 for the full incident writeup. */
+.frame--dark{background:var(--shell);color:var(--shell-ink);border-radius:0;
+  padding:var(--r-frame) var(--edge) 0;position:relative;z-index:1;
+  margin-top:calc(-1 * var(--r-seam))}
+.gutter{padding-inline:var(--gutter)}
+
+#about{display:block;min-height:0;background:var(--paper);position:relative;z-index:2;
+  border-radius:0;margin-inline:calc(-1 * var(--edge))}
+/* #about's own box must be full-bleed (cancel .frame's padding-inline) even
+   though its content is separately inset via .split.gutter — otherwise
+   .frame--dark shows a square nick outside the curve at both edges instead
+   of the curve reaching the real corner (see §13 of the same doc above).
+   border-radius here is the *rest* value (0) — the SeamRadius component
+   (Task 8) drives it up to var(--r-seam) via inline style during active
+   scroll velocity, then eases back down. */
