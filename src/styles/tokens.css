@@ -1,0 +1,49 @@
+@font-face{font-family:"GmarketSansBold";font-weight:700;font-style:normal;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");}
+
+:root{
+  --paper:#F4EFE4; --surface:#FFFFFF; --sand:#E9DFC9;
+  --ink:#171410; --ink-deep:#1C0F06; --muted:#7D766A;
+  --brand:#EF6A2C; --shell:#171410; --shell-ink:#F4EFE4;
+  --line:rgba(23,20,16,.12); --line-soft:rgba(23,20,16,.08);
+  --line-brand:rgba(28,15,6,.18);
+  --nav-bg:rgba(255,255,255,.55); --grain-op:.5;
+
+  --r-card:16px; --r-frame:24px; --r-panel:20px; --r-pill:999px; --r-seam:48px;
+
+  --sp-2:2px;--sp-4:4px;--sp-6:6px;--sp-8:8px;--sp-10:10px;--sp-12:12px;
+  --sp-14:14px;--sp-16:16px;--sp-18:18px;--sp-20:20px;--sp-24:24px;
+  --sp-28:28px;--sp-32:32px;--sp-36:36px;--sp-40:40px;--sp-48:48px;
+  --sp-52:52px;--sp-56:56px;--sp-64:64px;
+
+  --gutter:clamp(24px,19.375vw,372px);
+  --edge:clamp(16px,1.25vw,24px);
+  --band:var(--sp-48);
+
+  --seed-sticky-top:110px;
+  --seed-card-gap:24vh;
+  --seed-lead-in:95vh;
+  --seed-hold-out:65vh;
+
+  --sans:"Inter","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"GmarketSansBold","Pretendard","Inter",sans-serif;
+
+  --ease-linear:cubic-bezier(0,0,1,1);
+  --ease-func:cubic-bezier(.35,0,.35,1);
+  --ease-enter:cubic-bezier(0,0,.15,1);
+  --ease-exit:cubic-bezier(.35,0,1,1);
+  --ease-enter-x:cubic-bezier(.03,.4,.1,1);
+  --ease-exit-x:cubic-bezier(.35,0,.95,.55);
+  --d1:50ms;--d2:100ms;--d3:150ms;--d4:200ms;--d5:250ms;--d6:300ms;
+}
+@media(min-width:901px){
+  :root{ --band:var(--sp-64); }
+}
+[data-theme="dark"]{
+  --paper:#12100D; --surface:#1E1B16; --sand:#2A241B;
+  --ink:#F4EFE4; --ink-deep:#1C0F06; --muted:#9A9285;
+  --shell:#0B0A08; --shell-ink:#F4EFE4;
+  --line:rgba(244,239,228,.14); --line-soft:rgba(244,239,228,.09);
+  --nav-bg:rgba(30,27,22,.55); --grain-op:.35;
+}
