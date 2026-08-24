@@ -17,7 +17,11 @@ export default function Footer() {
 
   return (
     <>
-      <div id="foot-spacer" aria-hidden="true" style={{ height: spacerHeight }} />
+      <div
+        id="foot-spacer"
+        aria-hidden="true"
+        style={{ height: spacerHeight }}
+      />
       <footer className="foot" id="contact" ref={footRef}>
         <div className="foot-top">
           <small className="foot-copy">© 2026 Shin Jongwon</small>
@@ -30,17 +34,34 @@ export default function Footer() {
             </nav>
             <nav className="foot-col" aria-label="더 보기">
               <h4>More</h4>
-              <a href="https://github.com/JJongW" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://velog.io/" target="_blank" rel="noopener">Velog</a>
+              <a
+                href="https://github.com/JJongW"
+                target="_blank"
+                rel="noopener"
+              >
+                GitHub
+              </a>
+              <a href="https://velog.io/" target="_blank" rel="noopener">
+                Velog
+              </a>
             </nav>
             <nav className="foot-col" aria-label="연락처">
               <h4>Contact</h4>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener"
+              >
+                LinkedIn
+              </a>
               <a href="mailto:shinjw4675@gmail.com">Email</a>
             </nav>
           </div>
         </div>
-        <div className="foot-wm" aria-hidden="true"><span>SHIN JONGWON</span></div>
+        <div className="foot-wm" aria-hidden="true">
+          <span>SHIN</span>
+          <span>JONGWON</span>
+        </div>
       </footer>
     </>
   );

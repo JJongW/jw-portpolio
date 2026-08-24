@@ -1,3 +1,4 @@
+import { useReducedMotion, motion } from "framer-motion";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -6,8 +7,12 @@ import Journey from "../components/Journey";
 import Articles from "../components/Articles";
 import Footer from "../components/Footer";
 import Grain from "../components/Grain";
+import { useSeamRadius } from "../hooks/useSeamRadius";
 
 export default function Home() {
+  const reduceMotion = useReducedMotion();
+  const borderRadius = useSeamRadius();
+
   return (
     <>
       <Grain />
@@ -17,11 +22,14 @@ export default function Home() {
           <Hero />
           <About />
         </div>
-        <div className="frame frame--dark">
+        <motion.div
+          className="frame frame--dark"
+          style={reduceMotion ? undefined : { borderRadius }}
+        >
           <Work />
           <Journey />
           <Articles />
-        </div>
+        </motion.div>
       </div>
       <Footer />
     </>

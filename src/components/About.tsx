@@ -1,12 +1,6 @@
-import {
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-  motion,
-} from "framer-motion";
+import { useReducedMotion, motion } from "framer-motion";
 import Reveal from "./Reveal";
+import { useSeamRadius } from "../hooks/useSeamRadius";
 import "../styles/about.css";
 
 const PRINCIPLES = [
@@ -30,20 +24,9 @@ const PRINCIPLES = [
   },
 ] as const;
 
-const MAX_RADIUS = 48;
-
 export default function About() {
   const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
-  const springVelocity = useSpring(velocity, { stiffness: 300, damping: 40 });
-  const radius = useTransform(springVelocity, (v) =>
-    Math.min(MAX_RADIUS, Math.abs(v) * 0.12),
-  );
-  const borderRadius = useTransform(
-    radius,
-    (r) => `0 0 ${r.toFixed(1)}px ${r.toFixed(1)}px`,
-  );
+  const borderRadius = useSeamRadius();
 
   return (
     <motion.section

@@ -1,5 +1,5 @@
 .foot{background:var(--brand);color:var(--ink-deep);
-  padding:calc(clamp(56px,5vw,96px) + var(--r-frame)) 0 clamp(60px,7.3vw,140px);
+  padding:calc(clamp(56px,5vw,96px) + var(--r-frame)) 0 clamp(220px,24vw,400px);
   border-radius:0;position:fixed;inset:auto 0 0 0;z-index:0}
 #foot-spacer{display:block}
 @media(prefers-reduced-motion:reduce){
@@ -17,5 +17,5 @@
   transition:opacity var(--d3) var(--ease-func)}
 .foot-col a:hover{opacity:1}
 .foot-wm{padding:12px 0 12px 20px;overflow:hidden}
-.foot-wm span{display:block;font-size:clamp(44px,9.9vw,190px);font-weight:900;
+.foot-wm span{display:block;font-size:clamp(56px,17.8vw,260px);font-weight:900;
   letter-spacing:-.03em;line-height:.82;color:var(--ink-deep);white-space:nowrap}
