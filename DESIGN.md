@@ -1,0 +1,146 @@
+# DESIGN.md — 신종원 포트폴리오 디자인 시스템
+
+이 문서는 `seed-design.io`(당근 디자인 시스템 SEED)의 정보 구조 — Foundations / Components / Patterns / Develop / Updates — 를 따라, 이 포트폴리오 사이트 하나만을 위한 축소판 디자인 시스템 문서로 만든 것이다. 컴포넌트 라이브러리가 아니라 **단일 사이트의 토큰·패턴·결정을 한곳에 모아두는 참조 문서**이므로, 실제 값은 전부 `src/styles/tokens.css`와 각 컴포넌트 코드에서 그대로 가져왔다. 값이 바뀌면 코드가 먼저고, 이 문서가 따라온다.
+
+정체성/포지셔닝 카피(3원칙, 대표 프로젝트 등)의 소스 오브 트루스는 `README.md`다. 여기서는 그 카피를 만드는 **틀**(색·타입·간격·모션·패턴)만 다룬다.
+
+---
+
+## 1. Get Started
+
+```bash
+npm run dev        # Vite 개발 서버 (HMR)
+npm run build      # tsc -b 타입체크 → vite build → dist/
+npm run preview    # 프로덕션 빌드 로컬 서빙
+npm test           # vitest run
+```
+
+새 UI를 추가하기 전에:
+1. `README.md` §1 "확정된 방향"을 읽고 정체성·카피와 어긋나지 않는지 확인한다.
+2. 이 문서 §2 Foundations의 기존 토큰으로 표현 가능한지부터 본다 — 새 색상·새 반경·새 폰트를 만들기 전에.
+3. 비주얼 방향(수채 보태니컬 + 정제된 편집 타이포)은 잠겨 있다. 새로운 스타일을 들여오는 대신 기존 결을 확장한다.
+
+---
+
+## 2. Foundations
+
+### 2.1 색 — `tokens.css`
+
+라이트가 기본값이며, `localStorage.theme`에 사용자가 명시적으로 고른 값이 있을 때만 다크로 전환된다(OS 설정은 무시). 토글은 `useThemeToggle.ts` → `html[data-theme="dark"]`.
+
+| 토큰 | 라이트 | 다크 | 용도 |
+|---|---|---|---|
+| `--paper` | `#F4EFE4` | `#12100D` | 페이지 배경 |
+| `--surface` | `#FFFFFF` | `#1E1B16` | 카드/패널 배경 |
+| `--sand` | `#E9DFC9` | `#2A241B` | 보조 배경(태그, 인용, 카드 등) |
+| `--ink` | `#171410` | `#F4EFE4` | 본문 텍스트 |
+| `--ink-deep` | `#1C0F06` | `#1C0F06` | 브랜드 배경 위 텍스트(고정) |
+| `--muted` | `#7D766A` | `#9A9285` | 보조 텍스트 |
+| `--brand` | `#EF6A2C` | `#EF6A2C` | 단일 액센트(주황) — 톤 안 바뀜 |
+| `--shell` / `--shell-ink` | `#171410` / `#F4EFE4` | `#0B0A08` / `#F4EFE4` | 다크 프레임(`.frame--dark`) 전용 |
+| `--line` / `--line-soft` | ink 12%/8% 알파 | 동일 비율 | 구분선 |
+
+원칙: 액센트는 `--brand` 하나뿐이다. 새 컴포넌트에 다른 색을 쓰지 않는다. 색을 바꿀 일이 있으면 `:root`/`[data-theme="dark"]` 여기서만 바꾼다.
+
+### 2.2 타이포그래피 — 3축
+
+| 역할 | 폰트 | 토큰 | 비고 |
+|---|---|---|---|
+| 히어로 대제목 | GmarketSansBold | `--display` | noonfonts CDN, `font-weight:700` 고정 |
+| 라틴 UI | Inter | `--sans` (1순위) | 시스템 폴백 포함 |
+| 한글 본문 | Pretendard Variable | `--sans` (2순위) | `pretendardvariable.min.css`(v1.3.9) — 구 CDN(`.../woff2/PretendardVariable.woff2`)는 404이므로 쓰지 않는다 |
+| 메타/라벨/모노 | IBM Plex Mono | `--mono` | kicker, 날짜, 목차 라벨 등 |
+
+`--sans`가 `Inter, Pretendard` 순서라 라틴 문자는 Inter로, 한글은 자동으로 Pretendard로 분기된다 — 언어별로 폰트를 직접 스위칭하지 않는다.
+
+### 2.3 스페이싱 · 레이아웃 토큰
+
+- 스케일: `--sp-2`부터 `--sp-64`까지 8px 근사 단계 (`2 4 6 8 10 12 14 16 18 20 24 28 32 36 40 48 52 56 64`).
+- 뷰포트 반응형 3종(1920 기준 고정값을 clamp로 이식):
+  - `--gutter: clamp(24px,19.375vw,372px)` — 좌우 인셋(디자인 원본 372px).
+  - `--edge: clamp(16px,1.25vw,24px)` — 프레임 바깥 여백.
+  - `--band: clamp(88px,10.4vw,200px)`(900px 이상에서만; 그 아래는 `--sp-64` 고정).
+- 아티클 리딩 페이지는 `#top:has(.a-hero)` 스코프에서 `--gutter`/`--col`을 따로 좁힌다 — 본문+목차 2열이 들어갈 공간을 만들기 위해서다(`article.css` 상단 주석 참고).
+
+### 2.4 반경
+
+`--r-card:16px` · `--r-frame:24px` · `--r-panel:20px` · `--r-pill:999px` · `--r-seam:48px`(hero→about 이음매 전용, 정적 값이 아니라 스크롤 속도로 구동됨 — §4.1 참고).
+
+### 2.5 모션 토큰
+
+이징: `--ease-linear` `--ease-func` `--ease-enter` `--ease-exit` `--ease-enter-x` `--ease-exit-x`. 듀레이션: `--d1`(50ms)부터 `--d6`(300ms). 전부 `prefers-reduced-motion:reduce`에서 무력화되거나(`#grain`처럼 `display:none`) 정적 상태로 즉시 스냅한다.
+
+---
+
+## 3. Components
+
+파일 경로 기준, 각 컴포넌트가 자기 CSS를 직접 import한다(`frames.css`만 예외 — `main.tsx`에서 한 번 로드, 이유는 코드 주석 참고).
+
+| 컴포넌트 | 파일 | 역할 |
+|---|---|---|
+| Nav | `components/Nav.tsx` | 고정 상단 필/캡슐 네비, 다크모드 토글 포함 |
+| Hero | `components/Hero.tsx` | 랜딩 히어로, `id="top"` |
+| About | `components/About.tsx` | hero→about 이음매(SeamRadius) 소유 |
+| Work | `components/Work.tsx` | 가로 스크럽 카드 트랙(≥900px), `overflow-x:auto` 폴백(<900px) |
+| Journey | `components/Journey.tsx` | 타임라인 |
+| Articles | `components/Articles.tsx` | 홈의 아티클 카드 그리드 |
+| Footer | `components/Footer.tsx` | `position:fixed` 커튼 리빌 + `ResizeObserver` spacer |
+| Reveal | `components/Reveal.tsx` | 공용 `whileInView` 진입 애니메이션 래퍼 |
+| Grain | `components/Grain.tsx` | 고정 그레인 오버레이(`#grain`, `pointer-events:none`) |
+| Article (page) | `pages/Article.tsx` | 리딩 페이지 — 진행바, 목차, 본문, 이전/다음 내비 |
+
+---
+
+## 4. Patterns
+
+시각적 장식이 아니라 전부 실제 상호작용을 구동하는 로직에 묶여 있다 — 정적 CSS로 재현할 수 없는 것들이다.
+
+### 4.1 스크롤 속도 기반 이음매 라운드 (hero → about)
+`useSeamRadius.ts` — `useScroll`/`useVelocity`/`useSpring`으로 스크롤 속도에 비례해 `#about`의 코너 반경을 `0 → var(--r-seam)`까지 키웠다가, 정지하면 감쇠시켜 되돌린다. **정적 스크린샷/CDP 자동화 스크롤로는 관성 velocity가 안 생겨 항상 flat으로 보인다** — 튜닝은 실제 트랙패드/마우스휠로 검증할 것.
+
+### 4.2 Work 가로 스크럽
+`useScroll`(섹션 기준)으로 가로 카드 트랙을 스크롤 진행률에 맞춰 스크럽. 900px 미만은 CSS 전용 `overflow-x:auto` 가로 스크롤로 폴백(`work.css`) — 모바일에서 JS 스크럽을 쓰지 않는다.
+
+### 4.3 Footer 커튼 리빌
+`position:fixed` 푸터가 커튼처럼 드러나고, `ResizeObserver`로 실측한 푸터 높이만큼 `#foot-spacer`를 깔아 아래 콘텐츠를 밀어낸다. 푸터 실제 높이가 바뀌면(카피 변경 등) 스페이서가 자동으로 따라간다.
+
+### 4.4 Reveal 진입 애니메이션
+`Reveal.tsx`가 Framer Motion `whileInView`(IntersectionObserver)를 감싼 공용 컴포넌트. `delay` prop(0~3)으로 스태거를 표현 — 개별 컴포넌트에서 커스텀 IntersectionObserver를 새로 만들지 않는다.
+
+### 4.5 다크모드
+`useThemeToggle.ts` → `html[data-theme="dark"]`에서 §2.1 토큰만 재정의. 최초 진입은 항상 라이트(OS 설정 무시), `localStorage`에 저장된 선택이 있을 때만 그걸 따른다.
+
+### 4.6 아티클 리딩 페이지 (2026-08-25 개정)
+`seed-design.io`의 아티클 페이지를 참고해 다음 관례를 확정했다:
+- **섹션 번호 붙이지 않기** — `h2` 앞에 `01`/`02` 같은 카운터 접두어를 붙이지 않는다(전에는 `counter(sec, decimal-leading-zero)`로 붙이고 있었으나 제거함 — 섹션 넘버링 아이브로우는 에이전시 클리셰로 간주해 뺐다).
+- **kicker에서도 번호 제거** — `articles.ts`의 `kicker` 필드 자체는 리스트 카드에서 인덱스로 쓰이므로 `"01 — RETROSPECTIVE"` 형태를 유지하지만, 아티클 상세 히어로의 필 배지는 선행 숫자(`^\d+\s*[—-]\s*`)를 잘라내고 카테고리 단어만 보여준다.
+- **메타 줄엔 점(`·`) 하나만** — 날짜·읽는시간을 한 줄로 묶고, 태그는 별도 줄로 내려 점 구분자를 겹쳐 쓰지 않는다.
+- **이전/다음 글 내비게이션** — 리딩 페이지 하단에 `articles` 배열 순서 기준 prev/next 카드 2장을 추가(`.a-pagenav`). 첫/마지막 글에서는 반대쪽 칸이 투명 스페이서로 남아 레이아웃이 한쪽으로 쏠리지 않는다.
+- 본문 강조(`.prose strong`의 브랜드색 마커, `.prose .pull` 인용 카드, `.prose .note` 노트 박스)는 SEED의 볼드+밑줄 스타일로 갈아타지 않고 유지했다 — 이건 우리 브랜드의 수채·주황 정체성이지, 고칠 이유가 없는 관례였다.
+
+---
+
+## 5. Content Principles
+
+- 비주얼 DNA는 잠겨 있다: **얇고 섬세한 손그림 수채 보태니컬**(주황 꽃 + 가는 초록 잎, 흰 코드프레스 종이) × **정제된 편집 타이포**. 새 UI/에셋은 이 결을 따른다, 새 스타일을 들여오지 않는다.
+- 색은 수술칼처럼 절제 — 액센트는 `--brand` 하나. 흰 여백을 최대로 쓴다.
+- 카피는 `README.md`의 확정 카피(3원칙, 프로젝트 설명)를 재작성하지 않는다. 아티클 본문처럼 새로 쓰는 글은 담담한 톤(과장 부사·이모지·em dash 없이)을 유지한다.
+- 에셋은 `scripts/gen-assets.mjs`로 생성한다 — 손으로 그린 장식 SVG나 스톡 이미지를 섞지 않는다(`scripts/botanical-prompt-kit.md`가 프롬프트 시스템 레퍼런스).
+
+---
+
+## 6. Develop
+
+- 스택: Vite + React + TypeScript + Framer Motion. 라우팅은 `react-router-dom`(`BrowserRouter`, `/`와 `/article/:id`).
+- 에셋 생성은 앱 빌드와 완전히 분리된 도구다(`scripts/` 자체 `package.json`) — `cd scripts && npm i @google/genai sharp` 후 `node --env-file=".../Roam/.env" scripts/gen-assets.mjs`.
+- `design/design-lab.html`은 실제 사이트에 물리지 않는 독립 샌드박스 — 폰트/색/질감을 여기서 먼저 실험한다.
+- `docs/archive/`는 읽기 전용 히스토리(마이그레이션 이전 정적 HTML, 폐기된 탐색 에셋). `docs/decisions/`가 지금도 유효한 결정 문서.
+
+---
+
+## 7. Updates
+
+이 문서 자체의 변경 이력. 사이트 전체 변경사는 git log가 정본이고, 여기엔 **디자인 시스템 차원의 결정**만 남긴다.
+
+- **2026-08-25** — 아티클 리딩 페이지를 `seed-design.io` 아티클 레이아웃 기준으로 개정(§4.6). `h2` 섹션 넘버링 제거, 상세 히어로 kicker 숫자 제거, 메타 줄 점 구분자 정리, 이전/다음 글 내비게이션(`.a-pagenav`) 신설. 이 DESIGN.md를 SEED의 Foundations/Components/Patterns/Develop/Updates 구조를 따라 신설.
+- 그 이전 결정(SEED 사이드바이사이드 대조, hero/about 이음매 라운드 설계, React 마이그레이션 설계)은 `docs/decisions/2026-08-22-seed-design-audit.md`, `docs/decisions/2026-08-23-seed-sidebyside-diff.md`, `docs/decisions/2026-08-23-react-migration-design.md`에 원문이 있다.

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
-import { getArticleById } from "../data/articles";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { articles, getArticleById } from "../data/articles";
 import Nav from "../components/Nav";
 import Grain from "../components/Grain";
 import Reveal from "../components/Reveal";
@@ -11,6 +11,13 @@ type Heading = { id: string; text: string };
 export default function Article() {
   const { id } = useParams<{ id: string }>();
   const article = id ? getArticleById(id) : undefined;
+  const readable = useMemo(() => articles.filter((a) => !a.soon), []);
+  const articleIndex = readable.findIndex((a) => a.id === id);
+  const prevArticle = articleIndex > 0 ? readable[articleIndex - 1] : undefined;
+  const nextArticle =
+    articleIndex >= 0 && articleIndex < readable.length - 1
+      ? readable[articleIndex + 1]
+      : undefined;
   const proseRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [headings, setHeadings] = useState<Heading[]>([]);
@@ -96,7 +103,7 @@ export default function Article() {
             </a>
             <div className="a-head">
               <Reveal as="span" className="a-kicker" delay={1}>
-                {article.kicker}
+                {article.kicker.replace(/^\d+\s*[—-]\s*/, "")}
               </Reveal>
               <Reveal as="h1" className="a-title" delay={1}>
                 <span dangerouslySetInnerHTML={{ __html: article.title }} />
@@ -107,18 +114,17 @@ export default function Article() {
                 </Reveal>
               )}
               <Reveal className="a-meta" delay={2}>
-                <span>2026.08</span>
-                <i className="dot" />
-                <span>읽는 데 약 {article.readMinutes}분</span>
+                <span className="a-meta-line">
+                  <span>2026.08</span>
+                  <i className="dot" />
+                  <span>읽는 데 약 {article.readMinutes}분</span>
+                </span>
                 {article.tags && article.tags.length > 0 && (
-                  <>
-                    <i className="dot" />
-                    <span className="a-tags">
-                      {article.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </span>
-                  </>
+                  <span className="a-tags">
+                    {article.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </span>
                 )}
               </Reveal>
             </div>
@@ -157,6 +163,33 @@ export default function Article() {
               )}
             </aside>
           </div>
+
+          {(prevArticle || nextArticle) && (
+            <nav className="a-pagenav" aria-label="이전·다음 아티클">
+              {prevArticle ? (
+                <Link
+                  className="a-pagenav-link is-prev"
+                  to={`/article/${prevArticle.id}`}
+                >
+                  <span className="a-pagenav-dir">← 이전 글</span>
+                  <span className="a-pagenav-title">{prevArticle.title}</span>
+                </Link>
+              ) : (
+                <span className="a-pagenav-link is-empty" aria-hidden="true" />
+              )}
+              {nextArticle ? (
+                <Link
+                  className="a-pagenav-link is-next"
+                  to={`/article/${nextArticle.id}`}
+                >
+                  <span className="a-pagenav-dir">다음 글 →</span>
+                  <span className="a-pagenav-title">{nextArticle.title}</span>
+                </Link>
+              ) : (
+                <span className="a-pagenav-link is-empty" aria-hidden="true" />
+              )}
+            </nav>
+          )}
         </div>
       </div>
     </>

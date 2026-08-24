@@ -110,11 +110,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 22px;
+  gap: 8px 16px;
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 500;
   color: var(--muted);
+}
+.a-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .a-meta .dot {
   width: 3px;
@@ -127,7 +132,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-left: auto;
 }
 .a-tags span {
   border: 1px solid var(--line);
@@ -219,9 +223,6 @@
 }
 
 /* ── prose ─────────────────────────────────────────────── */
-.prose {
-  counter-reset: sec;
-}
 .prose > p {
   font-size: clamp(15.5px, 1.08vw, 17.5px);
   line-height: 1.92;
@@ -240,8 +241,6 @@
 }
 
 .prose h2 {
-  counter-increment: sec;
-  position: relative;
   margin-top: clamp(56px, 4.6vw, 92px);
   padding-top: 26px;
   border-top: 1px solid var(--line-soft);
@@ -249,16 +248,6 @@
   font-weight: 800;
   letter-spacing: -0.018em;
   line-height: 1.36;
-}
-.prose h2::before {
-  content: counter(sec, decimal-leading-zero);
-  display: block;
-  margin-bottom: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
-  color: var(--brand);
 }
 .prose h3 {
   margin-top: 2.4em;
@@ -374,6 +363,49 @@
   font-weight: 600;
 }
 
+/* ── prev / next article nav ───────────────────────────── */
+.a-pagenav {
+  margin-top: clamp(48px, 4.4vw, 80px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.a-pagenav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px clamp(20px, 2vw, 28px);
+  background: var(--sand);
+  border-radius: var(--r-card);
+  border: 1px solid transparent;
+  transition: border-color 0.25s var(--ease-func), transform 0.25s var(--ease-func);
+}
+.a-pagenav-link:hover {
+  border-color: var(--line-brand);
+  transform: translateY(-2px);
+}
+.a-pagenav-link.is-next {
+  align-items: flex-end;
+  text-align: right;
+}
+.a-pagenav-link.is-empty {
+  background: transparent;
+}
+.a-pagenav-dir {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--brand);
+}
+.a-pagenav-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 @media (max-width: 640px) {
   .a-figure {
     aspect-ratio: 16 / 10;
@@ -381,5 +413,11 @@
   .a-tags {
     margin-left: 0;
     width: 100%;
+  }
+  .a-pagenav {
+    grid-template-columns: 1fr;
+  }
+  .a-pagenav-link.is-empty {
+    display: none;
   }
 }
