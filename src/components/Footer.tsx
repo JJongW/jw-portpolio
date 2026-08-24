@@ -23,6 +23,10 @@ export default function Footer() {
         style={{ height: spacerHeight }}
       />
       <footer className="foot" id="contact" ref={footRef}>
+        <div className="foot-wm" aria-hidden="true">
+          <span>SHIN</span>
+          <span>JONGWON</span>
+        </div>
         <div className="foot-top">
           <small className="foot-copy">© 2026 Shin Jongwon</small>
           <div className="foot-cols">
@@ -57,10 +61,6 @@ export default function Footer() {
               <a href="mailto:shinjw4675@gmail.com">Email</a>
             </nav>
           </div>
-        </div>
-        <div className="foot-wm" aria-hidden="true">
-          <span>SHIN</span>
-          <span>JONGWON</span>
         </div>
       </footer>
     </>
