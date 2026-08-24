@@ -38,7 +38,7 @@ export default function Nav() {
         }
       });
       setActiveIndex(active);
-      setHidden(window.scrollY < 80);
+      setHidden(window.scrollY < 150);
     }
 
     function onScroll() {
