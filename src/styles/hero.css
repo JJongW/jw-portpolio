@@ -11,7 +11,7 @@
 .hero-main{display:grid;grid-template-columns:minmax(0,1fr) auto;
   gap:clamp(32px,8.3vw,160px);align-items:center}
 .hero-title{font-family:var(--display);font-weight:700;
-  font-size:clamp(52px,6.25vw,120px);line-height:1.04;letter-spacing:-.028em;color:var(--ink)}
+  font-size:clamp(24px,2.6vw,56px);line-height:1.16;letter-spacing:-.018em;color:var(--ink)}
 .hero-art{width:clamp(220px,24.2vw,464px);aspect-ratio:1;border-radius:var(--r-panel);overflow:hidden}
 .hero-art img{width:100%;height:100%;object-fit:cover}
 

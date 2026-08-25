@@ -6,7 +6,7 @@
 
 .bento{display:grid;grid-template-columns:4fr 3fr 5fr;
   grid-auto-rows:minmax(140px,1fr);grid-auto-flow:row dense;gap:var(--sp-12)}
-.bento-tile{border-radius:12px;padding:24px;display:flex;flex-direction:column;
+.bento-tile{border-radius:12px;padding:32px;display:flex;flex-direction:column;
   justify-content:flex-end}
 .bento-tile:hover{filter:brightness(1.06)}
 .bento-tile:nth-child(4n+1){grid-column:1;grid-row:span 2}
@@ -19,4 +19,7 @@
 @media(max-width:900px){
   .bento{grid-template-columns:1fr;grid-template-rows:none}
   .bento-tile{grid-column:1!important;grid-row:auto!important;min-height:140px}
+}
+@media(max-width:560px){
+  .bento-tile{padding:22px}
 }
