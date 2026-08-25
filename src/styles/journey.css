@@ -1,14 +1,17 @@
-.attempts-cover{margin-bottom:var(--sp-40);border-radius:var(--r-card);overflow:hidden;
-  background:var(--surface);display:flex;align-items:center;justify-content:center;
-  aspect-ratio:16/5;max-height:280px}
-.attempts-cover img{width:100%;height:100%;object-fit:contain;object-position:center;padding:20px}
-@media(max-width:900px){.attempts-cover{aspect-ratio:16/9;max-height:220px}}
-
+/* Unlike every other section, the bento intentionally does NOT use the
+   site-wide .gutter inset (which maxes out at 372px) — it uses the much
+   smaller --edge token instead, so it runs close to the viewport's actual
+   left/right edges the way SEED's own wide content blocks do. */
 .bento{display:grid;grid-template-columns:4fr 3fr 4fr 3fr;
-  grid-auto-rows:minmax(140px,1fr);grid-auto-flow:row dense;gap:var(--sp-12)}
-.bento-tile{border-radius:12px;padding:32px;display:flex;flex-direction:column;
-  justify-content:flex-end}
+  grid-auto-rows:minmax(140px,1fr);grid-auto-flow:row dense;gap:var(--sp-12);
+  padding-inline:var(--edge)}
+.bento-tile{border-radius:12px;padding:24px 24px 20px;display:flex;flex-direction:column;
+  justify-content:flex-end;overflow:hidden}
 .bento-tile:hover{filter:brightness(1.06)}
+.bento-cover{margin:-24px -24px 16px;aspect-ratio:16/9;object-fit:cover;
+  flex:none;width:calc(100% + 48px)}
+.bento-tile:nth-child(6n+1) .bento-cover,
+.bento-tile:nth-child(6n+4) .bento-cover{aspect-ratio:16/11}
 /* 4-col/6-item cycle (widened from 3-col/4-item) so the same tall+stacked-short
    rhythm packs twice as many tiles per row group — with 10 journey items this
    halves the section's total row count instead of stacking them tall. */
@@ -24,7 +27,4 @@
 @media(max-width:900px){
   .bento{grid-template-columns:1fr;grid-template-rows:none}
   .bento-tile{grid-column:1!important;grid-row:auto!important;min-height:140px}
-}
-@media(max-width:560px){
-  .bento-tile{padding:22px}
 }
