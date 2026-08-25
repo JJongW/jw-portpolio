@@ -6,21 +6,24 @@ import "../styles/about.css";
 const PRINCIPLES = [
   {
     n: "01",
-    title: "문제부터 의심한다",
-    desc: "기능이 아니라 사용자의 맥락을 먼저 정의한다.",
+    title: "불편함을 오래 관찰합니다",
+    desc: "겉으로 드러난 요청보다, 사용자가 어떤 상황에서 왜 막히는지를 먼저 봅니다.",
     tone: "p--brand",
+    img: "/assets/cover/pen_note_mb.png",
   },
   {
     n: "02",
-    title: "혼자 끝까지 간다",
-    desc: "기획·UX·디자인·개발·데이터·운영까지 직접 세운다.",
+    title: "맥락을 서비스 구조로 바꿉니다",
+    desc: "사용자 여정, 화면 흐름, 데이터 구조, 운영 방식을 연결해 생각을 구체화합니다.",
     tone: "p--white",
+    img: "/assets/cover/man_study_mb.png",
   },
   {
     n: "03",
-    title: "실패를 감추지 않는다",
-    desc: "조용한 실패를 시끄럽게 만들어 표면으로 끌어올린다.",
+    title: "직접 만들고 다시 검증합니다",
+    desc: "아이디어를 설명에서 끝내지 않고, 작게 만들고 사용 흐름 안에서 다시 고칩니다.",
     tone: "p--sand",
+    img: "/assets/cover/study_alone_mb.png",
   },
 ] as const;
 
@@ -31,7 +34,7 @@ export default function About() {
   return (
     <motion.section
       className="band"
-      id="about"
+      id="thinking"
       style={reduceMotion ? undefined : { borderRadius }}
     >
       <div className="split gutter">
@@ -47,6 +50,12 @@ export default function About() {
               delay={(i + 1) as 1 | 2 | 3}
             >
               <div className="n">{p.n}</div>
+              <img
+                className="principle-art"
+                src={p.img}
+                alt=""
+                aria-hidden="true"
+              />
               <div>
                 <h3>{p.title}</h3>
                 <p>{p.desc}</p>

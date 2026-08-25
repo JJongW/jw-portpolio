@@ -17,4 +17,4 @@
   white-space:nowrap;flex:none;
   transition:color var(--d3) var(--ease-func),border-color var(--d3) var(--ease-func)}
 .nav-toggle:hover{color:var(--ink);border-color:var(--line)}
-@media(max-width:640px){.nav{gap:14px;padding:10px 12px 10px 16px}.nav-links{display:none}}
+@media(max-width:820px){.nav{gap:14px;padding:10px 12px 10px 16px}.nav-links{display:none}}

@@ -21,7 +21,7 @@ export default function Articles() {
         className="h2 gutter"
         style={{ paddingBottom: "var(--sp-40)" }}
       >
-        종원의 아티클
+        생각의 기록
       </Reveal>
       <div className="cards-grid gutter">
         {articles.map((a, i) => {
@@ -46,6 +46,11 @@ export default function Articles() {
           }
           const cardBody = (
             <>
+              {a.heroImage && (
+                <div className="card-cover">
+                  <img src={a.heroImage} alt="" aria-hidden="true" />
+                </div>
+              )}
               <div className="kicker">{a.kicker}</div>
               <h3>{a.title}</h3>
               <p className="desc">{a.desc}</p>

@@ -3,8 +3,8 @@ import { getArticleById, articles } from "./articles";
 
 describe("getArticleById", () => {
   it("returns the matching article for a known id", () => {
-    const result = getArticleById("roam-retrospective");
-    expect(result?.title).toBe("Roam 제작 회고");
+    const result = getArticleById("1");
+    expect(result?.title).toBe("Roam에서 동선을 중심에서 내린 이유");
   });
 
   it("returns undefined for an unknown id", () => {
@@ -12,7 +12,7 @@ describe("getArticleById", () => {
   });
 
   it("returns undefined for a 'soon' placeholder id", () => {
-    expect(getArticleById("soon-1")).toBeUndefined();
+    expect(getArticleById("3")).toBeUndefined();
   });
 
   it("has exactly two real (non-soon) articles", () => {

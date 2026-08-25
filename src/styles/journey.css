@@ -1,3 +1,9 @@
+.attempts-cover{margin-bottom:var(--sp-40);border-radius:var(--r-card);overflow:hidden;
+  background:var(--surface);display:flex;align-items:center;justify-content:center;
+  aspect-ratio:16/5;max-height:280px}
+.attempts-cover img{width:100%;height:100%;object-fit:contain;object-position:center;padding:20px}
+@media(max-width:900px){.attempts-cover{aspect-ratio:16/9;max-height:220px}}
+
 .bento{display:grid;grid-template-columns:4fr 3fr 5fr;
   grid-auto-rows:minmax(140px,1fr);grid-auto-flow:row dense;gap:var(--sp-12)}
 .bento-tile{border-radius:12px;padding:24px;display:flex;flex-direction:column;

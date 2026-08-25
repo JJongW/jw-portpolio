@@ -100,27 +100,21 @@
   font-weight: 500;
 }
 
-/* 보태니컬 에셋은 위아래 여백이 큰 원본이라, 확대 후 위치를 잡아 실제 그림만 보이게 한다 */
 .a-figure {
   margin-top: clamp(40px, 4vw, 72px);
   background: var(--sand);
   border-radius: var(--r-card);
   overflow: hidden;
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   aspect-ratio: 16 / 6;
 }
 .a-figure img {
-  position: absolute;
-  left: 50%;
-  top: -70%;
-  width: auto;
-  height: 240%;
-  transform: translateX(-50%);
-  mix-blend-mode: multiply;
-}
-[data-theme="dark"] .a-figure img {
-  mix-blend-mode: normal;
-  opacity: 0.9;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: clamp(16px, 3vw, 40px);
 }
 
 /* ── prose ─────────────────────────────────────────────── */

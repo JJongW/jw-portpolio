@@ -5,6 +5,7 @@ import About from "../components/About";
 import Work from "../components/Work";
 import Journey from "../components/Journey";
 import Articles from "../components/Articles";
+import Profile from "../components/Profile";
 import Footer from "../components/Footer";
 import Grain from "../components/Grain";
 import { useSeamRadius } from "../hooks/useSeamRadius";
@@ -29,6 +30,7 @@ export default function Home() {
           <Work />
           <Journey />
           <Articles />
+          <Profile />
         </motion.div>
       </div>
       <Footer />

@@ -26,7 +26,7 @@ export default function Article() {
     const meta = document.querySelector('meta[name="description"]');
     const originalDescription = meta?.getAttribute("content") ?? null;
 
-    document.title = `${article.title} — 종원의 아티클`;
+    document.title = `${article.title} — 생각의 기록`;
     if (meta && article.desc) meta.setAttribute("content", article.desc);
 
     return () => {
@@ -78,7 +78,7 @@ export default function Article() {
           <div className="a-col">
             <header className="a-hero">
               <a className="a-back" href="/#articles">
-                ← 종원의 아티클
+                ← 생각의 기록
               </a>
               <div className="a-head">
                 <Reveal as="h1" className="a-title" delay={1}>

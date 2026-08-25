@@ -33,8 +33,9 @@ export default function Footer() {
             <nav className="foot-col" aria-label="메뉴">
               <h4>Menu</h4>
               <a href="#work">Work</a>
-              <a href="#about">About</a>
+              <a href="#attempts">Attempts</a>
               <a href="#articles">Articles</a>
+              <a href="#about">About</a>
             </nav>
             <nav className="foot-col" aria-label="더 보기">
               <h4>More</h4>

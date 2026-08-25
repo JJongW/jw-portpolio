@@ -1,6 +1,10 @@
 .card{border-radius:var(--r-card);padding:28px;min-height:230px;max-width:640px;
   display:flex;flex-direction:column}
 .card:hover{filter:brightness(1.06)}
+.card-cover{margin:-28px -28px 20px;aspect-ratio:16/9;overflow:hidden;
+  background:rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;
+  border-radius:var(--r-card) var(--r-card) 0 0}
+.card-cover img{width:100%;height:100%;object-fit:contain;padding:16px}
 .card .kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.44px;opacity:.65}
 .card h3{font-size:23px;font-weight:800;letter-spacing:-.01em;margin-top:20px}
 .card .desc{font-size:12.5px;line-height:19.38px;opacity:.75;margin-top:8px}

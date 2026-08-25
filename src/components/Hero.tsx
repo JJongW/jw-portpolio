@@ -6,20 +6,20 @@ export default function Hero() {
     <header className="hero" id="top">
       <div className="hero-inner gutter">
         <Reveal className="hero-top">
-          <span className="badge">Full-Stack Product Developer</span>
+          <span className="badge">Problem to Product</span>
           <p className="hero-note">
-            iOS로 시작해 제품 전체를 만든다.
+            사용자의 막힘을 문제로 정의하고,
             <br />
-            기획·UX·디자인·개발까지 혼자 끝까지 간다.
+            구현 가능한 구조로 바꾸며 직접 검증합니다.
           </p>
         </Reveal>
         <div className="hero-main">
           <Reveal as="h1" className="hero-title" delay={1}>
-            문제를
+            불편함을
             <br />
-            먼저
+            오래 관찰하고
             <br />
-            정의한다
+            제품으로 검증합니다
           </Reveal>
           <Reveal as="figure" className="hero-art" delay={2}>
             <img

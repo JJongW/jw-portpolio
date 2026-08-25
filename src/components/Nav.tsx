@@ -4,9 +4,11 @@ import { useThemeToggle } from "../hooks/useThemeToggle";
 import "../styles/nav.css";
 
 const LINKS = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
+  { href: "#thinking", label: "Thinking" },
+  { href: "#work", label: "Product" },
+  { href: "#attempts", label: "Attempts" },
   { href: "#articles", label: "Articles" },
+  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
