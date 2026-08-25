@@ -111,11 +111,13 @@ npm test           # vitest run
 `useThemeToggle.ts` → `html[data-theme="dark"]`에서 §2.1 토큰만 재정의. 최초 진입은 항상 라이트(OS 설정 무시), `localStorage`에 저장된 선택이 있을 때만 그걸 따른다.
 
 ### 4.6 아티클 리딩 페이지 (2026-08-25 개정)
-`seed-design.io`의 아티클 페이지를 참고해 다음 관례를 확정했다:
-- **섹션 번호 붙이지 않기** — `h2` 앞에 `01`/`02` 같은 카운터 접두어를 붙이지 않는다(전에는 `counter(sec, decimal-leading-zero)`로 붙이고 있었으나 제거함 — 섹션 넘버링 아이브로우는 에이전시 클리셰로 간주해 뺐다).
-- **kicker에서도 번호 제거** — `articles.ts`의 `kicker` 필드 자체는 리스트 카드에서 인덱스로 쓰이므로 `"01 — RETROSPECTIVE"` 형태를 유지하지만, 아티클 상세 히어로의 필 배지는 선행 숫자(`^\d+\s*[—-]\s*`)를 잘라내고 카테고리 단어만 보여준다.
-- **메타 줄엔 점(`·`) 하나만** — 날짜·읽는시간을 한 줄로 묶고, 태그는 별도 줄로 내려 점 구분자를 겹쳐 쓰지 않는다.
-- **이전/다음 글 내비게이션** — 리딩 페이지 하단에 `articles` 배열 순서 기준 prev/next 카드 2장을 추가(`.a-pagenav`). 첫/마지막 글에서는 반대쪽 칸이 투명 스페이서로 남아 레이아웃이 한쪽으로 쏠리지 않는다.
+`seed-design.io`의 아티클 페이지 와이어프레임을 그대로 따라 다음을 확정했다:
+- **상세 히어로에서 kicker 필 배지를 완전히 뺐다** — SEED 아티클엔 제목 위에 컬러 배지가 없다. `articles.ts`의 `kicker` 필드는 홈 리스트 카드(인덱스 표기용)에서만 쓰고, 상세 페이지에는 렌더링하지 않는다.
+- **섹션 번호 붙이지 않기** — `h2` 앞에 `01`/`02` 카운터 접두어를 붙이지 않는다(`counter(sec, decimal-leading-zero)` 제거).
+- **뒤로가기 링크를 "배지처럼" 꾸미지 않는다** — `.a-back`은 더 이상 모노스페이스·대문자·letter-spacing을 쓰지 않는다. 그냥 15px 본문 폰트로, 일반 링크처럼 읽힌다.
+- **작은 메타 텍스트를 전부 읽을 수 있는 크기로 올렸다** — `.a-meta`(16px), `.a-pagenav-dir`(14px), `.toc h4`(13px), `.pull cite`(14px), `.note b`(13px), `.a-end`(14px) 전부 10.5~11.5px 모노스페이스·대문자·트래킹 조합을 버리고 일반 sans, 읽히는 크기로 바꿨다. `.prose code`만 모노 유지(인라인 코드는 관례상 정당).
+- **메타 줄엔 점(`·`) 하나씩만, 반복 안 함** — 날짜·읽는시간·태그를 한 줄에 `·`로 이어 쓰되, `::before` 가상요소로 처리해 점 마커가 겹치지 않는다.
+- **이전/다음 글 내비게이션** — 리딩 페이지 하단에 `articles` 배열 순서 기준 prev/next 카드 2장(`.a-pagenav`). 첫/마지막 글에서는 반대쪽 칸이 투명 스페이서로 남아 레이아웃이 한쪽으로 쏠리지 않는다.
 - 본문 강조(`.prose strong`의 브랜드색 마커, `.prose .pull` 인용 카드, `.prose .note` 노트 박스)는 SEED의 볼드+밑줄 스타일로 갈아타지 않고 유지했다 — 이건 우리 브랜드의 수채·주황 정체성이지, 고칠 이유가 없는 관례였다.
 
 ---
@@ -142,5 +144,5 @@ npm test           # vitest run
 
 이 문서 자체의 변경 이력. 사이트 전체 변경사는 git log가 정본이고, 여기엔 **디자인 시스템 차원의 결정**만 남긴다.
 
-- **2026-08-25** — 아티클 리딩 페이지를 `seed-design.io` 아티클 레이아웃 기준으로 개정(§4.6). `h2` 섹션 넘버링 제거, 상세 히어로 kicker 숫자 제거, 메타 줄 점 구분자 정리, 이전/다음 글 내비게이션(`.a-pagenav`) 신설. 이 DESIGN.md를 SEED의 Foundations/Components/Patterns/Develop/Updates 구조를 따라 신설.
+- **2026-08-25** — 아티클 리딩 페이지를 `seed-design.io` 아티클 와이어프레임 기준으로 개정(§4.6). 1차: `h2` 섹션 넘버링 제거, 이전/다음 글 내비게이션(`.a-pagenav`) 신설. 2차(와이어프레임 더 밀접하게 재검토): 상세 히어로 kicker 필 배지 완전 제거, 뒤로가기 링크·메타·ToC·인용·노트·글 끝 메타에 퍼져 있던 모노스페이스·대문자·10.5~11.5px 마이크로타이포를 전부 읽히는 크기의 일반 sans로 교체. 이 DESIGN.md를 SEED의 Foundations/Components/Patterns/Develop/Updates 구조를 따라 신설.
 - 그 이전 결정(SEED 사이드바이사이드 대조, hero/about 이음매 라운드 설계, React 마이그레이션 설계)은 `docs/decisions/2026-08-22-seed-design-audit.md`, `docs/decisions/2026-08-23-seed-sidebyside-diff.md`, `docs/decisions/2026-08-23-react-migration-design.md`에 원문이 있다.

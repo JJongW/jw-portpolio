@@ -102,31 +102,21 @@ export default function Article() {
               ← 종원의 아티클
             </a>
             <div className="a-head">
-              <Reveal as="span" className="a-kicker" delay={1}>
-                {article.kicker.replace(/^\d+\s*[—-]\s*/, "")}
-              </Reveal>
               <Reveal as="h1" className="a-title" delay={1}>
                 <span dangerouslySetInnerHTML={{ __html: article.title }} />
+              </Reveal>
+              <Reveal className="a-meta" delay={2}>
+                <span>2026.08</span>
+                <span>읽는 데 약 {article.readMinutes}분</span>
+                {article.tags?.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
               </Reveal>
               {article.dek && (
                 <Reveal as="p" className="a-dek" delay={2}>
                   {article.dek}
                 </Reveal>
               )}
-              <Reveal className="a-meta" delay={2}>
-                <span className="a-meta-line">
-                  <span>2026.08</span>
-                  <i className="dot" />
-                  <span>읽는 데 약 {article.readMinutes}분</span>
-                </span>
-                {article.tags && article.tags.length > 0 && (
-                  <span className="a-tags">
-                    {article.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </span>
-                )}
-              </Reveal>
             </div>
             {article.heroImage && (
               <Reveal as="figure" className="a-figure" delay={3}>
