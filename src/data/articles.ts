@@ -134,7 +134,126 @@ export const articles: Article[] = [
   },
   {
     id: "3",
-    kicker: "03 — 준비 중",
+    kicker: "03 — PLATFORM NOTE",
+    title: "Liquid Glass는 쓸까 말까의 문제가 아니었다",
+    desc: "자기 디자인 시스템을 가진 회사들까지 유리로 갈아탄 이유를 Apple 공식 문서까지 되짚어 확인한 기록.",
+    tone: "brand",
+    meta: "iOS · Design System · Roam",
+    readMinutes: 7,
+    heroImage: "/assets/cover/pen_note_mb.png",
+    dek: "2026년 들어 iOS 앱들이 하나같이 유리로 갈아탔다. 자기 디자인 시스템을 가진 회사들까지 그랬다. 브랜드를 포기한 걸까 싶어 찾아봤는데, 답은 달랐다. 그리고 그 답이 내가 만드는 서비스의 결정도 대신 내려줬다.",
+    tags: ["iOS", "디자인 시스템", "Roam"],
+    bodyHtml: `
+            <p class="lead">올해 iOS 앱을 쓰다 보면 어디선가 비슷한 장면을 본다. 탭바가 떠 있고, 반투명해지고, 밑으로 콘텐츠가 비친다. Apple이 iOS 26에서 내놓은 Liquid Glass다.</p>
+
+            <p>의아했던 건 <strong>이미 자기 디자인 시스템을 탄탄히 갖춘 회사들까지 그랬다</strong>는 점이었다. 수년간 쌓은 컴포넌트를 두고 왜 Apple이 새로 만든 재질을 따라가나. 유행인가, 아니면 브랜드를 포기한 건가.</p>
+
+            <p>찾아보니 전제가 틀려 있었다. 이들은 <strong>따라간 게 아니었고</strong>, 애초에 질문이 “쓸까 말까”가 아니었다.</p>
+
+            <blockquote class="pull">
+              <p>결정해야 하는 건 유리를 쓸지 말지가 아니라, 어디까지 쓸지였다.</p>
+            </blockquote>
+
+            <p>이 글은 그 결론에 이르기까지 확인한 것들과, 그 기준으로 내가 만드는 전시 가이드 앱에 어떻게 적용했는지를 정리한 기록이다.</p>
+
+            <h2 id="lg-1">기업들이 쓰는 이유는 대체로 선택이 아니었다</h2>
+
+            <p>첫째, <strong>빌드 환경이 바뀌었다.</strong> Apple은 2026년 4월 28일부터 App Store에 올리는 앱을 Xcode 26 이상, iOS 26 SDK로 빌드하도록 의무화했다.</p>
+
+            <figure>
+              <img src="/assets/articles/liquid-glass/apple-sdk-requirement.png" alt="Apple 개발자 사이트의 SDK minimum requirements 공지. 2026년 4월 28일부터 Xcode 26과 iOS 26 SDK로 빌드해야 한다고 적혀 있다." loading="lazy" />
+              <figcaption>Apple 개발자 — SDK minimum requirements. “Since April 28, 2026 — Apps uploaded to App Store Connect must be built with Xcode 26 or later using an SDK for iOS 26…” <a href="https://developer.apple.com/news/upcoming-requirements/" target="_blank" rel="noopener">developer.apple.com ↗</a></figcaption>
+            </figure>
+
+            <p>그리고 iOS 26 SDK로 빌드하면 네이티브 컴포넌트에 유리가 <strong>자동으로</strong> 입혀진다. 개발자가 아무 코드도 안 써도 탭바와 내비바가 바뀐다. 즉 많은 앱이 어느 날 반쯤 바뀐 상태가 됐다. 시스템이 그려주는 부분은 유리인데 직접 만든 부분은 예전 그대로라, 한 화면에 두 시대가 섞인다.</p>
+
+            <p>둘째, <strong>외형이 아니라 레이아웃이 바뀌었다.</strong> 이게 덜 알려진 부분이고 더 중요하다. iOS 26부터 바 배경이 기본 투명이 됐고, 스크롤뷰가 바 밑으로 들어가며 가장자리 효과가 걸린다. 그래서 커스텀 UI를 그대로 고집해도 레이아웃이 깨진다. 콘텐츠가 바 밑에 깔리거나 잘린다. 미감의 문제가 아니라 버그라서, 손대지 않을 수가 없다.</p>
+
+            <p>셋째, <strong>증거는 디자인 발표가 아니라 영업 공지에 있었다.</strong> LINE과 Yahoo! JAPAN은 각각 2026년 8월과 5월에 대응을 마치면서 광고주에게 공지를 냈다. 리뉴얼 자랑이 아니라 광고 지면의 실제 노출 영역이 바뀌었다는 안내였다.</p>
+
+            <p>테두리가 바뀌면 그 안에 든 것의 면적도 바뀐다. 이 변화가 디자인 취향의 영역이 아니라 <em>구조의 영역</em>이라는 걸 이 공지가 보여준다.</p>
+
+            <h2 id="lg-2">그럼 어디까지 쓰나 — Apple이 선을 그어놨다</h2>
+
+            <p>“어쩔 수 없이 바뀐다”와 “전부 유리로 만든다”는 전혀 다른 말이다. 경계가 어디인지 찾다가 Human Interface Guidelines에서 이 문장을 봤다.</p>
+
+            <blockquote class="pull">
+              <p>Don’t use Liquid Glass in the content layer. […] Instead, use standard materials for elements in the content layer, such as app backgrounds.</p>
+              <cite>— Apple, Human Interface Guidelines · Materials</cite>
+            </blockquote>
+
+            <figure>
+              <img src="/assets/articles/liquid-glass/apple-hig-materials.png" alt="Apple Human Interface Guidelines의 Materials 문서. Liquid Glass를 컨트롤과 내비게이션의 재질로 정의하고, 콘텐츠 레이어에는 쓰지 말라고 적혀 있다." loading="lazy" />
+              <figcaption>유리를 “controls and navigation elements”의 재질로, 콘텐츠 레이어 <em>위에 떠 있는</em> 기능 층으로 정의한다. <a href="https://developer.apple.com/design/human-interface-guidelines/materials" target="_blank" rel="noopener">developer.apple.com ↗</a></figcaption>
+            </figure>
+
+            <p>선은 <strong>크롬과 콘텐츠</strong> 사이에 있었다. 크롬은 탭바, 내비게이션, 시트, 툴바처럼 앱을 둘러싼 테두리다. 여기엔 사실상 선택권이 없다. 구조가 바뀌었고 접근성이 딸려 있다. 콘텐츠는 앱의 본체다. 여기는 아무도 따라가지 않고, Apple도 따라오지 말라고 한다.</p>
+
+            <p>브랜드가 사라졌다는 인상은 착시였다. 바뀐 건 테두리지 내용물이 아니다. <strong>어떤 앱이 그 앱처럼 보이는 건 탭바 때문이 아니다.</strong></p>
+
+            <div class="note">
+              <b>선을 알고 넘은 사례</b>
+              Linear는 반대로 갔다. 유리의 반투명·깊이는 받아들이되 Apple의 네이티브 API는 쓰지 않고 직접 구현했고, 굴절 효과는 아예 뺐다. 정보 밀도가 높은 화면의 가독성을 해친다는 이유였다. 2인 iOS 팀이 “Apple API를 쓰는 게 훨씬 쉬웠을 것”이라고 인정하면서도 그렇게 했다. 인상 깊었던 건 안 따라갔다는 사실이 아니라, 무엇을 왜 안 받는지 적어두고 안 받았다는 점이었다. 모르고 안 따라가면 깨지고, 알고 안 따라가야 선택이 된다.
+            </div>
+
+            <h2 id="lg-3">그래서 내 서비스는 어떻게 결정했나</h2>
+
+            <p>나는 전시·박람회 관람 가이드 앱 Roam을 만들고 있다. 부스 수백 개 중 뭘 볼지 돕는 앱이라, 화면 대부분이 전시 포스터와 부스 카드로 차 있다.</p>
+
+            <p>처음 생각은 “우리 토큰이 있는데 굳이”였다. 그런데 상단 로그인 버튼 하나가 그 생각을 뒤집었다.</p>
+
+            <p>버튼 테두리를 디자인 토큰의 고정 색으로 그려뒀다. 다크 모드에서 <code>#2a2f36</code>, 거의 검정이다. 앱 배경 위에서는 멀쩡하다. 문제는 이 버튼이 툴바에 있고, 툴바 밑으로 지나가는 건 우리 배경이 아니라 <strong>주최 측에서 받은 전시 포스터</strong>라는 것이었다. 포스터가 밝을지 어두울지는 전시마다 다르고 내가 정하는 값이 아니다.</p>
+
+            <figure>
+              <img src="/assets/articles/liquid-glass/roam-border-before.png" alt="밝은 전시 포스터가 상단바 밑으로 지나갈 때, 로그인 버튼의 안쪽은 밝은데 테두리만 검은 링으로 남아 있다." loading="lazy" />
+              <figcaption>밝은 포스터가 상단바 밑으로 지나갈 때 — 안쪽은 비쳐서 밝은데 테두리만 검은 링으로 남는다.</figcaption>
+            </figure>
+
+            <p>대비비를 재니 라이트 1.23:1, 다크 1.44:1이었다. WCAG가 UI 요소 경계에 요구하는 값은 3:1이다.</p>
+
+            <div class="note">
+              <b>커스텀이 불가능했다는 말은 거짓이다</b>
+              우리 토큰으로 배경을 채우면 끝난다. 배경색 차이가 생기면 WCAG 적용 대상에서도 벗어난다. 실제로 구형 iOS 폴백 경로엔 그렇게 넣을 생각이었다. 그러니 문제는 <strong>할 수 있는데 왜 안 했나</strong>였다.
+            </div>
+
+            <p>두 가지가 걸렸다.</p>
+
+            <p><strong>첫째, 그 버튼은 우리 컨테이너 안에 있지 않다.</strong> 로그인 버튼은 툴바 안에 있고, iOS 26의 툴바는 자기 자신이 유리다. 우리는 이미 그 유리 배경을 꺼둔 상태였다. 즉 이 버튼은 처음부터 시스템이 소유한 표면 위에 세들어 사는 중이었다. 여기에 불투명한 알약을 박으면 반투명한 바 안에 불투명한 알약이 들어간다. 컨테이너와 내용물의 재질이 어긋난다. 그걸 다시 맞추려면 툴바까지 우리가 만들어야 하는데, 버튼 하나를 고치려다 화면 상단 전체를 떠안는 일이 된다.</p>
+
+            <p><strong>둘째, 접근성 설정을 따라가지 못한다.</strong> 이게 결정적이었다. 시스템 유리는 사용자의 접근성 설정에 스스로 반응한다. 투명도 줄이기를 켜면 더 불투명해지고, 대비 증가를 켜면 색과 테두리가 또렷해지고, 동작 줄이기에서 애니메이션이 가라앉는다. Apple이 iOS 26.1에서 비판을 받아들여 넣은 Tinted 모드까지 따라간다. <strong>손으로 만든 유리 흉내는 이 중 아무것도 따라가지 않는다.</strong></p>
+
+            <p>여기서 좀 머쓱해졌다. 나는 대비비를 맞추려고 이 일을 시작했는데, 커스텀으로 가면 <em>접근성을 고치려다 접근성을 깨는</em> 결과가 된다. 내가 한 시점에 계산한 값보다, 사용자가 자기 설정으로 조절할 수 있는 쪽이 낫다.</p>
+
+            <figure>
+              <img src="/assets/articles/liquid-glass/roam-border-after.png" alt="시스템 유리를 적용한 뒤. 같은 포스터 위에서 버튼 테두리가 배경 밝기를 받아 밝은 테두리로 바뀌었다." loading="lazy" />
+              <figcaption>시스템 유리를 적용한 뒤 — 같은 포스터 위에서 테두리가 배경 밝기를 받는다.</figcaption>
+            </figure>
+
+            <p>이 기준으로 Roam의 요소를 나눴다. 상단바의 로그인·닉네임 캡슐, 내비게이션, 시트, 검색은 <strong>크롬</strong>이라 시스템에 맡겼다. 전시 카드, 관심 피드, 부스 카드, 지도 플로어플랜, 마스코트 로미는 <strong>콘텐츠</strong>라 우리 토큰을 그대로 쓰고 유리를 쓰지 않는다.</p>
+
+            <h2 id="lg-4">판단에 쓴 질문은 하나였다</h2>
+
+            <blockquote class="pull">
+              <p>사람들이 이걸 보려고 앱을 여는가?</p>
+            </blockquote>
+
+            <p>그렇다면 콘텐츠다. 우리가 만든다. 아니라면 크롬이고, 시스템에 맡긴다. 이 기준으로 보면 로그인 버튼은 고민거리가 아니었다. 아무도 로그인 버튼을 구경하러 전시장에 오지 않는다.</p>
+
+            <p>두 가지는 아직 모른다. 하나는 <strong>실기기 검증이 부족하다는 것.</strong> 지금까지 본 건 시뮬레이터까지고, 전시장은 조명이 제각각이며 야외 부스도 있다. Liquid Glass가 가장 많이 비판받은 지점이 밝은 환경에서의 가독성이라 현장에서 다시 봐야 한다. 다른 하나는 <strong>확인하지 못한 정보를 뺐다는 것.</strong> “iOS 27부터 호환 플래그가 무시된다”는 얘기가 블로그마다 도는데 Apple 1차 문서로 확인하지 못했고, 추적해보니 한 곳은 추측 기사를 근거로 삼고 있었다. 그럴듯했지만 쓰지 않았다.</p>
+
+            <p>처음 품었던 의문으로 돌아오면, 기업들이 Apple을 따라간 게 아니었다. <strong>Apple이 앱의 테두리를 바꿨고, 테두리를 다시 그린 것이다.</strong> 그리고 테두리와 내용물을 구분할 수 있다면, 따라가는 범위도 스스로 정할 수 있다.</p>
+
+            <p>플랫폼이 바뀔 때 “우리 것을 지킨다”는 말은, 무엇이 우리 것인지 먼저 구분해야 쓸 수 있는 말이었다.</p>
+
+            <div class="a-end">
+              <span>신종원 · 2026.10</span>
+              <span>서비스 보러 가기 <a href="https://roam.ai.kr" target="_blank" rel="noopener">roam.ai.kr ↗</a></span>
+            </div>
+`,
+  },
+  {
+    id: "4",
+    kicker: "04 — 준비 중",
     title: "—",
     desc: "다음 글을 쓰는 중입니다.",
     tone: "outline",

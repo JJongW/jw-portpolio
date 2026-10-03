@@ -117,6 +117,29 @@
   padding: clamp(16px, 3vw, 40px);
 }
 
+/* 본문 안 근거 자료 캡처. 히어로 `.a-figure`와 같은 판(--sand/--r-card)을 쓰되
+   aspect-ratio는 고정하지 않는다 — 캡처마다 가로세로비가 달라서, 16/6을 물리면
+   긴 문서 캡처가 위아래로 잘린다. */
+.prose figure {
+  margin: clamp(32px, 3.4vw, 56px) 0 0;
+  background: var(--sand);
+  border-radius: var(--r-card);
+  padding: clamp(14px, 1.6vw, 24px);
+}
+.prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-panel);
+  background: var(--surface);
+}
+.prose figcaption {
+  margin-top: clamp(10px, 1vw, 14px);
+  font-size: clamp(13px, 0.92vw, 14.5px);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
 /* ── prose ─────────────────────────────────────────────── */
 .prose {
   padding-bottom: clamp(64px, 6vw, 120px);
