@@ -81,15 +81,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 14px;
+  gap: 6px 18px;
   font-size: 16px;
   color: var(--muted);
-}
-.a-meta span:not(:first-child)::before {
-  content: "·";
-  margin-right: 8px;
-  color: var(--muted);
-  opacity: 0.6;
 }
 .a-dek {
   margin-top: 24px;
