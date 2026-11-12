@@ -85,7 +85,7 @@ export default function Article() {
                   <span dangerouslySetInnerHTML={{ __html: article.title }} />
                 </Reveal>
                 <Reveal className="a-meta" delay={2}>
-                  <span>2026.08</span>
+                  <span>{article.date ?? "2026.08"}</span>
                   <span>읽는 데 약 {article.readMinutes}분</span>
                   {article.tags?.map((tag) => (
                     <span key={tag}>{tag}</span>

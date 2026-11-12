@@ -12,10 +12,10 @@ describe("getArticleById", () => {
   });
 
   it("returns undefined for a 'soon' placeholder id", () => {
-    expect(getArticleById("4")).toBeUndefined();
+    expect(getArticleById("5")).toBeUndefined();
   });
 
-  it("has exactly three real (non-soon) articles", () => {
-    expect(articles.filter((a) => !a.soon)).toHaveLength(3);
+  it("has exactly four real (non-soon) articles", () => {
+    expect(articles.filter((a) => !a.soon)).toHaveLength(4);
   });
 });
