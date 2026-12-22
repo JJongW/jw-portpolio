@@ -1,0 +1,7 @@
+.more-work{padding-top:var(--sp-48);padding-bottom:var(--band);color:var(--shell-ink)}
+.more-work h2{font-size:20px;font-weight:700}
+.more-work ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-12);margin-top:var(--sp-20);padding:0;list-style:none}
+.more-work a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r-panel);border:1px solid rgba(245,243,240,.16)}
+.more-work a:hover{border-color:var(--brand)}
+.more-work span{font-family:var(--mono);font-size:11px;opacity:.65}
+@media(max-width:900px){.more-work ul{grid-template-columns:1fr}}

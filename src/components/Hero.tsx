@@ -30,6 +30,11 @@ export default function Hero() {
         <motion.p className="h-desc" {...rise(0.3)}>
           사용자의 막힘을 문제로 정의하고, 구현 가능한 구조로 바꾸며 직접 검증합니다.
         </motion.p>
+        <motion.ul className="h-skills" aria-label="대표 역량" {...rise(0.35)}>
+          <li>사용자 문제 정의</li>
+          <li>기획부터 출시까지</li>
+          <li>AI와 나눠 일하기</li>
+        </motion.ul>
         <motion.div className="h-actions" {...rise(0.4)}>
           <a className="h-btn" href="#work">프로젝트 보기</a>
         </motion.div>

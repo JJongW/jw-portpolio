@@ -1,18 +1,10 @@
-.work-wrap{position:relative;height:100vh}
-.work-pin{position:sticky;top:0;height:100vh;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:center;gap:var(--sp-32)}
-.work-track{display:flex;gap:var(--sp-24);will-change:transform}
-.work-track .card{flex:0 0 clamp(320px,34vw,480px)}
+.work-pin{display:flex;flex-direction:column;gap:var(--sp-32);padding-top:var(--band)}
+.work-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-24)}
+/* 카드 3칸이 한 화면에 들어오도록 좌우 여백을 줄인다 */
+.work-track.gutter{padding-left:clamp(24px,8vw,180px);padding-right:clamp(24px,8vw,180px)}
+.work-track .card{min-width:0;max-width:none}
 .work-track .card:hover{filter:none}
-@media(prefers-reduced-motion:reduce){
-  .work-wrap{height:auto}
-  .work-pin{position:static;height:auto}
-  .work-track{flex-wrap:wrap;transform:none!important}
-}
+.card--soon .card-cover{font-weight:700}
 @media(max-width:900px){
-  .work-wrap{height:auto}
-  .work-pin{position:static;height:auto}
-  .work-track{overflow-x:auto;transform:none!important;scroll-snap-type:x proximity;
-    padding-bottom:var(--sp-16)}
-  .work-track .card{scroll-snap-align:start;flex-basis:80vw}
+  .work-track{grid-template-columns:1fr}
 }

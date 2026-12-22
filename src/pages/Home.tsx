@@ -4,6 +4,7 @@ import Nav from "../components/Nav";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Work from "../components/Work";
+import MoreWork from "../components/MoreWork";
 import Journey from "../components/Journey";
 import Articles from "../components/Articles";
 import Profile from "../components/Profile";
@@ -40,6 +41,7 @@ export default function Home() {
           style={reduceMotion ? undefined : { borderRadius }}
         >
           <Work />
+          <MoreWork />
           <Journey />
           <Articles />
           <Profile />

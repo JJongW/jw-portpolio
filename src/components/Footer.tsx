@@ -46,19 +46,9 @@ export default function Footer() {
               >
                 GitHub
               </a>
-              <a href="https://velog.io/" target="_blank" rel="noopener">
-                Velog
-              </a>
             </nav>
             <nav className="foot-col" aria-label="연락처">
               <h4>Contact</h4>
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener"
-              >
-                LinkedIn
-              </a>
               <a href="mailto:shinjw4675@gmail.com">Email</a>
             </nav>
           </div>
