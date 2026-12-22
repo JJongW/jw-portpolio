@@ -6,6 +6,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
+import CardCover from "./CardCover";
 import { workItems } from "../data/work";
 import "../styles/work.css";
 import "../styles/card.css";
@@ -66,11 +67,12 @@ export default function Work() {
           {workItems.map((item) => (
             <article
               key={item.id}
-              className={`card c--${item.tone}`}
+              className="card c--white"
               onClick={(e) => {
                 if (item.caseId && !(e.target as Element).closest("a")) navigate(`/case/${item.caseId}`);
               }}
             >
+              <CardCover id={item.id} />
               <div className="kicker">{item.kicker}</div>
               <h3>{item.title}</h3>
               <p className="desc">{item.desc}</p>

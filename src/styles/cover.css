@@ -1,0 +1,35 @@
+.cover{position:relative;overflow:hidden;container-type:size;height:clamp(200px,37svh,340px);margin:-28px -28px 24px;
+  border-radius:var(--r-card) var(--r-card) 0 0}
+.cover img{display:block}
+.cover-shot,.cover-win{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover-shot,.card:hover .cover-win{transform:translateY(-8px)}
+
+.cover--phones,.cover--panels{display:flex;justify-content:center;align-items:flex-start;gap:3.5cqw;padding-top:11cqh}
+.cover-shot{flex:0 0 27cqw;overflow:hidden}
+.cover-shot img{width:100%;height:auto}
+.cover-shot:nth-child(2){margin-top:-4cqh}
+.cover--phones .cover-shot{border:1.1cqw solid #0B0B0D;border-radius:5cqw;background:#0B0B0D;box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}
+.cover--phones .cover-shot img{border-radius:3.9cqw}
+.cover--panels .cover-shot{border-radius:3cqw;box-shadow:0 18px 30px -14px rgba(40,10,0,.45)}
+
+.cover-win{position:absolute;left:7%;right:7%;top:13%;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;
+  box-shadow:0 22px 40px -16px rgba(40,25,60,.35)}
+.cover-bar{display:flex;align-items:center;gap:5px;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.07);color:#6b6b70}
+.cover-bar i{width:8px;height:8px;border-radius:50%;background:#D8D8DC}
+.cover-bar b{margin-left:8px;font-size:10px;font-weight:600}
+.cover-win img{width:100%;height:auto}
+
+.cover--artner{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;column-gap:5cqw;row-gap:8cqh;color:#FFF4E6}
+.cover-icon{width:34cqh;height:34cqh;border-radius:23%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 60px rgba(255,190,120,.28)}
+.cover--artner strong{font-size:12cqh;font-weight:800;letter-spacing:-.03em}
+.cover-banner{flex:0 0 auto;width:66cqw;height:auto;border-radius:14px}
+
+.cover--dodam{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8cqh;color:#7A3B38}
+.cover--dodam strong{font-family:var(--display);font-size:19cqh;letter-spacing:-.03em}
+.cover--dodam ul{display:flex;gap:8px;list-style:none}
+.cover--dodam li{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.7)}
+
+@media(max-width:560px){.cover{margin:-22px -22px 18px}}
+
+/* LAST ONE 화면은 위쪽이 비어 있어 그림이 보이도록 올린다 */
+.cover--lastone .cover-shot img{margin-top:-24%}
