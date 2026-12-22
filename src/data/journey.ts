@@ -53,7 +53,7 @@ export const journeyItems: JourneyItem[] = [
     id: "nower",
     year: "2025.03–2026.06",
     title: "Nower",
-    desc: "일정까지 남은 시간, 진행 중 일정, 회고, 출근 준비까지 다루는 일정 컴패니언.",
+    desc: "일정 컴패니언으로 시작해, 지금은 한 달이 한눈에 보이는 달력.",
     tone: "white",
   },
   {
@@ -67,7 +67,7 @@ export const journeyItems: JourneyItem[] = [
     id: "roam",
     year: "2026.04–07",
     title: "HCI 칼리지 10기 → Roam",
-    desc: "전시 탐색 문제를 AI 동행 서비스로 확장. 출시 후 직접 현장 검증을 준비 중.",
+    desc: "전시 탐색 문제를 AI 동행 서비스로 확장. 도서전 테스트 뒤 방문 기록 중심으로 변경.",
     tone: "sand",
   },
   {
