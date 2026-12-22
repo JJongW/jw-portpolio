@@ -9,6 +9,11 @@ import "../styles/case.css";
 
 // 케이스 상세 페이지. 시안이 나오기 전까지 아티클 페이지 스타일(article.css)을 빌려 쓴다.
 // 새 디자인이 확정되면 case.css만 바꾸면 된다.
+// 근거가 없어 비워 둔 칸. 지어내지 않고 비어 있다고 보여 준다.
+function Empty() {
+  return <p className="case-empty">아직 정리하지 못했습니다.</p>;
+}
+
 export default function Case() {
   const { id } = useParams<{ id: string }>();
   const study = id ? getCaseById(id) : undefined;
@@ -71,6 +76,7 @@ export default function Case() {
               )}
 
               <h2>2. 내 판단</h2>
+              {study.decisions.length === 0 && !study.cuts?.length && <Empty />}
               {study.decisions.map((d) => (
                 <div key={d.title}>
                   <h3>{d.title}</h3>
@@ -91,6 +97,10 @@ export default function Case() {
               )}
 
               <h2>3. 과정</h2>
+              {study.process.ai.length === 0 &&
+                study.process.human.length === 0 &&
+                !study.process.note && <Empty />}
+              {(study.process.ai.length > 0 || study.process.human.length > 0) && (
               <div className="case-split">
                 <div>
                   <h3>AI가 한 것</h3>
@@ -109,9 +119,12 @@ export default function Case() {
                   </ul>
                 </div>
               </div>
+              )}
               {study.process.note && <p>{study.process.note}</p>}
 
               <h2>4. 결과</h2>
+              {study.results.length === 0 && !study.resultNote && <Empty />}
+              {study.results.length > 0 && (
               <dl className="case-stats">
                 {study.results.map((r) => (
                   <div key={r.label}>
@@ -120,6 +133,7 @@ export default function Case() {
                   </div>
                 ))}
               </dl>
+              )}
               {study.resultNote && (
                 <div className="note">
                   <b>숫자를 읽을 때</b>
@@ -128,6 +142,7 @@ export default function Case() {
               )}
 
               <h2>5. 배운 점</h2>
+              {study.learned.length === 0 && <Empty />}
               <ul>
                 {study.learned.map((t) => (
                   <li key={t}>{t}</li>
