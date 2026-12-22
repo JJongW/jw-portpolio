@@ -35,6 +35,11 @@ export default function Hero() {
           <li>기획부터 출시까지</li>
           <li>AI와 나눠 일하기</li>
         </motion.ul>
+        <motion.p className="h-proof" {...rise(0.38)}>
+          <span>Roam 현장 테스트 10명</span>
+          <span>Nower · 아낀거지 App Store 출시</span>
+          <span>해커톤 · 공모전 수상 6회</span>
+        </motion.p>
         <motion.div className="h-actions" {...rise(0.4)}>
           <a className="h-btn" href="#work">프로젝트 보기</a>
         </motion.div>
