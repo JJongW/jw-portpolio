@@ -123,3 +123,9 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 .cs-scenario b{color:var(--brand);font-size:16px}
 .cs-scenario p{font-size:clamp(16px,1.3vw,20px);line-height:1.65;word-break:keep-all}
 @media(max-width:900px){.cs-scenario li{grid-template-columns:1fr;gap:8px}}
+
+/* 기기 테두리가 이미 그려진 화면(앱 스토어, 캡처)은 틀을 덧씌우지 않는다 */
+.cs-device--framed .cs-screen{width:min(340px,76vw);margin-inline:auto;padding:0;background:none;border:0;box-shadow:none;border-radius:24px;overflow:hidden}
+.cs-device--framed img{display:block;width:100%;height:auto}
+.cs-rail--framed figure{width:min(300px,72vw)}
+.cs-rail--framed img{border-radius:24px;border:0;box-shadow:none}
