@@ -27,6 +27,12 @@ import akkin2 from "../assets/cases/akkin-2.jpg";
 import akkin3 from "../assets/cases/akkin-3.jpg";
 import akkin4 from "../assets/cases/akkin-4.jpg";
 
+import artner1 from "../assets/cases/artner-1.jpg";
+import artner2 from "../assets/cases/artner-2.jpg";
+import artner3 from "../assets/cases/artner-3.jpg";
+import artner4 from "../assets/cases/artner-4.jpg";
+import artner5 from "../assets/cases/artner-5.jpg";
+
 export type Shot = { src: string; caption: string };
 export type CaseMedia = { kind: "desktop" | "phone" | "framed"; hero: Shot; gallery: Shot[] };
 
@@ -99,6 +105,16 @@ export const caseMedia: Record<string, CaseMedia> = {
       { src: akkin1, caption: "쇼핑 앱을 열면 먼저 물어봅니다." },
       { src: akkin2, caption: "여러 번 열수록 색이 진해집니다." },
       { src: akkin4, caption: "참은 돈이 저금통에 쌓입니다." },
+    ],
+  },
+  artner: {
+    kind: "framed",
+    hero: { src: artner5, caption: "해설을 들으며 남기고 싶은 문장에 표시합니다." },
+    gallery: [
+      { src: artner1, caption: "피드에서 전시와 도슨트를 찾습니다." },
+      { src: artner2, caption: "카메라로 작품을 찍어 들어갑니다." },
+      { src: artner3, caption: "작가나 작품 이름을 적어 묻습니다." },
+      { src: artner4, caption: "해설을 듣고 읽습니다." },
     ],
   },
 };
