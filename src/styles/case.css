@@ -115,3 +115,11 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 
 /* 읽기 시작하면 상단 메뉴는 숨기고 아래 목차만 남긴다 */
 .cs--scrolled .nav{transform:translate(-50%,-140%);opacity:0;pointer-events:none}
+
+/* 사용 시나리오: 시점과 행동을 한 줄씩 */
+.cs-h2--who{max-width:900px;word-break:keep-all}
+.cs-scenario{margin:40px 0 0;padding:0;list-style:none}
+.cs-scenario li{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,3fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.cs-scenario b{color:var(--brand);font-size:16px}
+.cs-scenario p{font-size:clamp(16px,1.3vw,20px);line-height:1.65;word-break:keep-all}
+@media(max-width:900px){.cs-scenario li{grid-template-columns:1fr;gap:8px}}
