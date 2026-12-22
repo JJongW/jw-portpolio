@@ -1,4 +1,4 @@
-.foot{background:radial-gradient(60vw 40vw at 85% 10%,#6F86F5,transparent 65%),radial-gradient(50vw 40vw at 5% 100%,#8C6CE0,transparent 62%),var(--brand);color:var(--ink-deep);
+.foot{background:radial-gradient(60vw 40vw at 85% 10%,#FF9A56,transparent 65%),radial-gradient(50vw 40vw at 5% 100%,#F08A3C,transparent 62%),var(--brand);color:var(--ink-deep);
   padding:calc(clamp(56px,5vw,96px) + var(--r-frame)) 0 clamp(56px,7vw,120px);
   border-radius:0;position:fixed;inset:auto 0 0 0;z-index:0}
 #foot-spacer{display:block}

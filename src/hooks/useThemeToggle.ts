@@ -5,7 +5,7 @@ type Theme = "light" | "dark";
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#0E1016" : "#F5F6FA");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#100F0E" : "#F8F7F5");
   try {
     localStorage.setItem("theme", theme);
   } catch {

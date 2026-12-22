@@ -1,16 +1,15 @@
-/* 첫 화면: 천천히 흐르는 파스텔 그라데이션 위에 큰 제목. 색은 HeroBg가 그린다. */
+/* 첫 화면: 천천히 흐르는 살구빛 그라데이션 위에 큰 제목. 색은 HeroBg가 그린다. */
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;
-  margin:-20px calc(-1 * var(--edge)) 0;min-height:max(640px,100svh);padding:clamp(150px,22svh,230px) 24px 0;text-align:center;
-  --h-ink1:rgb(30,62,130);--h-ink2:rgb(75,70,170)}
+  margin:-20px calc(-1 * var(--edge)) 0;min-height:max(640px,100svh);padding:clamp(150px,22svh,230px) 24px 0;text-align:center}
 .h-bg{position:absolute;z-index:-2;inset:0;width:100%;height:100%;
-  background:linear-gradient(180deg,#A9DCF6 0%,#D4D6FB 35%,#E4E3FB 55%,#F5F6FA 85%)}
+  background:linear-gradient(180deg,#FFC9A3 0%,#FFDDC6 35%,#FFEADB 55%,#F8F7F5 85%)}
 /* 아래 섹션 바탕색으로 자연스럽게 이어 준다 */
 .hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,var(--paper))}
 .h-copy{display:flex;flex-direction:column;align-items:center}
 .h-name{font-size:16px;font-weight:700;color:color-mix(in srgb,var(--ink) 55%,transparent)}
 .h-title{margin-top:20px;font-size:clamp(32px,6.4vw,104px);font-weight:700;line-height:1.2;letter-spacing:-.045em}
-.h-title span{display:block;padding:0 .08em;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(var(--h-ink1),var(--h-ink2))}
+.h-title span{display:block;color:var(--ink)}
+.h-title span:last-child{color:var(--brand)}
 .h-desc{margin-top:26px;font-size:clamp(15px,1.5vw,22px);font-weight:500;line-height:1.65;color:color-mix(in srgb,var(--ink) 52%,transparent);word-break:keep-all}
 .h-actions{margin-top:38px}
 .h-btn{display:inline-block;font-size:17px;font-weight:700;padding:19px 34px;border-radius:999px;color:#fff;

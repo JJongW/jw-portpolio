@@ -24,10 +24,10 @@
 
 :root {
   --col: 720px;
-  --mark: rgba(75,91,232, 0.18);
+  --mark: rgba(239,106,44, 0.18);
 }
 [data-theme="dark"] {
-  --mark: rgba(75,91,232, 0.26);
+  --mark: rgba(239,106,44, 0.26);
 }
 
 /* ── reading progress ──────────────────────────────────── */
@@ -360,7 +360,7 @@
   background: var(--surface);
   border-radius: 32px;
   padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 60px);
-  box-shadow: 0 30px 80px -50px rgba(10,14,50, 0.35);
+  box-shadow: 0 30px 80px -50px rgba(60,20,0, 0.35);
 }
 .a-sheet .prose { padding-bottom: 0; }
 .prose > p {
@@ -388,7 +388,7 @@
   height: 4px;
   border-radius: 4px;
   margin-bottom: 20px;
-  background: linear-gradient(90deg, var(--brand), #8c6ce0);
+  background: linear-gradient(90deg, var(--brand), #f08a3c);
 }
 .prose h3 { font-size: 20px; }
 .prose ul li { font-size: 17.5px; line-height: 1.85; opacity: 1; }
@@ -445,7 +445,7 @@
   .a-toc.is-shown { display: flex; }
 }
 .progress { height: 4px; }
-.progress i { background: linear-gradient(90deg, var(--brand), #8c6ce0); }
+.progress i { background: linear-gradient(90deg, var(--brand), #f08a3c); }
 @media (max-width: 640px) {
   .a-sheet { border-radius: 24px; }
   .prose > p, .prose ul li { font-size: 16.5px; }

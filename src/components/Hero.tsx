@@ -20,7 +20,7 @@ export default function Hero() {
 
   return (
     <header className="hero" ref={ref}>
-      <HeroBg host={ref} />
+      <HeroBg />
       <motion.div className="h-copy" style={reduce ? undefined : { y: textY, opacity: textFade }}>
         <motion.p className="h-name" {...rise(0.05)}>PO 신종원</motion.p>
         <motion.h1 className="h-title" {...rise(0.15)}>

@@ -19,7 +19,7 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 .cs-back{display:inline-block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:40px}
 .cs-kicker{font-size:17px;font-weight:700;color:var(--brand)}
 .cs-title{font-size:clamp(64px,13vw,184px);font-weight:900;letter-spacing:-.055em;line-height:1.02;padding-bottom:.04em;
-  background:linear-gradient(118deg,var(--ink) 35%,#2E3AB0 62%,#4B5BE8 76%,#8C6CE0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  background:linear-gradient(118deg,var(--ink) 35%,#C2461A 62%,#EF6A2C 76%,#F08A3C);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cs-tagline{font-size:clamp(22px,2.8vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.35;max-width:760px;margin:20px auto 0}
 .cs-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
 .cs-meta span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--nav-bg)}
@@ -27,7 +27,7 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 .cs-cta:hover{transform:translateY(-2px)}
 
 .cs-device{margin:80px auto 0;max-width:1120px}
-.cs-screen{border-radius:22px;overflow:hidden;border:10px solid #12141C;background:#12141C;box-shadow:0 60px 100px -40px rgba(10,14,50,.45)}
+.cs-screen{border-radius:22px;overflow:hidden;border:10px solid #17161A;background:#17161A;box-shadow:0 60px 100px -40px rgba(60,20,0,.45)}
 .cs-screen img{width:100%;border-radius:12px}
 .cs-device--phone{max-width:340px}
 .cs-device--phone .cs-screen{border-radius:48px;border-width:12px}
@@ -44,17 +44,17 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 .cs-limit{margin-top:40px;padding:26px 30px;border-radius:20px;border:1.5px dashed var(--brand);font-size:16px;line-height:1.8;max-width:760px}
 .cs-limit b{display:block;font-size:13px;color:var(--brand);margin-bottom:6px}
 
-.cs-dark{color:#F2F3F8;padding-block:clamp(96px,11vw,180px);border-radius:40px;background:
-  radial-gradient(60vw 44vw at 100% 0%,rgba(75,91,232,.42),transparent 64%),
-  radial-gradient(52vw 44vw at 0% 70%,rgba(120,96,200,.36),transparent 66%),
-  #101219}
+.cs-dark{color:#F5F3F0;padding-block:clamp(96px,11vw,180px);border-radius:40px;background:
+  radial-gradient(60vw 44vw at 100% 0%,rgba(239,106,44,.42),transparent 64%),
+  radial-gradient(52vw 44vw at 0% 70%,rgba(240,138,60,.36),transparent 66%),
+  #131211}
 
 /* 판단 카드는 스크롤할수록 위로 쌓인다 */
 .cs-stack{display:flex;flex-direction:column;gap:14vh}
-.cs-card{position:sticky;min-height:380px;border-radius:32px;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5);color:#0E1030}
-.cs-card--0{background:linear-gradient(135deg,#6F86F5,#4B5BE8 60%,#6A55D6);color:#fff}
-.cs-card--1{background:linear-gradient(135deg,#FBFCFF,#E3E7F5)}
-.cs-card--2{background:linear-gradient(135deg,#BFE0FA,#CBC8FA)}
+.cs-card{position:sticky;min-height:380px;border-radius:32px;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5);color:#1C0F06}
+.cs-card--0{background:linear-gradient(135deg,#FF9A56,#EF6A2C 60%,#E85A24)}
+.cs-card--1{background:linear-gradient(135deg,#FFFCFA,#F3EDE8)}
+.cs-card--2{background:linear-gradient(135deg,#FFE2C8,#FFCBA4)}
 .cs-card > span{font-family:var(--mono);font-weight:700;margin-bottom:auto}
 .cs-card h3{font-size:clamp(28px,4vw,50px);font-weight:800;letter-spacing:-.035em;line-height:1.2;margin:40px 0 18px}
 .cs-card p{font-size:clamp(16px,1.5vw,20px);line-height:1.75;max-width:700px;font-weight:500}
@@ -68,12 +68,12 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 .cs-gallery{padding-block:clamp(96px,11vw,180px) 0}
 .cs-rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 992px)/2)) 32px;scroll-padding-inline:max(24px,calc((100vw - 992px)/2))}
 .cs-rail figure{scroll-snap-align:start;flex:none;width:min(860px,84vw)}
-.cs-rail img{width:100%;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(10,14,50,.4)}
+.cs-rail img{width:100%;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(60,20,0,.4)}
 .cs-rail--phone figure{width:min(300px,72vw)}
 
 .cs-split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .cs-col{background:var(--surface);border-radius:28px;padding:36px}
-.cs-col--me{background:linear-gradient(140deg,#8FB4FF,#4B5BE8);color:#fff}
+.cs-col--me{background:linear-gradient(140deg,#FFB27A,#EF6A2C);color:#1C0F06}
 .cs-col h3{font-size:24px;font-weight:800;margin-bottom:20px}
 .cs-col li{font-size:18px;line-height:1.65;padding:14px 0;border-top:1px solid var(--line)}
 
@@ -81,16 +81,16 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 .cs-stat{padding:40px 0;border-top:1px solid rgba(255,255,255,.16)}
 .cs-stat dt{font-size:18px;font-weight:600;opacity:.75}
 .cs-stat dd{font-size:clamp(48px,9vw,128px);font-weight:900;letter-spacing:-.05em;line-height:1.1;width:fit-content;padding-right:.08em;
-  background:linear-gradient(100deg,#BFE0FA,#4B5BE8 55%,#B69CF5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cs-dark .cs-limit{color:#F2F3F8}
+  background:linear-gradient(100deg,#FFE2C8,#EF6A2C 55%,#FFA76B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-dark .cs-limit{color:#F5F3F0}
 
 .cs-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:80px}
 .cs-links a,.cs-links span{font-weight:700;padding:13px 24px;border-radius:999px;border:1px solid var(--line)}
 .cs-links a{background:var(--ink);color:var(--paper)}
 .cs-links span{color:var(--muted)}
 
-.cs-next{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 16px;padding:96px 24px;border-radius:40px;color:#fff;
-  background:radial-gradient(50% 90% at 90% 0%,#7FA0FF,transparent 70%),radial-gradient(50% 90% at 0% 100%,#8C6CE0,transparent 66%),#4B5BE8}
+.cs-next{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 16px;padding:96px 24px;border-radius:40px;color:#1C0F06;
+  background:radial-gradient(50% 90% at 90% 0%,#FFB36B,transparent 70%),radial-gradient(50% 90% at 0% 100%,#F08A3C,transparent 66%),#EF6A2C}
 .cs-next strong{font-size:clamp(48px,8vw,110px);font-weight:900;letter-spacing:-.045em;line-height:1.1}
 .cs-next small{font-weight:700}
 

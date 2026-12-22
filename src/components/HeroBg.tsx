@@ -1,32 +1,14 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 
-// 색 체계 안의 하늘 → 페리윙클 → 라벤더 → 아이스 블루만 아래에서 위로 흐른다
+// 일러스트의 주황에서 뽑은 살구 계열만 아래에서 위로 흐른다
 const PALETTE = [
-  [169, 220, 246],
-  [190, 201, 252],
-  [203, 200, 250],
-  [196, 230, 248],
-  [178, 208, 252],
-];
-// 제목 글자에 쓰는 진한 색 (네이비~인디고)
-const INK = [
-  [30, 62, 130],
-  [44, 52, 150],
-  [75, 70, 170],
-  [32, 74, 138],
-  [42, 60, 158],
+  [255, 196, 158],
+  [255, 221, 190],
+  [255, 180, 140],
+  [255, 231, 200],
+  [255, 208, 180],
 ];
 const SPEED = 0.16; // 초당 색 단계
-
-function sample(list: number[][], p: number) {
-  const n = list.length;
-  const i = Math.floor(p);
-  const f = p - i;
-  const s = f * f * (3 - 2 * f);
-  const a = list[((i % n) + n) % n];
-  const b = list[(((i + 1) % n) + n) % n];
-  return a.map((v, k) => v + (b[k] - v) * s);
-}
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
 const FRAG = `
@@ -46,8 +28,8 @@ vec3 col(float p){
 void main(){
   vec2 uv = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) / res; // 왼쪽 위가 (0,0)
   float asp = res.x / res.y;
-  vec3 base = mix(vec3(0.961, 0.965, 0.980), vec3(0.055, 0.063, 0.086), dark);
-  vec3 shade = mix(vec3(0.902, 0.916, 0.948), vec3(0.108, 0.116, 0.150), dark);
+  vec3 base = mix(vec3(0.973, 0.969, 0.961), vec3(0.063, 0.059, 0.055), dark);
+  vec3 shade = mix(vec3(0.937, 0.925, 0.914), vec3(0.110, 0.102, 0.094), dark);
 
   float wob = sin(uv.x * 3.1 + t * 0.35) * 0.05 + sin(uv.x * 6.3 - t * 0.22) * 0.02;
   vec3 c = col(phase + (uv.y + wob) * 1.9);
@@ -77,7 +59,7 @@ void main(){
   gl_FragColor = vec4(color, 1.0);
 }`;
 
-export default function HeroBg({ host }: { host: RefObject<HTMLElement | null> }) {
+export default function HeroBg() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -128,11 +110,6 @@ export default function HeroBg({ host }: { host: RefObject<HTMLElement | null> }
       gl.uniform1f(uDark, dark);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-      // 제목 색은 글자 뒤 배경색을 따라간다
-      [0.3, 0.46].forEach((y, i) => {
-        const rgb = sample(INK, phase + y * 1.9).map((v) => Math.round(dark ? 255 - (255 - v) * 0.3 : v));
-        host.current?.style.setProperty(`--h-ink${i + 1}`, `rgb(${rgb.join(",")})`);
-      });
       if (visible && !reduce) raf = requestAnimationFrame(draw);
     };
 
@@ -150,7 +127,7 @@ export default function HeroBg({ host }: { host: RefObject<HTMLElement | null> }
       io.disconnect();
       mo.disconnect();
     };
-  }, [host]);
+  }, []);
 
   return <canvas ref={ref} className="h-bg" aria-hidden="true" />;
 }
