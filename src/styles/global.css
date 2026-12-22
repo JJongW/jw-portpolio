@@ -31,3 +31,6 @@ ol,ul{list-style:none}
 .c--white{background:var(--surface);color:var(--ink)}
 .c--outline{background:var(--sand);color:var(--ink);border:1px solid var(--line)}
 [data-theme="dark"] .c--outline{color:var(--ink)}
+
+/* 메뉴로 이동했을 때 제목이 상단 메뉴에 가리지 않게 한다 */
+#articles,#about{scroll-margin-top:64px}
