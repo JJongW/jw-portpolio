@@ -83,7 +83,7 @@ export const workItems: WorkItem[] = [
     id: "akkin",
     kicker: "07 — 행동 변화",
     title: "아낀거지",
-    desc: "자동 지출 기록이 놓치는 소비 인식을 수동 기록, 절약 금액, 저금통, 챌린지, 커뮤니티 인증으로 다시 붙잡은 앱.",
+    desc: "지금 사도 되는지 판정해 주는 소비 습관 앱. 수동 기록, 저금통, 챌린지, 커뮤니티 인증으로 시작해 2026년에 리브랜딩하고 출시했습니다.",
     tone: "sand",
     meta: "iOS · Finance UX",
     linkLabel: "케이스 보기 →",
