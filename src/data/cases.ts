@@ -351,6 +351,10 @@ export const cases: CaseStudy[] = [
         "href": "https://roam.ai.kr"
       },
       {
+        "label": "App Store",
+        "href": "https://apps.apple.com/kr/app/roam-%EB%A1%9C%EC%95%94-%EB%B0%95%EB%9E%8C%ED%9A%8C-%EA%B0%80%EC%9D%B4%EB%93%9C/id6809711809"
+      },
+      {
         "label": "GitHub",
         "href": "https://github.com/JJongW/Roam"
       }
