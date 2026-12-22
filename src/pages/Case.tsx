@@ -81,7 +81,7 @@ export default function Case() {
   const index = cases.findIndex((c) => c.id === id);
   const next = index >= 0 ? cases[(index + 1) % cases.length] : undefined;
   const media = id ? caseMedia[id] : undefined;
-  const [active, setActive] = useState("problem");
+  const [active, setActive] = useState("scenario");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -119,6 +119,7 @@ export default function Case() {
 
   const hasProcess = study.process.ai.length > 0 || study.process.human.length > 0;
   const sections = [
+    ["scenario", "시나리오"],
     ["problem", "문제"],
     ["judge", "판단"],
     ["process", "과정"],
@@ -134,13 +135,26 @@ export default function Case() {
         <Hero study={study} media={media} />
 
         <section className="cs-wrap cs-role">
-          <p className="cs-eyebrow">내 역할</p>
+          <p className="cs-eyebrow">맡은 일</p>
           <ScrollSentence text={study.role} />
+        </section>
+
+        <section className="cs-wrap cs-sec" id="scenario">
+          <p className="cs-eyebrow">사용 시나리오</p>
+          <h2 className="cs-h2 cs-h2--who">{study.scenario.who}</h2>
+          <ol className="cs-scenario">
+            {study.scenario.steps.map((s) => (
+              <Reveal as="li" key={s.when}>
+                <b>{s.when}</b>
+                <p>{s.does}</p>
+              </Reveal>
+            ))}
+          </ol>
         </section>
 
         <section className="cs-wrap cs-sec" id="problem">
           <p className="cs-eyebrow">문제</p>
-          <h2 className="cs-h2">무엇이 불편했나</h2>
+          <h2 className="cs-h2">불편했던 점</h2>
           <ol className="cs-problems">
             {study.problem.map((p, i) => (
               <Reveal as="li" key={p}>
@@ -160,7 +174,7 @@ export default function Case() {
         <section className="cs-dark cs-sec" id="judge">
           <div className="cs-wrap">
             <p className="cs-eyebrow">판단</p>
-            <h2 className="cs-h2">이렇게 정했습니다</h2>
+            <h2 className="cs-h2">정한 것과 이유</h2>
             {study.decisions.length === 0 && !study.cuts?.length && <Empty />}
             <div className="cs-stack">
               {study.decisions.map((d, i) => (
@@ -173,7 +187,7 @@ export default function Case() {
             </div>
             {study.cuts && study.cuts.length > 0 && (
               <>
-                <h2 className="cs-h2 cs-h2--sub">그리고 덜어냈습니다</h2>
+                <h2 className="cs-h2 cs-h2--sub">뺀 것과 이유</h2>
                 <div className="cs-bento">
                   {study.cuts.map((c) => (
                     <Reveal key={c.what} className="cs-tile">
@@ -193,7 +207,7 @@ export default function Case() {
           <section className="cs-gallery" aria-label="제품 화면">
             <div className="cs-wrap">
               <p className="cs-eyebrow">화면</p>
-              <h2 className="cs-h2">실제로 만든 모습</h2>
+              <h2 className="cs-h2">만든 화면</h2>
             </div>
             <div className={`cs-rail cs-rail--${media.kind}`}>
               {media.gallery.map((s) => (
@@ -208,7 +222,7 @@ export default function Case() {
 
         <section className="cs-wrap cs-sec" id="process">
           <p className="cs-eyebrow">과정</p>
-          <h2 className="cs-h2">AI에게 맡긴 것,<br />내가 정한 것</h2>
+          <h2 className="cs-h2">AI에게 맡긴 일,<br />제가 정한 일</h2>
           {!hasProcess && !study.process.note && <Empty />}
           {hasProcess && (
             <div className="cs-split">
@@ -217,7 +231,7 @@ export default function Case() {
                 <ul>{study.process.ai.map((t) => <li key={t}>{t}</li>)}</ul>
               </Reveal>
               <Reveal className="cs-col cs-col--me" delay={1}>
-                <h3>내가 정한 것</h3>
+                <h3>제가 정한 것</h3>
                 <ul>{study.process.human.map((t) => <li key={t}>{t}</li>)}</ul>
               </Reveal>
             </div>
@@ -228,7 +242,7 @@ export default function Case() {
         <section className="cs-dark cs-sec" id="result">
           <div className="cs-wrap">
             <p className="cs-eyebrow">결과</p>
-            <h2 className="cs-h2">숫자로 보면</h2>
+            <h2 className="cs-h2">확인한 결과</h2>
             {study.results.length === 0 && !study.resultNote && <Empty />}
             <dl className="cs-stats">
               {study.results.map((r) => (
@@ -249,7 +263,7 @@ export default function Case() {
 
         <section className="cs-wrap cs-sec" id="learned">
           <p className="cs-eyebrow">배운 점</p>
-          <h2 className="cs-h2">다음에도 가져갈 것</h2>
+          <h2 className="cs-h2">배운 점</h2>
           {study.learned.length === 0 && <Empty />}
           {study.learned.map((t) => <ScrollSentence key={t} text={t} />)}
           <div className="cs-links">
