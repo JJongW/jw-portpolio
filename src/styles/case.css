@@ -1,0 +1,39 @@
+/* 케이스 상세 페이지 전용 보조 스타일. 기본은 article.css를 따른다.
+   값은 tokens.css 변수만 쓴다 (새 색, 새 간격을 만들지 않음). */
+
+.case-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-32);
+}
+
+.case-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sp-16);
+  margin: var(--sp-24) 0;
+}
+
+.case-stats > div {
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-12);
+}
+
+.case-stats dt {
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.case-stats dd {
+  margin: var(--sp-8) 0 0;
+  font-size: 1.6em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .case-split {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

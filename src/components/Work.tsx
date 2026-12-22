@@ -5,6 +5,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
+import { Link } from "react-router-dom";
 import { workItems } from "../data/work";
 import "../styles/work.css";
 import "../styles/card.css";
@@ -68,9 +69,13 @@ export default function Work() {
               <p className="desc">{item.desc}</p>
               <div className="meta">
                 <span>{item.meta}</span>
-                <a href={item.linkHref} target="_blank" rel="noopener">
-                  {item.linkLabel}
-                </a>
+                {item.caseId ? (
+                  <Link to={`/case/${item.caseId}`}>{item.linkLabel}</Link>
+                ) : (
+                  <a href={item.linkHref} target="_blank" rel="noopener">
+                    {item.linkLabel}
+                  </a>
+                )}
               </div>
             </article>
           ))}

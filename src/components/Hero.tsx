@@ -6,7 +6,7 @@ export default function Hero() {
     <header className="hero" id="top">
       <div className="hero-inner gutter">
         <Reveal className="hero-top">
-          <span className="badge">Problem to Product</span>
+          <span className="badge">PO 신종원</span>
           <p className="hero-note">
             사용자의 막힘을 문제로 정의하고,
             <br />
