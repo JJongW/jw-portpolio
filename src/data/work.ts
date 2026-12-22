@@ -47,8 +47,19 @@ export const workItems: WorkItem[] = [
     caseId: "roam",
   },
   {
+    id: "articket",
+    kicker: "04 — 해커톤",
+    title: "Articket",
+    desc: "흩어진 공연 정보를 아티스트 기준으로 모은 서비스.",
+    tone: "white",
+    meta: "iOS · Gemini · 최우수상",
+    linkLabel: "케이스 보기 →",
+    linkHref: "/case/articket",
+    caseId: "articket",
+  },
+  {
     id: "artner",
-    kicker: "04 — 감상 경험",
+    kicker: "05 — 감상 경험",
     title: "Artner",
     desc: "기존 도슨트의 접근성과 기록성 부족을 AI 채팅, 사진 기반 진입, 오디오 도슨트, 하이라이트 저장으로 풀어낸 iOS 앱.",
     tone: "brand",
@@ -59,7 +70,7 @@ export const workItems: WorkItem[] = [
   },
   {
     id: "odiga",
-    kicker: "05 — 큐레이션",
+    kicker: "06 — 큐레이션",
     title: "오늘 오디가?",
     desc: "직접 가본 맛집·카페·볼거리를 바탕으로, 주변 사람들의 반복적인 장소 추천 요청을 지도와 AI 추천으로 바꾼 서비스.",
     tone: "white",
@@ -70,7 +81,7 @@ export const workItems: WorkItem[] = [
   },
   {
     id: "nower",
-    kicker: "06 — 현재의 삶",
+    kicker: "07 — 현재의 삶",
     title: "Nower",
     desc: "Now와 -er를 합친 일정 컴패니언. 남은 시간, 진행 중 일정, 출근 준비, 하루 회고를 통해 현재에 집중하도록 돕습니다.",
     tone: "outline",
@@ -81,7 +92,7 @@ export const workItems: WorkItem[] = [
   },
   {
     id: "akkin",
-    kicker: "07 — 행동 변화",
+    kicker: "08 — 행동 변화",
     title: "아낀거지",
     desc: "지금 사도 되는지 판정해 주는 소비 습관 앱. 수동 기록, 저금통, 챌린지, 커뮤니티 인증으로 시작해 2026년에 리브랜딩하고 출시했습니다.",
     tone: "sand",
@@ -92,7 +103,7 @@ export const workItems: WorkItem[] = [
   },
   {
     id: "dodam",
-    kicker: "08 — 정보 연결",
+    kicker: "09 — 정보 연결",
     title: "DodamDodam",
     desc: "산후우울증과 정보 단절을 겪는 초보 임산부에게 명상, 정책, 주요 연락처, 병원 지도를 연결한 지원 서비스.",
     tone: "white",
