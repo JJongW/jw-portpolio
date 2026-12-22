@@ -45,7 +45,7 @@ function Hero({ study, media }: { study: CaseStudy; media?: CaseMedia }) {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const scale = useTransform(scrollYProgress, [0, 1], [0.84, 1]);
-  const demo = study.links.find((l) => l.href);
+  const demo = study.links.find((l) => l.href && l.label !== "GitHub");
 
   return (
     <header className="cs-hero">
