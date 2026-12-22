@@ -23,9 +23,9 @@
   --band:var(--sp-48);
 
   --seed-sticky-top:110px;
-  --seed-card-gap:24vh;
-  --seed-lead-in:95vh;
-  --seed-hold-out:65vh;
+  --seed-card-gap:10vh;
+  --seed-lead-in:8vh;
+  --seed-hold-out:14vh;
 
   --sans:"Inter","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;

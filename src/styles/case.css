@@ -52,7 +52,7 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 /* 판단 카드는 스크롤할수록 위로 쌓인다 */
 .cs-stack{display:flex;flex-direction:column;gap:14vh}
 .cs-card{position:sticky;min-height:380px;border-radius:32px;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5);color:#0E1030}
-.cs-card--0{background:linear-gradient(135deg,#6F86F5,#4B5BE8 60%,#6A55D6)}
+.cs-card--0{background:linear-gradient(135deg,#6F86F5,#4B5BE8 60%,#6A55D6);color:#fff}
 .cs-card--1{background:linear-gradient(135deg,#FBFCFF,#E3E7F5)}
 .cs-card--2{background:linear-gradient(135deg,#BFE0FA,#CBC8FA)}
 .cs-card > span{font-family:var(--mono);font-weight:700;margin-bottom:auto}
@@ -73,7 +73,7 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 
 .cs-split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .cs-col{background:var(--surface);border-radius:28px;padding:36px}
-.cs-col--me{background:linear-gradient(140deg,#8FB4FF,#4B5BE8);color:#0E1030}
+.cs-col--me{background:linear-gradient(140deg,#8FB4FF,#4B5BE8);color:#fff}
 .cs-col h3{font-size:24px;font-weight:800;margin-bottom:20px}
 .cs-col li{font-size:18px;line-height:1.65;padding:14px 0;border-top:1px solid var(--line)}
 
@@ -89,7 +89,7 @@ section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
 .cs-links a{background:var(--ink);color:var(--paper)}
 .cs-links span{color:var(--muted)}
 
-.cs-next{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 16px;padding:96px 24px;border-radius:40px;color:#0E1030;
+.cs-next{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 16px;padding:96px 24px;border-radius:40px;color:#fff;
   background:radial-gradient(50% 90% at 90% 0%,#7FA0FF,transparent 70%),radial-gradient(50% 90% at 0% 100%,#8C6CE0,transparent 66%),#4B5BE8}
 .cs-next strong{font-size:clamp(48px,8vw,110px);font-weight:900;letter-spacing:-.045em;line-height:1.1}
 .cs-next small{font-weight:700}
