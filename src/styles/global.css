@@ -9,8 +9,8 @@ img{display:block;max-width:100%}
 ol,ul{list-style:none}
 ::selection{background:var(--brand);color:#fff}
 
-#grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:var(--grain-op);mix-blend-mode:overlay}
-@media(prefers-reduced-motion:reduce){#grain{display:none}}
+#grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:var(--grain-op);mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* Shared layout/tone tokens — consumed across About/Work/Journey/Articles,
    so they live here rather than in any single component's stylesheet. */
@@ -29,5 +29,5 @@ ol,ul{list-style:none}
 .c--sand{background:var(--sand);color:var(--ink)}
 .c--brand{background:var(--brand);color:var(--ink-deep)}
 .c--white{background:var(--surface);color:var(--ink)}
-.c--outline{background:var(--sand);color:var(--ink-deep);border:1px solid var(--line)}
+.c--outline{background:var(--sand);color:var(--ink);border:1px solid var(--line)}
 [data-theme="dark"] .c--outline{color:var(--ink)}

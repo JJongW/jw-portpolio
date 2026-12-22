@@ -5,13 +5,14 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { workItems } from "../data/work";
 import "../styles/work.css";
 import "../styles/card.css";
 
 export default function Work() {
   const reduceMotion = useReducedMotion();
+  const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [sectionHeight, setSectionHeight] = useState<number>();
@@ -63,7 +64,13 @@ export default function Work() {
           style={disabled ? undefined : { x }}
         >
           {workItems.map((item) => (
-            <article key={item.id} className={`card c--${item.tone}`}>
+            <article
+              key={item.id}
+              className={`card c--${item.tone}`}
+              onClick={(e) => {
+                if (item.caseId && !(e.target as Element).closest("a")) navigate(`/case/${item.caseId}`);
+              }}
+            >
               <div className="kicker">{item.kicker}</div>
               <h3>{item.title}</h3>
               <p className="desc">{item.desc}</p>

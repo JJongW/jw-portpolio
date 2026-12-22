@@ -2,12 +2,12 @@
 .profile-grid{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2.4fr);
   gap:clamp(32px,6vw,116px);align-items:start}
 .profile-kicker{font-family:var(--mono);font-size:12px;font-weight:600;
-  letter-spacing:.48px;color:rgba(244,239,228,.62);padding-top:10px}
+  letter-spacing:.48px;color:rgba(242,243,248,.62);padding-top:10px}
 .profile-copy{max-width:820px}
 .profile-copy h2{font-family:var(--display);font-size:clamp(34px,4.1vw,78px);
   line-height:1.12;font-weight:700;letter-spacing:-.02em;color:var(--shell-ink)}
 .profile-copy p{font-size:clamp(16px,1.25vw,21px);line-height:1.72;
-  color:rgba(244,239,228,.74);margin-top:var(--sp-28)}
+  color:rgba(242,243,248,.74);margin-top:var(--sp-28)}
 @media(max-width:900px){
   .profile-grid{grid-template-columns:1fr}
   .profile-copy h2 br{display:none}

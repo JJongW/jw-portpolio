@@ -19,3 +19,22 @@
    border-radius here is the *rest* value (0) — the SeamRadius component
    (Task 8) drives it up to var(--r-seam) via inline style during active
    scroll velocity, then eases back down. */
+
+/* 그레인 그라데이션. 색 덩어리를 배경에 겹치고, 질감은 #grain이 얹는다. */
+.frame--light{background:
+  radial-gradient(60vw 46vw at 88% 0%,var(--g1),transparent 68%),
+  radial-gradient(48vw 40vw at 4% 18%,var(--g2),transparent 70%),
+  radial-gradient(56vw 50vw at 70% 62%,var(--g3),transparent 70%),
+  var(--paper)}
+.frame--dark{background:
+  radial-gradient(70vw 50vw at 100% 4%,rgba(75,91,232,.30),transparent 66%),
+  radial-gradient(56vw 46vw at 0% 34%,rgba(120,96,200,.26),transparent 68%),
+  radial-gradient(60vw 50vw at 80% 72%,rgba(75,91,232,.18),transparent 68%),
+  var(--shell)}
+#thinking{background:
+  radial-gradient(50vw 44vw at 8% 30%,var(--g1),transparent 68%),
+  radial-gradient(46vw 40vw at 96% 74%,var(--g3),transparent 70%),
+  var(--paper)}
+
+/* 홈 첫 화면 아래는 단색으로 이어 간다. 색은 히어로가 맡는다. */
+.page-scroll .frame--light{background:var(--paper)}

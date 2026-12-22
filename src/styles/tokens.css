@@ -2,12 +2,14 @@
   src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");}
 
 :root{
-  --paper:#F4EFE4; --surface:#FFFFFF; --sand:#E9DFC9;
-  --ink:#171410; --ink-deep:#1C0F06; --muted:#7D766A;
-  --brand:#EF6A2C; --shell:#171410; --shell-ink:#F4EFE4;
-  --line:rgba(23,20,16,.12); --line-soft:rgba(23,20,16,.08);
-  --line-brand:rgba(28,15,6,.18);
-  --nav-bg:rgba(255,255,255,.55); --grain-op:.5;
+  /* 색 체계: 차가운 흰 바탕 + 네이비 글자 + 인디고 포인트 하나. 그라데이션은 하늘~라벤더 안에서만. */
+  --paper:#F5F6FA; --surface:#FFFFFF; --sand:#E9ECF5;
+  --ink:#15171F; --ink-deep:#FFFFFF; --muted:#6B7080;
+  --brand:#4B5BE8; --sky:#A9DCF6; --lavender:#CBC8FA; --shell:#101219; --shell-ink:#F2F3F8;
+  --line:rgba(21,23,31,.12); --line-soft:rgba(21,23,31,.08);
+  --line-brand:rgba(255,255,255,.28);
+  --nav-bg:rgba(255,255,255,.82); --grain-op:.14;
+  --g1:rgba(120,190,240,.30); --g2:rgba(150,160,250,.24); --g3:rgba(190,170,250,.22);
 
   --r-card:16px; --r-frame:24px; --r-panel:20px; --r-pill:999px; --r-seam:48px;
 
@@ -41,9 +43,11 @@
   :root{ --band:var(--sp-64); }
 }
 [data-theme="dark"]{
-  --paper:#12100D; --surface:#1E1B16; --sand:#2A241B;
-  --ink:#F4EFE4; --ink-deep:#1C0F06; --muted:#9A9285;
-  --shell:#0B0A08; --shell-ink:#F4EFE4;
-  --line:rgba(244,239,228,.14); --line-soft:rgba(244,239,228,.09);
-  --nav-bg:rgba(30,27,22,.55); --grain-op:.35;
+  --paper:#0E1016; --surface:#191C26; --sand:#222634;
+  --ink:#F2F3F8; --ink-deep:#0E1030; --muted:#959BAD;
+  --brand:#8C99FF; --shell:#08090D; --shell-ink:#F2F3F8;
+  --line:rgba(242,243,248,.14); --line-soft:rgba(242,243,248,.09);
+  --line-brand:rgba(14,16,48,.22);
+  --nav-bg:rgba(25,28,38,.82); --grain-op:.1;
+  --g1:rgba(70,120,210,.24); --g2:rgba(90,100,220,.18); --g3:rgba(130,100,210,.20);
 }

@@ -18,6 +18,27 @@ export default function Article() {
       : undefined;
   const proseRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const [toc, setToc] = useState<{ id: string; text: string }[]>([]);
+  const [current, setCurrent] = useState("");
+  const [inBody, setInBody] = useState(false);
+
+  useEffect(() => {
+    scrollTo(0, 0);
+    const heads = Array.from(proseRef.current?.querySelectorAll("h2") ?? []);
+    heads.forEach((h, i) => {
+      if (!h.id) h.id = `sec-${i + 1}`;
+    });
+    setToc(heads.map((h) => ({ id: h.id, text: h.textContent ?? "" })));
+    const sync = () => {
+      const passed = heads.filter((h) => h.getBoundingClientRect().top < innerHeight * 0.4);
+      setCurrent((passed[passed.length - 1] ?? heads[0])?.id ?? "");
+      const r = proseRef.current?.getBoundingClientRect();
+      setInBody(!!r && r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.6);
+    };
+    sync();
+    addEventListener("scroll", sync, { passive: true });
+    return () => removeEventListener("scroll", sync);
+  }, [id]);
 
   useEffect(() => {
     if (!article?.title) return;
@@ -68,8 +89,16 @@ export default function Article() {
 
   return (
     <>
+      <div className="article-page">
       <Grain />
       <Nav />
+      <nav className={`a-toc${inBody ? " is-shown" : ""}`} aria-label="목차">
+        {toc.map((t) => (
+          <a key={t.id} href={`#${t.id}`} className={t.id === current ? "is-active" : undefined}>
+            {t.text}
+          </a>
+        ))}
+      </nav>
       <div className="progress" aria-hidden="true">
         <i style={{ width: progressPercent }} />
       </div>
@@ -104,11 +133,13 @@ export default function Article() {
               )}
             </header>
 
-            <article
-              className="prose"
-              ref={proseRef}
-              dangerouslySetInnerHTML={{ __html: article.bodyHtml }}
-            />
+            <div className="a-sheet">
+              <article
+                className="prose"
+                ref={proseRef}
+                dangerouslySetInnerHTML={{ __html: article.bodyHtml }}
+              />
+            </div>
 
             {(prevArticle || nextArticle) && (
               <nav className="a-pagenav" aria-label="이전·다음 아티클">
@@ -148,6 +179,7 @@ export default function Article() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </>
   );

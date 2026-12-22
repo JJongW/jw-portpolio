@@ -1,0 +1,7 @@
+.cur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:999;opacity:0}
+.has-cursor .cur{opacity:1}
+.has-cursor,.has-cursor *{cursor:none!important}
+.cur i{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:999px;transform:translate(-50%,-50%);
+  background:#17120E;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);
+  transition:width .18s ease-out,height .18s ease-out,background-color .18s}
+.cur.is-link i{width:34px;height:34px;background:rgba(23,18,14,.16)}

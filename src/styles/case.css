@@ -1,43 +1,116 @@
-/* 케이스 상세 페이지 전용 보조 스타일. 기본은 article.css를 따른다.
-   값은 tokens.css 변수만 쓴다 (새 색, 새 간격을 만들지 않음). */
+/* 케이스 상세: 제품 소개 페이지 스타일 */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cs{background:var(--paper);overflow-x:clip;padding-bottom:96px}
+.cs-wrap{max-width:1040px;margin-inline:auto;padding-inline:24px}
+.cs-sec{scroll-margin-top:80px}
+section.cs-wrap{padding-block:clamp(96px,11vw,180px)}
+.cs-eyebrow{font-size:15px;font-weight:700;color:var(--brand);margin-bottom:12px}
+.cs-h2{font-size:clamp(34px,5vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.14;margin-bottom:56px}
+.cs-h2--sub{margin-top:140px}
+.cs-body{font-size:19px;line-height:1.8;max-width:720px;margin-top:40px}
+.cs-empty{font-size:19px;opacity:.6}
 
-.case-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-32);
+.cs-hero{text-align:center;padding:150px 24px 40px;background:
+  radial-gradient(56vw 40vw at 14% 62%,var(--g1),transparent 68%),
+  radial-gradient(52vw 40vw at 88% 46%,var(--g3),transparent 68%),
+  radial-gradient(50vw 36vw at 50% 96%,var(--g2),transparent 70%)}
+.cs-back{display:inline-block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:40px}
+.cs-kicker{font-size:17px;font-weight:700;color:var(--brand)}
+.cs-title{font-size:clamp(64px,13vw,184px);font-weight:900;letter-spacing:-.055em;line-height:1.02;padding-bottom:.04em;
+  background:linear-gradient(118deg,var(--ink) 35%,#2E3AB0 62%,#4B5BE8 76%,#8C6CE0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-tagline{font-size:clamp(22px,2.8vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.35;max-width:760px;margin:20px auto 0}
+.cs-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
+.cs-meta span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--nav-bg)}
+.cs-cta{display:inline-block;margin-top:32px;background:var(--ink);color:var(--paper);font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;transition:transform .2s}
+.cs-cta:hover{transform:translateY(-2px)}
+
+.cs-device{margin:80px auto 0;max-width:1120px}
+.cs-screen{border-radius:22px;overflow:hidden;border:10px solid #12141C;background:#12141C;box-shadow:0 60px 100px -40px rgba(10,14,50,.45)}
+.cs-screen img{width:100%;border-radius:12px}
+.cs-device--phone{max-width:340px}
+.cs-device--phone .cs-screen{border-radius:48px;border-width:12px}
+.cs-device--phone .cs-screen img{border-radius:36px}
+.cs-device figcaption,.cs-rail figcaption{font-size:14px;color:var(--muted);font-weight:600;margin-top:18px;text-align:center}
+
+.cs-role{text-align:left}
+.cs-sentence{font-size:clamp(28px,3.8vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.42;max-width:920px}
+.cs-sentence + .cs-sentence{margin-top:56px}
+
+.cs-problems li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:40px 0;border-top:1px solid var(--line)}
+.cs-problems span{font-size:15px;font-weight:800;color:var(--brand);font-family:var(--mono);padding-top:8px}
+.cs-problems p{font-size:clamp(21px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.55}
+.cs-limit{margin-top:40px;padding:26px 30px;border-radius:20px;border:1.5px dashed var(--brand);font-size:16px;line-height:1.8;max-width:760px}
+.cs-limit b{display:block;font-size:13px;color:var(--brand);margin-bottom:6px}
+
+.cs-dark{color:#F2F3F8;padding-block:clamp(96px,11vw,180px);border-radius:40px;background:
+  radial-gradient(60vw 44vw at 100% 0%,rgba(75,91,232,.42),transparent 64%),
+  radial-gradient(52vw 44vw at 0% 70%,rgba(120,96,200,.36),transparent 66%),
+  #101219}
+
+/* 판단 카드는 스크롤할수록 위로 쌓인다 */
+.cs-stack{display:flex;flex-direction:column;gap:14vh}
+.cs-card{position:sticky;min-height:380px;border-radius:32px;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5);color:#0E1030}
+.cs-card--0{background:linear-gradient(135deg,#6F86F5,#4B5BE8 60%,#6A55D6)}
+.cs-card--1{background:linear-gradient(135deg,#FBFCFF,#E3E7F5)}
+.cs-card--2{background:linear-gradient(135deg,#BFE0FA,#CBC8FA)}
+.cs-card > span{font-family:var(--mono);font-weight:700;margin-bottom:auto}
+.cs-card h3{font-size:clamp(28px,4vw,50px);font-weight:800;letter-spacing:-.035em;line-height:1.2;margin:40px 0 18px}
+.cs-card p{font-size:clamp(16px,1.5vw,20px);line-height:1.75;max-width:700px;font-weight:500}
+
+.cs-bento{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cs-tile > div{height:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:32px}
+.cs-tile h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.cs-tile p{font-size:16px;line-height:1.75;opacity:.82}
+.cs-tile:last-child:nth-child(odd){grid-column:1/-1}
+
+.cs-gallery{padding-block:clamp(96px,11vw,180px) 0}
+.cs-rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 992px)/2)) 32px;scroll-padding-inline:max(24px,calc((100vw - 992px)/2))}
+.cs-rail figure{scroll-snap-align:start;flex:none;width:min(860px,84vw)}
+.cs-rail img{width:100%;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(10,14,50,.4)}
+.cs-rail--phone figure{width:min(300px,72vw)}
+
+.cs-split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cs-col{background:var(--surface);border-radius:28px;padding:36px}
+.cs-col--me{background:linear-gradient(140deg,#8FB4FF,#4B5BE8);color:#0E1030}
+.cs-col h3{font-size:24px;font-weight:800;margin-bottom:20px}
+.cs-col li{font-size:18px;line-height:1.65;padding:14px 0;border-top:1px solid var(--line)}
+
+.cs-stats{display:flex;flex-direction:column}
+.cs-stat{padding:40px 0;border-top:1px solid rgba(255,255,255,.16)}
+.cs-stat dt{font-size:18px;font-weight:600;opacity:.75}
+.cs-stat dd{font-size:clamp(48px,9vw,128px);font-weight:900;letter-spacing:-.05em;line-height:1.1;width:fit-content;padding-right:.08em;
+  background:linear-gradient(100deg,#BFE0FA,#4B5BE8 55%,#B69CF5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-dark .cs-limit{color:#F2F3F8}
+
+.cs-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:80px}
+.cs-links a,.cs-links span{font-weight:700;padding:13px 24px;border-radius:999px;border:1px solid var(--line)}
+.cs-links a{background:var(--ink);color:var(--paper)}
+.cs-links span{color:var(--muted)}
+
+.cs-next{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 16px;padding:96px 24px;border-radius:40px;color:#0E1030;
+  background:radial-gradient(50% 90% at 90% 0%,#7FA0FF,transparent 70%),radial-gradient(50% 90% at 0% 100%,#8C6CE0,transparent 66%),#4B5BE8}
+.cs-next strong{font-size:clamp(48px,8vw,110px);font-weight:900;letter-spacing:-.045em;line-height:1.1}
+.cs-next small{font-weight:700}
+
+.cs-local{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:4px;padding:7px 8px 7px 20px;border-radius:999px;
+  background:var(--nav-bg);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid var(--line-soft);box-shadow:0 12px 30px -12px rgba(0,0,0,.35);white-space:nowrap;max-width:calc(100vw - 24px)}
+.cs-local b{font-size:13.5px;margin-right:12px}
+.cs-local a{font-size:13px;font-weight:600;color:var(--muted);padding:8px 13px;border-radius:999px;transition:background .2s,color .2s}
+.cs-local a.is-active{background:var(--ink);color:var(--paper)}
+
+@media(max-width:700px){
+  .cs-split,.cs-bento{grid-template-columns:1fr}
+  .cs-problems li{grid-template-columns:1fr;gap:4px}
+  .cs-dark{border-radius:28px}
+  .cs-stack{gap:40px}
+  .cs-card{position:static;min-height:0}
+  .cs-screen{border-width:5px;border-radius:14px}
+  .cs-screen img{border-radius:9px}
+  .cs-local{padding:6px;gap:0}
+  .cs-local b{display:none}
+  .cs-local a{padding:8px 11px}
 }
 
-.case-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: var(--sp-16);
-  margin: var(--sp-24) 0;
-}
-
-.case-stats > div {
-  border-top: 1px solid var(--line);
-  padding-top: var(--sp-12);
-}
-
-.case-stats dt {
-  font-size: 0.9em;
-  color: var(--muted);
-}
-
-.case-stats dd {
-  margin: var(--sp-8) 0 0;
-  font-size: 1.6em;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-@media (max-width: 640px) {
-  .case-split {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-}
-
-.case-empty {
-  color: var(--muted);
-}
+/* 읽기 시작하면 상단 메뉴는 숨기고 아래 목차만 남긴다 */
+.cs--scrolled .nav{transform:translate(-50%,-140%);opacity:0;pointer-events:none}

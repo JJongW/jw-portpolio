@@ -17,7 +17,7 @@ export default function Nav() {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hidden, setHidden] = useState(true);
+  const [hidden, setHidden] = useState(false);
   const ticking = useRef(false);
 
   useEffect(() => {
@@ -28,9 +28,10 @@ export default function Nav() {
 
     function sync() {
       const y = window.scrollY + innerHeight * 0.35;
-      let active = 0;
+      let active = -1; // 첫 화면에서는 아무 메뉴도 강조하지 않는다
       let best = -1;
       LINKS.forEach((link, i) => {
+        if (link.href === "#contact") return;
         const target = document.querySelector(link.href);
         if (!target) return;
         const top = target.getBoundingClientRect().top + window.scrollY;
@@ -39,8 +40,12 @@ export default function Nav() {
           active = i;
         }
       });
+      // 푸터는 화면에 고정되어 있어 위치로 판정할 수 없다. 문서 끝에 닿았을 때만 Contact.
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 80;
+      const contact = LINKS.length - 1;
+      if (atEnd) active = contact;
       setActiveIndex(active);
-      setHidden(window.scrollY < 150);
+      setHidden(false);
     }
 
     function onScroll() {
@@ -69,6 +74,14 @@ export default function Nav() {
             key={link.href}
             href={isHome ? link.href : `/${link.href}`}
             className={isHome && i === activeIndex ? "is-active" : undefined}
+            onClick={
+              isHome && link.href === "#contact"
+                ? (e) => {
+                    e.preventDefault();
+                    scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+                  }
+                : undefined
+            }
           >
             {link.label}
           </a>

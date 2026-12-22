@@ -23,11 +23,11 @@
 }
 
 :root {
-  --col: clamp(320px, 46vw, 780px);
-  --mark: rgba(239, 106, 44, 0.18);
+  --col: 720px;
+  --mark: rgba(75,91,232, 0.18);
 }
 [data-theme="dark"] {
-  --mark: rgba(239, 106, 44, 0.26);
+  --mark: rgba(75,91,232, 0.26);
 }
 
 /* ── reading progress ──────────────────────────────────── */
@@ -323,4 +323,130 @@
   .a-pagenav-link.is-empty {
     display: none;
   }
+}
+
+/* ── 2026-12 가독성 개편: 그라데이션 머리, 흰 읽기 면, 고정 목차 ── */
+.article-page .frame--light {
+  padding-inline: 16px;
+}
+.article-page .gutter {
+  padding-inline: 0;
+}
+.a-hero {
+  padding-top: 150px;
+  text-align: center;
+}
+.a-head { margin-top: 32px; }
+.a-title {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+}
+.a-meta { justify-content: center; font-size: 14px; font-weight: 600; }
+.a-dek {
+  margin-inline: auto;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--ink);
+  opacity: 0.72;
+}
+.a-figure { aspect-ratio: 16 / 7; background: var(--nav-bg); border-radius: 28px; }
+
+.a-sheet {
+  max-width: 840px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 32px;
+  padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 60px);
+  box-shadow: 0 30px 80px -50px rgba(10,14,50, 0.35);
+}
+.a-sheet .prose { padding-bottom: 0; }
+.prose > p {
+  font-size: 18px;
+  line-height: 1.9;
+  letter-spacing: -0.006em;
+  opacity: 1;
+  margin-top: 1.55em;
+  overflow-wrap: break-word;
+}
+.prose .lead { font-size: 21px; line-height: 1.75; font-weight: 600; letter-spacing: -0.018em; }
+.prose h2 {
+  margin-top: 88px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.42;
+  letter-spacing: -0.028em;
+  scroll-margin-top: 100px;
+}
+.prose h2::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, var(--brand), #8c6ce0);
+}
+.prose h3 { font-size: 20px; }
+.prose ul li { font-size: 17.5px; line-height: 1.85; opacity: 1; }
+.prose strong { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+.pull { background: var(--paper); border-left: 0; border-radius: 24px; }
+.pull p { font-size: 23px; letter-spacing: -0.025em; }
+.note { font-size: 16px; line-height: 1.85; opacity: 1; background: var(--paper); }
+.prose figure { background: var(--paper); }
+.prose figcaption { font-size: 14px; text-align: center; }
+.a-sheet ~ .a-pagenav { max-width: 840px; margin-inline: auto; padding-bottom: 96px; }
+.a-pagenav-title { font-family: var(--sans); font-weight: 800; }
+
+/* 문단 위에 마우스를 올리면 지금 읽는 줄을 표시한다 */
+@media (hover: hover) {
+  .prose > p { position: relative; }
+  .prose > p::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 0.45em;
+    bottom: 0.45em;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--brand);
+    transform: scaleY(0);
+    transition: transform 0.25s var(--ease-enter-x);
+  }
+  .prose > p:hover::before { transform: scaleY(1); }
+}
+
+.a-toc {
+  position: fixed;
+  left: max(20px, calc(50vw - 420px - 240px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: 210px;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+.a-toc a {
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid var(--line);
+  transition: color 0.2s, border-color 0.2s, padding 0.2s;
+}
+.a-toc a:hover { color: var(--ink); padding-left: 18px; }
+.a-toc a.is-active { color: var(--ink); border-left-color: var(--brand); }
+@media (min-width: 1330px) {
+  .a-toc.is-shown { display: flex; }
+}
+.progress { height: 4px; }
+.progress i { background: linear-gradient(90deg, var(--brand), #8c6ce0); }
+@media (max-width: 640px) {
+  .a-sheet { border-radius: 24px; }
+  .prose > p, .prose ul li { font-size: 16.5px; }
 }

@@ -1,30 +1,25 @@
-.hero{background:var(--paper);border-radius:var(--r-frame);overflow:hidden;
-  min-height:min(1200px,92vh);padding:clamp(110px,7.8vw,150px) 0 20px;
-  display:flex;flex-direction:column;justify-content:center}
-.hero-inner{display:flex;flex-direction:column;gap:clamp(32px,2.9vw,56px)}
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
-.badge{display:inline-block;background:var(--brand);color:var(--ink-deep);
-  border-radius:var(--r-pill);padding:7px 16px;
-  font-size:12px;font-weight:700;letter-spacing:.84px;text-transform:uppercase;white-space:nowrap}
-.hero-note{max-width:267px;text-align:right;color:var(--muted);
-  font-size:13.5px;font-weight:600;line-height:20.25px;padding-right:20px}
-.hero-main{display:grid;grid-template-columns:minmax(0,1fr) auto;
-  gap:clamp(32px,8.3vw,160px);align-items:center}
-.hero-title{font-family:var(--display);font-weight:700;
-  font-size:clamp(24px,2.6vw,56px);line-height:1.16;letter-spacing:-.018em;color:var(--ink)}
-.hero-art{width:clamp(220px,24.2vw,464px);aspect-ratio:1;border-radius:var(--r-panel);overflow:hidden}
-.hero-art img{width:100%;height:100%;object-fit:cover}
+/* 첫 화면: 천천히 흐르는 파스텔 그라데이션 위에 큰 제목. 색은 HeroBg가 그린다. */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;
+  margin:-20px calc(-1 * var(--edge)) 0;min-height:max(640px,100svh);padding:clamp(150px,22svh,230px) 24px 0;text-align:center;
+  --h-ink1:rgb(30,62,130);--h-ink2:rgb(75,70,170)}
+.h-bg{position:absolute;z-index:-2;inset:0;width:100%;height:100%;
+  background:linear-gradient(180deg,#A9DCF6 0%,#D4D6FB 35%,#E4E3FB 55%,#F5F6FA 85%)}
+/* 아래 섹션 바탕색으로 자연스럽게 이어 준다 */
+.hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,var(--paper))}
+.h-copy{display:flex;flex-direction:column;align-items:center}
+.h-name{font-size:16px;font-weight:700;color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.h-title{margin-top:20px;font-size:clamp(32px,6.4vw,104px);font-weight:700;line-height:1.2;letter-spacing:-.045em}
+.h-title span{display:block;padding:0 .08em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(var(--h-ink1),var(--h-ink2))}
+.h-desc{margin-top:26px;font-size:clamp(15px,1.5vw,22px);font-weight:500;line-height:1.65;color:color-mix(in srgb,var(--ink) 52%,transparent);word-break:keep-all}
+.h-actions{margin-top:38px}
+.h-btn{display:inline-block;font-size:17px;font-weight:700;padding:19px 34px;border-radius:999px;color:#fff;
+  background:radial-gradient(120% 140% at 50% 0%,#3A3A40,#1B1B1F 70%);box-shadow:0 10px 30px rgba(30,20,50,.18);transition:transform .25s,box-shadow .25s}
+.h-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(30,20,50,.26)}
+[data-theme="dark"] .h-btn{color:#17120E;background:#F4F4F8}
 
-/* ported from the legacy stylesheet's single unscoped "responsive" section
-   (docs/archive/index-legacy.html:329-338) — that block mixed .split/
-   .principles rules (now in about.css, see Task 8) with these hero-only
-   rules. Missed when Task 6's brief was written since hero.css's brief only
-   covered the base hero rules (lines 149-165), not this separate block far
-   below — found via live narrow-viewport QA after the plan's 15 tasks and
-   final review were otherwise clean. */
 @media(max-width:900px){
-  .hero-main{grid-template-columns:1fr;gap:40px}
-  .hero-art{width:min(360px,70vw)}
-  .hero-top{flex-direction:column;gap:16px}
-  .hero-note{text-align:left;padding-right:0}
+  .hero{padding-top:136px}
+  .h-title{font-size:clamp(30px,8.8vw,68px)}
+  .h-desc{max-width:310px}
 }
